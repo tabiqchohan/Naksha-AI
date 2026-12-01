@@ -1,0 +1,5 @@
+﻿git_branch=main
+head=2240d20
+android_env=0
+vercel_env=0
+playwright_chromium=C:\Users\dell\AppData\Local\ms-playwright\chromium-1208\chrome-win64\chrome.exe

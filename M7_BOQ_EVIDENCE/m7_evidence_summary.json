@@ -1,0 +1,46 @@
+{
+  "cbm_fingerprint": "dbd4f17b6124f278753cb4edb2f73af9250ef4740439663bbe1d1575cbac5a86",
+  "files": {
+    "m7_benchmark_calculation_table.md": {
+      "bytes": 3666,
+      "sha256": "e635b4373c99bb8a7f75f6f2b8c90449ce9a7effc3e6bdb37912e42d60de9708"
+    },
+    "m7_benchmark_estimate_download.csv": {
+      "bytes": 8230,
+      "sha256": "39f60da439d4cbd125aa762f8951f613c6afb3cd4d16d5bd5910a8b20837b6bf"
+    },
+    "m7_benchmark_estimate_download.json": {
+      "bytes": 63725,
+      "sha256": "3ab0296420ea313a3a7f20b8ed377e68abb5be18081e78eaf163e687fcb3d733"
+    },
+    "m7_benchmark_estimate_manual_rates.json": {
+      "bytes": 65730,
+      "sha256": "d507128790f3adbd2cb38161e7ae0c129d7ccf359c3b04e3694231476d64d065"
+    },
+    "m7_benchmark_estimate_pkr.json": {
+      "bytes": 65833,
+      "sha256": "db6169c9ff4c5f686004851097609d06b824ac8f6d35b0b9e5a2c061bbb5026f"
+    },
+    "m7_benchmark_estimate_usd.json": {
+      "bytes": 65817,
+      "sha256": "378e4fa9d8344184e978234d78950c57b2465c1c0b681a53b5093f06bcdf318f"
+    },
+    "m7_benchmark_quantities.json": {
+      "bytes": 13311,
+      "sha256": "e144a51984d8ea901eb4b0acd943c3d0f70ab0651219b6d8a765ff053ae8b096"
+    },
+    "m7_benchmark_snapshot.json": {
+      "bytes": 52688,
+      "sha256": "965285056b4bb3dd150fc1e74299ce9c66cf1e3556e8bbed0edd74833e08177b"
+    },
+    "m7_rate_change_invariance.json": {
+      "bytes": 1059,
+      "sha256": "8e951abf89c186159382d2ee3adb1ef812c6a17ae765f2748301c4c674f39cd4"
+    }
+  },
+  "manual_rate_total": 1556585.02,
+  "pkr_total": 1522492.87,
+  "usd_total": 5745.37,
+  "validation_status": "geometry_complete",
+  "warnings": []
+}

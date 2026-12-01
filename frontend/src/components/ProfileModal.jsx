@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { X, User, Mail, Calendar, Crown, Sparkles, BadgeCheck, MailCheck } from 'lucide-react';
-import { requestEmailVerification, confirmEmailVerification } from '../services/api';
+import { requestEmailVerification } from '../services/api';
 
-export default function ProfileModal({ isOpen, onClose, user, onBuyCredits, onVerified, lang = 'en' }) {
+export default function ProfileModal({ isOpen, onClose, user, onBuyCredits, onVerified, onOpenPolicy, lang = 'en' }) {
   const t = (en, ur) => (lang === 'ur' ? ur : en);
   const [verifying, setVerifying] = useState(false);
   const [verifyMsg, setVerifyMsg] = useState('');
@@ -14,16 +14,11 @@ export default function ProfileModal({ isOpen, onClose, user, onBuyCredits, onVe
     setVerifying(true);
     setVerifyMsg('');
     try {
-      const data = await requestEmailVerification();
-      if (data?.token) {
-        await confirmEmailVerification(data.token);
-        setVerifyMsg(t('Email verified successfully.', 'ای میل کامیابی سے تصدیق شد۔'));
-        onVerified?.();
-      } else {
-        setVerifyMsg(t('Verification email sent. Check your inbox.', 'تصدیقی ای میل بھیج دی گئی۔ اپنا ان باکس چیک کریں۔'));
-      }
+      await requestEmailVerification();
+      setVerifyMsg(t('Verification email requested. Check your inbox for the verification link.', 'تصدیقی ای میل کی درخواست کر دی گئی ہے۔ تصدیقی لنک کے لیے اپنا ان باکس چیک کریں۔'));
+      onVerified?.();
     } catch (err) {
-      setVerifyMsg(err.message || t('Verification failed.', 'تصدیق ناکام۔'));
+      setVerifyMsg(err.message || t('Verification request failed.', 'تصدیق کی درخواست ناکام ہو گئی۔'));
     } finally {
       setVerifying(false);
     }
@@ -47,6 +42,7 @@ export default function ProfileModal({ isOpen, onClose, user, onBuyCredits, onVe
           {verifyMsg && <div className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2">{verifyMsg}</div>}
           <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">{t('Payments/credits are managed by backend. Free generation consumes credits; paid plans can remove watermarks where enabled.', 'ادائیگیاں/کریڈٹس بیک اینڈ سے منظم ہیں۔ مفت جنریشن کریڈٹس استعمال کرتی ہے؛ بامعاوضہ پلان واٹر مارک ہٹا سکتے ہیں جہاں فعال ہو۔')}</p>
           <button onClick={onBuyCredits} className="w-full bg-amber-500 hover:bg-amber-600 text-white py-2.5 rounded-lg font-semibold">{t('Buy Credits', 'کریڈٹس خریدیں')}</button>
+          <button onClick={() => onOpenPolicy?.('support')} className="w-full border border-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-50 transition">{t('Help, Policies & Support','Help, Policies & Support')}</button>
           <button onClick={onClose} className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold">{t('Close', 'بند کریں')}</button>
         </div>
       </div>

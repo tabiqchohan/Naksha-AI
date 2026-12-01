@@ -1,3 +1,6 @@
+import uuid
+
+
 def test_generate_plan_enriches_output(client, user, plan_factory):
     response = plan_factory(user["headers"])
     assert response.status_code == 200, response.text
@@ -10,7 +13,7 @@ def test_generate_plan_enriches_output(client, user, plan_factory):
     assert plan["impact_summary"]
 
     me = client.get("/api/v1/auth/me", headers=user["headers"]).json()
-    assert me["credits"] == 2
+    assert me["credits"] == 16
 
 
 def test_generate_variants_and_credit_drain(client, user, plan_factory):
@@ -33,9 +36,9 @@ def test_generate_variants_and_credit_drain(client, user, plan_factory):
     assert body["compare"]["rows"]
     assert body["compare"]["recommendation"]
 
-    plan_factory(user["headers"])
-    plan_factory(user["headers"])
-    blocked = plan_factory(user["headers"])
+    plan_factory(user["headers"], idempotency_key="drain-1")
+    plan_factory(user["headers"], idempotency_key="drain-2")
+    blocked = plan_factory(user["headers"], idempotency_key="drain-3")
     assert blocked.status_code == 403
 
 
@@ -78,10 +81,19 @@ def test_recalculate_and_validate(client, user, plan_factory):
     assert validated.json()["rooms"]
 
 
-def test_plan_generation_with_subscriptions_disabled(client, user, plan_factory, monkeypatch):
+def test_plan_generation_with_subscriptions_disabled(client, plan_factory, monkeypatch):
     from app.config import settings
     monkeypatch.setattr(settings, "SUBSCRIPTIONS_ENABLED", False)
-    for _ in range(5):
-        res = plan_factory(user["headers"])
-        assert res.status_code == 200
+    username = f"ct{uuid.uuid4().hex[:8]}"
+    email = f"{username}@example.com"
+    reg = client.post("/api/v1/auth/register", json={"email": email, "username": username, "password": "pass12345"})
+    assert reg.status_code == 200
+    token = client.post("/api/v1/auth/login", data={"username": username, "password": "pass12345"}).json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    # Owner-approved M10 closed testing: 24 credits, 8 per operation, max 3 successful ops.
+    for i in range(3):
+        res = plan_factory(headers, idempotency_key=f"closed-test-{i}")
+        assert res.status_code == 200, res.text
+    blocked = plan_factory(headers, idempotency_key="closed-test-blocked")
+    assert blocked.status_code == 403
 

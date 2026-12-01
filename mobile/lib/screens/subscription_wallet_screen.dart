@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
+import 'legal_support_screen.dart';
 import '../services/language_service.dart';
-import '../login_screen.dart';
 
 class SubscriptionWalletScreen extends StatefulWidget {
   const SubscriptionWalletScreen({super.key});
@@ -17,7 +17,7 @@ class _SubscriptionWalletScreenState extends State<SubscriptionWalletScreen> wit
   Map<String, dynamic> _pricing = {};
   Map<String, dynamic> _subscriptionStatus = {};
   Map<String, dynamic>? _currentUser;
-  bool _isProcessingCheckout = false;
+  final bool _isProcessingCheckout = false;
 
   @override
   void initState() {
@@ -66,7 +66,7 @@ class _SubscriptionWalletScreenState extends State<SubscriptionWalletScreen> wit
       context: context,
       builder: (_) => AlertDialog(
         title: Text(lang.t('Temporarily Unavailable', 'عارضی طور پر دستیاب نہیں')),
-        content: Text(lang.t('Subscriptions and credit purchases are temporarily disabled during Google Play Closed Testing.', 'گوگل پلے کلوزڈ ٹیسٹنگ کے دوران سبسکرپشنز اور کریڈٹس کی خریداری عارضی طور پر معطل ہے۔')),
+        content: Text(lang.t('Closed testing: purchases/subscriptions disabled; 24 one-time credits for eligible accounts; 8 credits per generation/variant. See Policies.', 'گوگل پلے کلوزڈ ٹیسٹنگ کے دوران سبسکرپشنز اور کریڈٹس کی خریداری عارضی طور پر معطل ہے۔')),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: Text(lang.t('OK', 'ٹھیک ہے'))),
         ],
@@ -83,6 +83,7 @@ class _SubscriptionWalletScreenState extends State<SubscriptionWalletScreen> wit
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
+        actions:[TextButton(onPressed: ()=>Navigator.push(context,MaterialPageRoute(builder: (_)=>const LegalSupportScreen(initialTab:'billing'))), child: Text(LanguageScope.of(context).t('Policies','U_OU, UcUUOOUOU�'), style: const TextStyle(color: Colors.white)))],
         backgroundColor: const Color(0xFF0284C7),
         title: Text(lang.t('Subscriptions & Credit Wallet', 'سبسکرپشن اور کریڈٹ والٹ'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white)),
         bottom: TabBar(

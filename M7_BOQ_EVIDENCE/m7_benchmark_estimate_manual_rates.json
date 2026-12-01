@@ -1,0 +1,2112 @@
+{
+  "assumption_values": {
+    "brick_height_ft": 0.25,
+    "brick_length_ft": 0.75,
+    "brick_wastage_pct": 5.0,
+    "brick_width_ft": 0.375,
+    "cement_bag_volume_cft": 1.25,
+    "concrete_mix_aggregate_ratio": 4.0,
+    "concrete_mix_cement_ratio": 1.0,
+    "concrete_mix_sand_ratio": 2.0,
+    "default_slab_thickness_ft": 0.75,
+    "electrical_allowance_per_sqft": 140.0,
+    "flooring_wastage_pct": 5.0,
+    "foundation_depth_ft": 1.5,
+    "foundation_width_factor": 1.5,
+    "pcc_thickness_ft": 0.25,
+    "plaster_faces": 2,
+    "plaster_thickness_ft": 0.05,
+    "plumbing_allowance_per_sqft": 180.0,
+    "roofing_wastage_pct": 5.0,
+    "steel_kg_per_cu_ft_concrete": 6.0,
+    "usd_conversion_rate": 278.0
+  },
+  "assumptions": [
+    "Foundation excavation depth assumed at 1.5 ft; not engineer-approved.",
+    "Footing width estimated as wall thickness x 1.5; structural design not provided.",
+    "PCC layer thickness assumed at 0.25 ft.",
+    "Floor slab thickness uses CBM slab thickness or 0.75 ft when slab geometry is absent.",
+    "Concrete material quantities use a visible 1.0:2.0:4.0 volumetric mix assumption.",
+    "One cement bag is treated as 1.25 cu ft.",
+    "Brick size assumed as 0.75 x 0.375 x 0.25 ft with 5.0% wastage.",
+    "Flooring and roofing wastage allowances are 5.0% and 5.0%.",
+    "Steel quantity uses 6.0 kg per cu ft of concrete as a preliminary assumption, not structural reinforcement design.",
+    "Plaster is applied to 2 wall face(s) at 0.05 ft thickness.",
+    "Electrical allowance is 140.0 per sq ft and plumbing allowance is 180.0 per sq ft.",
+    "Currency conversion uses 278.0 PKR per USD.",
+    "Rate profile 'pakistan_user_provided_v1' uses user-provided reference rates; not market verified; effective date 2026-01-01."
+  ],
+  "cbm_fingerprint": "dbd4f17b6124f278753cb4edb2f73af9250ef4740439663bbe1d1575cbac5a86",
+  "cbm_schema_version": "1.1.0",
+  "created_at": "2026-11-27T00:00:00+00:00",
+  "currency": "PKR",
+  "estimated_total_pkr": 1556585.02,
+  "estimated_total_usd": 5599.23,
+  "estimator_version": "nakshai.boq.v1",
+  "geometry_summary": {
+    "aggregate_cft": 187.0714,
+    "bricks_count": 3559.7333,
+    "cement_bags": 37.4143,
+    "concrete_volume_cu_ft": 327.375,
+    "covered_area_sqft": 360.0,
+    "floor_area_sqft": 360.0,
+    "footing_concrete_volume_cu_ft": 57.375,
+    "foundation_volume_cu_ft": 57.375,
+    "masonry_volume_cu_ft": 238.375,
+    "open_area_sqft": 2340.0,
+    "opening_counts": {
+      "door": 2,
+      "window": 1
+    },
+    "opening_deduction_sqft": 61.5,
+    "paint_area_sqft": 735.0,
+    "pcc_volume_cu_ft": 9.5625,
+    "plaster_area_sqft": 735.0,
+    "roof_area_sqft": 270.0,
+    "roof_source": "cbm.roof.polygon",
+    "roof_source_entity_ids": [
+      "roof_main"
+    ],
+    "room_areas": [
+      {
+        "area_sqft": 180.0,
+        "declared_area_sqft": 180.0,
+        "id": "room_ground",
+        "level_id": "lvl_0",
+        "name": "Drawing Room",
+        "room_type": "drawing_room"
+      },
+      {
+        "area_sqft": 180.0,
+        "declared_area_sqft": 180.0,
+        "id": "room_upper",
+        "level_id": "lvl_1",
+        "name": "Bedroom",
+        "room_type": "bedroom"
+      }
+    ],
+    "sand_cft": 93.5357,
+    "site_area_sqft": 1350.0,
+    "slab_area_sqft": 360.0,
+    "slab_volume_cu_ft": 270.0,
+    "slabs": [
+      {
+        "area_sqft": 180.0,
+        "id": "slab_ground",
+        "level_id": "lvl_0",
+        "thickness_ft": 0.75,
+        "volume_cu_ft": 135.0
+      },
+      {
+        "area_sqft": 180.0,
+        "id": "slab_upper",
+        "level_id": "lvl_1",
+        "thickness_ft": 0.75,
+        "volume_cu_ft": 135.0
+      }
+    ],
+    "steel_kg": 1964.25,
+    "wall_count": 3,
+    "wall_metrics": [
+      {
+        "gross_face_area_sqft": 165.0,
+        "height_ft": 11.0,
+        "id": "wall_ground_west",
+        "length_ft": 15.0,
+        "level_id": "lvl_0",
+        "masonry_volume_cu_ft": 74.5,
+        "net_face_area_sqft": 149.0,
+        "net_length_ft": 11.0,
+        "opening_deduction_sqft": 16.0,
+        "source_opening_ids": [
+          "window_ground"
+        ],
+        "thickness_ft": 0.5
+      },
+      {
+        "gross_face_area_sqft": 132.0,
+        "height_ft": 11.0,
+        "id": "wall_ground_south",
+        "length_ft": 12.0,
+        "level_id": "lvl_0",
+        "masonry_volume_cu_ft": 80.625,
+        "net_face_area_sqft": 107.5,
+        "net_length_ft": 8.5,
+        "opening_deduction_sqft": 24.5,
+        "source_opening_ids": [
+          "door_ground"
+        ],
+        "thickness_ft": 0.75
+      },
+      {
+        "gross_face_area_sqft": 132.0,
+        "height_ft": 11.0,
+        "id": "wall_upper_south",
+        "length_ft": 12.0,
+        "level_id": "lvl_1",
+        "masonry_volume_cu_ft": 83.25,
+        "net_face_area_sqft": 111.0,
+        "net_length_ft": 9.0,
+        "opening_deduction_sqft": 21.0,
+        "source_opening_ids": [
+          "door_upper"
+        ],
+        "thickness_ft": 0.75
+      }
+    ],
+    "wall_net_face_area_sqft": 367.5,
+    "warnings": []
+  },
+  "labor_subtotal_pkr": 162583.13,
+  "labour_items": [
+    {
+      "assumption_keys": [
+        "foundation_depth_ft",
+        "foundation_width_factor"
+      ],
+      "category": "excavation",
+      "currency": "PKR",
+      "description": "Excavation labour",
+      "formula": "sum(deduped wall length x wall thickness x footing width factor x foundation depth)",
+      "key": "excavation",
+      "missing_rate": false,
+      "quantity": 57.375,
+      "quantity_source": "derived",
+      "rate": 80.0,
+      "rate_key": "labor_excavation",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 4590.0,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "foundation_depth_ft",
+        "foundation_width_factor"
+      ],
+      "category": "concrete",
+      "currency": "PKR",
+      "description": "Footing concrete labour",
+      "formula": "sum(deduped wall length x wall thickness x footing width factor x foundation depth)",
+      "key": "footing_concrete",
+      "missing_rate": false,
+      "quantity": 57.375,
+      "quantity_source": "derived",
+      "rate": 130.0,
+      "rate_key": "labor_footing_concrete",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 7458.75,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "pcc_thickness_ft"
+      ],
+      "category": "concrete",
+      "currency": "PKR",
+      "description": "PCC labour",
+      "formula": "foundation footprint area x PCC thickness",
+      "key": "pcc",
+      "missing_rate": false,
+      "quantity": 9.5625,
+      "quantity_source": "derived",
+      "rate": 110.0,
+      "rate_key": "labor_pcc",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 1051.88,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "default_slab_thickness_ft"
+      ],
+      "category": "concrete",
+      "currency": "PKR",
+      "description": "Slab concrete labour",
+      "formula": "sum(canonical slab polygon area x slab thickness) or room area x assumed thickness",
+      "key": "slab_concrete",
+      "missing_rate": false,
+      "quantity": 270.0,
+      "quantity_source": "measured",
+      "rate": 120.0,
+      "rate_key": "labor_slab_concrete",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper"
+      ],
+      "subtotal": 32400.0,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "brick_height_ft",
+        "brick_length_ft",
+        "brick_wastage_pct",
+        "brick_width_ft"
+      ],
+      "category": "masonry",
+      "currency": "PKR",
+      "description": "Masonry labour",
+      "formula": "net wall volume / brick volume x (1 + brick wastage)",
+      "key": "bricks",
+      "missing_rate": false,
+      "quantity": 3560,
+      "quantity_source": "derived",
+      "rate": 12.0,
+      "rate_key": "labor_masonry",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "subtotal": 42720.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [
+        "plaster_faces",
+        "plaster_thickness_ft"
+      ],
+      "category": "plaster",
+      "currency": "PKR",
+      "description": "Plaster labour",
+      "formula": "net wall face area x plaster faces",
+      "key": "plaster",
+      "missing_rate": false,
+      "quantity": 735.0,
+      "quantity_source": "derived",
+      "rate": 18.0,
+      "rate_key": "labor_plaster",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "subtotal": 13230.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "flooring_wastage_pct"
+      ],
+      "category": "flooring",
+      "currency": "PKR",
+      "description": "Flooring labour",
+      "formula": "sum(non-open room polygon areas) x (1 + flooring wastage)",
+      "key": "flooring",
+      "missing_rate": false,
+      "quantity": 378.0,
+      "quantity_source": "measured",
+      "rate": 45.0,
+      "rate_key": "labor_flooring",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "subtotal": 17010.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "plaster_faces"
+      ],
+      "category": "paint",
+      "currency": "PKR",
+      "description": "Painting labour",
+      "formula": "net wall face area x painted faces",
+      "key": "paint",
+      "missing_rate": true,
+      "quantity": 735.0,
+      "quantity_source": "derived",
+      "rate": 0.0,
+      "rate_key": "labor_paint",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "subtotal": 0.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [],
+      "category": "doors",
+      "currency": "PKR",
+      "description": "Door installation labour",
+      "formula": "count(cbm.openings where opening_type='door')",
+      "key": "door",
+      "missing_rate": true,
+      "quantity": 2,
+      "quantity_source": "measured",
+      "rate": 0.0,
+      "rate_key": "labor_door",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper"
+      ],
+      "subtotal": 0.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "windows",
+      "currency": "PKR",
+      "description": "Window installation labour",
+      "formula": "count(cbm.openings where opening_type='window')",
+      "key": "window",
+      "missing_rate": true,
+      "quantity": 1,
+      "quantity_source": "measured",
+      "rate": 0.0,
+      "rate_key": "labor_window",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "window_ground"
+      ],
+      "subtotal": 0.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "ventilator",
+      "currency": "PKR",
+      "description": "Ventilator installation labour",
+      "formula": "count(cbm.openings where opening_type='ventilator')",
+      "key": "ventilator",
+      "missing_rate": true,
+      "quantity": 0,
+      "quantity_source": "not_provided",
+      "rate": 0.0,
+      "rate_key": "labor_ventilator",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [],
+      "subtotal": 0.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "arch",
+      "currency": "PKR",
+      "description": "Arch installation labour",
+      "formula": "count(cbm.openings where opening_type='arch')",
+      "key": "arch",
+      "missing_rate": true,
+      "quantity": 0,
+      "quantity_source": "not_provided",
+      "rate": 0.0,
+      "rate_key": "labor_arch",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [],
+      "subtotal": 0.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [
+        "roofing_wastage_pct"
+      ],
+      "category": "roofing",
+      "currency": "PKR",
+      "description": "Roofing labour",
+      "formula": "roof footprint from cbm.roof.polygon x (1 + roofing wastage)",
+      "key": "roofing",
+      "missing_rate": false,
+      "quantity": 283.5,
+      "quantity_source": "measured",
+      "rate": 35.0,
+      "rate_key": "labor_roofing",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "roof_main"
+      ],
+      "subtotal": 9922.5,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "electrical_allowance_per_sqft"
+      ],
+      "category": "electrical",
+      "currency": "PKR",
+      "description": "Electrical labour allowance",
+      "formula": "covered area x electrical allowance per sq ft",
+      "key": "electrical",
+      "missing_rate": false,
+      "quantity": 360.0,
+      "quantity_source": "assumed",
+      "rate": 40.0,
+      "rate_key": "labor_electrical",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "subtotal": 14400.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "plumbing_allowance_per_sqft"
+      ],
+      "category": "plumbing",
+      "currency": "PKR",
+      "description": "Plumbing labour allowance",
+      "formula": "covered area x plumbing allowance per sq ft",
+      "key": "plumbing",
+      "missing_rate": false,
+      "quantity": 360.0,
+      "quantity_source": "assumed",
+      "rate": 55.0,
+      "rate_key": "labor_plumbing",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "subtotal": 19800.0,
+      "unit": "sq ft"
+    }
+  ],
+  "manual_rate_overrides": {
+    "bricks": 24.0,
+    "cement": 1500.0
+  },
+  "material_estimate": {
+    "breakdown": {
+      "canonical_estimate_schema": "nakshai.boq.estimate.v1",
+      "cbm_fingerprint": "dbd4f17b6124f278753cb4edb2f73af9250ef4740439663bbe1d1575cbac5a86",
+      "estimator_version": "nakshai.boq.v1",
+      "labour_subtotal": 162583.13,
+      "material_subtotal": 1394001.89,
+      "other_subtotal": 0.0,
+      "rate_profile_id": "pakistan_user_provided_v1"
+    },
+    "bricks_count": 3560,
+    "cement_bags": 37,
+    "covered_area_sqft": 360.0,
+    "crush_cft": 187.1,
+    "estimated_cost_pkr": 1556585.02,
+    "estimated_cost_usd": 5599.23,
+    "open_area_sqft": 2340.0,
+    "rate_per_sqft_pkr": 3200.0,
+    "sand_cft": 93.5,
+    "steel_tons": 1.964,
+    "total_plot_sqft": 1350.0
+  },
+  "material_subtotal_pkr": 1394001.89,
+  "missing_inputs": [
+    "Rate for 'labor_arch' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'labor_door' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'labor_paint' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'labor_ventilator' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'labor_window' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'paint' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate profile 'pakistan_user_provided_v1' is user-provided and not market verified."
+  ],
+  "other_cost_items": [],
+  "plumbing_electrical_pkr": 115200.0,
+  "priced_items": [
+    {
+      "assumption_keys": [
+        "foundation_depth_ft",
+        "foundation_width_factor"
+      ],
+      "category": "excavation",
+      "currency": "PKR",
+      "description": "Foundation excavation",
+      "formula": "sum(deduped wall length x wall thickness x footing width factor x foundation depth)",
+      "key": "excavation",
+      "missing_rate": false,
+      "quantity": 57.375,
+      "quantity_source": "derived",
+      "rate": 120.0,
+      "rate_key": "excavation",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 6885.0,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "foundation_depth_ft",
+        "foundation_width_factor"
+      ],
+      "category": "concrete",
+      "currency": "PKR",
+      "description": "Footing and tie-beam concrete",
+      "formula": "sum(deduped wall length x wall thickness x footing width factor x foundation depth)",
+      "key": "footing_concrete",
+      "missing_rate": false,
+      "quantity": 57.375,
+      "quantity_source": "derived",
+      "rate": 850.0,
+      "rate_key": "footing_concrete",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 48768.75,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "pcc_thickness_ft"
+      ],
+      "category": "concrete",
+      "currency": "PKR",
+      "description": "Plain cement concrete under foundation",
+      "formula": "foundation footprint area x PCC thickness",
+      "key": "pcc",
+      "missing_rate": false,
+      "quantity": 9.5625,
+      "quantity_source": "derived",
+      "rate": 450.0,
+      "rate_key": "pcc",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 4303.12,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "default_slab_thickness_ft"
+      ],
+      "category": "concrete",
+      "currency": "PKR",
+      "description": "Floor slab concrete",
+      "formula": "sum(canonical slab polygon area x slab thickness) or room area x assumed thickness",
+      "key": "slab_concrete",
+      "missing_rate": false,
+      "quantity": 270.0,
+      "quantity_source": "measured",
+      "rate": 920.0,
+      "rate_key": "slab_concrete",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper"
+      ],
+      "subtotal": 248400.0,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "brick_height_ft",
+        "brick_length_ft",
+        "brick_wastage_pct",
+        "brick_width_ft"
+      ],
+      "category": "masonry",
+      "currency": "PKR",
+      "description": "Brick masonry units",
+      "formula": "net wall volume / brick volume x (1 + brick wastage)",
+      "key": "bricks",
+      "missing_rate": false,
+      "quantity": 3560,
+      "quantity_source": "derived",
+      "rate": 24.0,
+      "rate_key": "bricks",
+      "rate_source": "manual_rate_override",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "subtotal": 85440.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [
+        "steel_kg_per_cu_ft_concrete"
+      ],
+      "category": "steel",
+      "currency": "PKR",
+      "description": "Reinforcing steel allowance",
+      "formula": "(slab concrete volume + footing concrete volume) x steel kg per cu ft",
+      "key": "steel",
+      "missing_rate": false,
+      "quantity": 1964.25,
+      "quantity_source": "assumed",
+      "rate": 265.0,
+      "rate_key": "steel",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 520526.25,
+      "unit": "kg"
+    },
+    {
+      "assumption_keys": [
+        "cement_bag_volume_cft",
+        "concrete_mix_aggregate_ratio",
+        "concrete_mix_cement_ratio",
+        "concrete_mix_sand_ratio"
+      ],
+      "category": "cement",
+      "currency": "PKR",
+      "description": "Cement for concrete",
+      "formula": "concrete volume x cement mix share / cement bag volume",
+      "key": "cement",
+      "missing_rate": false,
+      "quantity": 37.4143,
+      "quantity_source": "derived",
+      "rate": 1500.0,
+      "rate_key": "cement",
+      "rate_source": "manual_rate_override",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 56121.45,
+      "unit": "bags"
+    },
+    {
+      "assumption_keys": [
+        "concrete_mix_aggregate_ratio",
+        "concrete_mix_cement_ratio",
+        "concrete_mix_sand_ratio"
+      ],
+      "category": "sand",
+      "currency": "PKR",
+      "description": "Sand for concrete",
+      "formula": "concrete volume x sand mix share",
+      "key": "sand",
+      "missing_rate": false,
+      "quantity": 93.5357,
+      "quantity_source": "derived",
+      "rate": 45.0,
+      "rate_key": "sand",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 4209.11,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "concrete_mix_aggregate_ratio",
+        "concrete_mix_cement_ratio",
+        "concrete_mix_sand_ratio"
+      ],
+      "category": "aggregate",
+      "currency": "PKR",
+      "description": "Aggregate / crush for concrete",
+      "formula": "concrete volume x aggregate mix share",
+      "key": "aggregate",
+      "missing_rate": false,
+      "quantity": 187.0714,
+      "quantity_source": "derived",
+      "rate": 115.0,
+      "rate_key": "aggregate",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "subtotal": 21513.21,
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "plaster_faces",
+        "plaster_thickness_ft"
+      ],
+      "category": "plaster",
+      "currency": "PKR",
+      "description": "Wall and ceiling plaster",
+      "formula": "net wall face area x plaster faces",
+      "key": "plaster",
+      "missing_rate": false,
+      "quantity": 735.0,
+      "quantity_source": "derived",
+      "rate": 55.0,
+      "rate_key": "plaster",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "subtotal": 40425.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "flooring_wastage_pct"
+      ],
+      "category": "flooring",
+      "currency": "PKR",
+      "description": "Floor finish",
+      "formula": "sum(non-open room polygon areas) x (1 + flooring wastage)",
+      "key": "flooring",
+      "missing_rate": false,
+      "quantity": 378.0,
+      "quantity_source": "measured",
+      "rate": 280.0,
+      "rate_key": "flooring",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "subtotal": 105840.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "plaster_faces"
+      ],
+      "category": "paint",
+      "currency": "PKR",
+      "description": "Wall and ceiling paint",
+      "formula": "net wall face area x painted faces",
+      "key": "paint",
+      "missing_rate": true,
+      "quantity": 735.0,
+      "quantity_source": "derived",
+      "rate": 0.0,
+      "rate_key": "paint",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "subtotal": 0.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [],
+      "category": "doors",
+      "currency": "PKR",
+      "description": "Door units",
+      "formula": "count(cbm.openings where opening_type='door')",
+      "key": "door",
+      "missing_rate": false,
+      "quantity": 2,
+      "quantity_source": "measured",
+      "rate": 28000.0,
+      "rate_key": "door",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper"
+      ],
+      "subtotal": 56000.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "windows",
+      "currency": "PKR",
+      "description": "Window units",
+      "formula": "count(cbm.openings where opening_type='window')",
+      "key": "window",
+      "missing_rate": false,
+      "quantity": 1,
+      "quantity_source": "measured",
+      "rate": 18000.0,
+      "rate_key": "window",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "window_ground"
+      ],
+      "subtotal": 18000.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "ventilator",
+      "currency": "PKR",
+      "description": "Ventilator units",
+      "formula": "count(cbm.openings where opening_type='ventilator')",
+      "key": "ventilator",
+      "missing_rate": false,
+      "quantity": 0,
+      "quantity_source": "not_provided",
+      "rate": 6000.0,
+      "rate_key": "ventilator",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [],
+      "subtotal": 0.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "arch",
+      "currency": "PKR",
+      "description": "Arch units",
+      "formula": "count(cbm.openings where opening_type='arch')",
+      "key": "arch",
+      "missing_rate": false,
+      "quantity": 0,
+      "quantity_source": "not_provided",
+      "rate": 14000.0,
+      "rate_key": "arch",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [],
+      "subtotal": 0.0,
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [
+        "roofing_wastage_pct"
+      ],
+      "category": "roofing",
+      "currency": "PKR",
+      "description": "Roof finish",
+      "formula": "roof footprint from cbm.roof.polygon x (1 + roofing wastage)",
+      "key": "roofing",
+      "missing_rate": false,
+      "quantity": 283.5,
+      "quantity_source": "measured",
+      "rate": 220.0,
+      "rate_key": "roofing",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "roof_main"
+      ],
+      "subtotal": 62370.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "electrical_allowance_per_sqft"
+      ],
+      "category": "electrical",
+      "currency": "PKR",
+      "description": "Electrical allowance",
+      "formula": "covered area x electrical allowance per sq ft",
+      "key": "electrical",
+      "missing_rate": false,
+      "quantity": 360.0,
+      "quantity_source": "assumed",
+      "rate": 140.0,
+      "rate_key": "electrical",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "subtotal": 50400.0,
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "plumbing_allowance_per_sqft"
+      ],
+      "category": "plumbing",
+      "currency": "PKR",
+      "description": "Plumbing allowance",
+      "formula": "covered area x plumbing allowance per sq ft",
+      "key": "plumbing",
+      "missing_rate": false,
+      "quantity": 360.0,
+      "quantity_source": "assumed",
+      "rate": 180.0,
+      "rate_key": "plumbing",
+      "rate_source": "user-provided reference rates; not market verified",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "subtotal": 64800.0,
+      "unit": "sq ft"
+    }
+  ],
+  "project_id": "m7_evidence_benchmark",
+  "quantities": {
+    "cbm_fingerprint": "dbd4f17b6124f278753cb4edb2f73af9250ef4740439663bbe1d1575cbac5a86",
+    "estimator_version": "nakshai.boq.v1",
+    "geometry_summary": {
+      "aggregate_cft": 187.0714,
+      "bricks_count": 3559.7333,
+      "cement_bags": 37.4143,
+      "concrete_volume_cu_ft": 327.375,
+      "covered_area_sqft": 360.0,
+      "floor_area_sqft": 360.0,
+      "footing_concrete_volume_cu_ft": 57.375,
+      "foundation_volume_cu_ft": 57.375,
+      "masonry_volume_cu_ft": 238.375,
+      "open_area_sqft": 2340.0,
+      "opening_counts": {
+        "door": 2,
+        "window": 1
+      },
+      "opening_deduction_sqft": 61.5,
+      "paint_area_sqft": 735.0,
+      "pcc_volume_cu_ft": 9.5625,
+      "plaster_area_sqft": 735.0,
+      "roof_area_sqft": 270.0,
+      "roof_source": "cbm.roof.polygon",
+      "roof_source_entity_ids": [
+        "roof_main"
+      ],
+      "room_areas": [
+        {
+          "area_sqft": 180.0,
+          "declared_area_sqft": 180.0,
+          "id": "room_ground",
+          "level_id": "lvl_0",
+          "name": "Drawing Room",
+          "room_type": "drawing_room"
+        },
+        {
+          "area_sqft": 180.0,
+          "declared_area_sqft": 180.0,
+          "id": "room_upper",
+          "level_id": "lvl_1",
+          "name": "Bedroom",
+          "room_type": "bedroom"
+        }
+      ],
+      "sand_cft": 93.5357,
+      "site_area_sqft": 1350.0,
+      "slab_area_sqft": 360.0,
+      "slab_volume_cu_ft": 270.0,
+      "slabs": [
+        {
+          "area_sqft": 180.0,
+          "id": "slab_ground",
+          "level_id": "lvl_0",
+          "thickness_ft": 0.75,
+          "volume_cu_ft": 135.0
+        },
+        {
+          "area_sqft": 180.0,
+          "id": "slab_upper",
+          "level_id": "lvl_1",
+          "thickness_ft": 0.75,
+          "volume_cu_ft": 135.0
+        }
+      ],
+      "steel_kg": 1964.25,
+      "wall_count": 3,
+      "wall_metrics": [
+        {
+          "gross_face_area_sqft": 165.0,
+          "height_ft": 11.0,
+          "id": "wall_ground_west",
+          "length_ft": 15.0,
+          "level_id": "lvl_0",
+          "masonry_volume_cu_ft": 74.5,
+          "net_face_area_sqft": 149.0,
+          "net_length_ft": 11.0,
+          "opening_deduction_sqft": 16.0,
+          "source_opening_ids": [
+            "window_ground"
+          ],
+          "thickness_ft": 0.5
+        },
+        {
+          "gross_face_area_sqft": 132.0,
+          "height_ft": 11.0,
+          "id": "wall_ground_south",
+          "length_ft": 12.0,
+          "level_id": "lvl_0",
+          "masonry_volume_cu_ft": 80.625,
+          "net_face_area_sqft": 107.5,
+          "net_length_ft": 8.5,
+          "opening_deduction_sqft": 24.5,
+          "source_opening_ids": [
+            "door_ground"
+          ],
+          "thickness_ft": 0.75
+        },
+        {
+          "gross_face_area_sqft": 132.0,
+          "height_ft": 11.0,
+          "id": "wall_upper_south",
+          "length_ft": 12.0,
+          "level_id": "lvl_1",
+          "masonry_volume_cu_ft": 83.25,
+          "net_face_area_sqft": 111.0,
+          "net_length_ft": 9.0,
+          "opening_deduction_sqft": 21.0,
+          "source_opening_ids": [
+            "door_upper"
+          ],
+          "thickness_ft": 0.75
+        }
+      ],
+      "wall_net_face_area_sqft": 367.5,
+      "warnings": []
+    },
+    "line_items": [
+      {
+        "assumption_keys": [
+          "foundation_depth_ft",
+          "foundation_width_factor"
+        ],
+        "category": "excavation",
+        "description": "Foundation excavation",
+        "formula": "sum(deduped wall length x wall thickness x footing width factor x foundation depth)",
+        "key": "excavation",
+        "quantity": 57.375,
+        "quantity_source": "derived",
+        "rate_key": "excavation",
+        "source_entity_ids": [
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south"
+        ],
+        "unit": "cu ft"
+      },
+      {
+        "assumption_keys": [
+          "foundation_depth_ft",
+          "foundation_width_factor"
+        ],
+        "category": "concrete",
+        "description": "Footing and tie-beam concrete",
+        "formula": "sum(deduped wall length x wall thickness x footing width factor x foundation depth)",
+        "key": "footing_concrete",
+        "quantity": 57.375,
+        "quantity_source": "derived",
+        "rate_key": "footing_concrete",
+        "source_entity_ids": [
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south"
+        ],
+        "unit": "cu ft"
+      },
+      {
+        "assumption_keys": [
+          "pcc_thickness_ft"
+        ],
+        "category": "concrete",
+        "description": "Plain cement concrete under foundation",
+        "formula": "foundation footprint area x PCC thickness",
+        "key": "pcc",
+        "quantity": 9.5625,
+        "quantity_source": "derived",
+        "rate_key": "pcc",
+        "source_entity_ids": [
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south"
+        ],
+        "unit": "cu ft"
+      },
+      {
+        "assumption_keys": [
+          "default_slab_thickness_ft"
+        ],
+        "category": "concrete",
+        "description": "Floor slab concrete",
+        "formula": "sum(canonical slab polygon area x slab thickness) or room area x assumed thickness",
+        "key": "slab_concrete",
+        "quantity": 270.0,
+        "quantity_source": "measured",
+        "rate_key": "slab_concrete",
+        "source_entity_ids": [
+          "slab_ground",
+          "slab_upper"
+        ],
+        "unit": "cu ft"
+      },
+      {
+        "assumption_keys": [
+          "brick_height_ft",
+          "brick_length_ft",
+          "brick_wastage_pct",
+          "brick_width_ft"
+        ],
+        "category": "masonry",
+        "description": "Brick masonry units",
+        "formula": "net wall volume / brick volume x (1 + brick wastage)",
+        "key": "bricks",
+        "quantity": 3560,
+        "quantity_source": "derived",
+        "rate_key": "bricks",
+        "source_entity_ids": [
+          "door_ground",
+          "door_upper",
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south",
+          "window_ground"
+        ],
+        "unit": "nos"
+      },
+      {
+        "assumption_keys": [
+          "steel_kg_per_cu_ft_concrete"
+        ],
+        "category": "steel",
+        "description": "Reinforcing steel allowance",
+        "formula": "(slab concrete volume + footing concrete volume) x steel kg per cu ft",
+        "key": "steel",
+        "quantity": 1964.25,
+        "quantity_source": "assumed",
+        "rate_key": "steel",
+        "source_entity_ids": [
+          "slab_ground",
+          "slab_upper",
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south"
+        ],
+        "unit": "kg"
+      },
+      {
+        "assumption_keys": [
+          "cement_bag_volume_cft",
+          "concrete_mix_aggregate_ratio",
+          "concrete_mix_cement_ratio",
+          "concrete_mix_sand_ratio"
+        ],
+        "category": "cement",
+        "description": "Cement for concrete",
+        "formula": "concrete volume x cement mix share / cement bag volume",
+        "key": "cement",
+        "quantity": 37.4143,
+        "quantity_source": "derived",
+        "rate_key": "cement",
+        "source_entity_ids": [
+          "slab_ground",
+          "slab_upper",
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south"
+        ],
+        "unit": "bags"
+      },
+      {
+        "assumption_keys": [
+          "concrete_mix_aggregate_ratio",
+          "concrete_mix_cement_ratio",
+          "concrete_mix_sand_ratio"
+        ],
+        "category": "sand",
+        "description": "Sand for concrete",
+        "formula": "concrete volume x sand mix share",
+        "key": "sand",
+        "quantity": 93.5357,
+        "quantity_source": "derived",
+        "rate_key": "sand",
+        "source_entity_ids": [
+          "slab_ground",
+          "slab_upper",
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south"
+        ],
+        "unit": "cu ft"
+      },
+      {
+        "assumption_keys": [
+          "concrete_mix_aggregate_ratio",
+          "concrete_mix_cement_ratio",
+          "concrete_mix_sand_ratio"
+        ],
+        "category": "aggregate",
+        "description": "Aggregate / crush for concrete",
+        "formula": "concrete volume x aggregate mix share",
+        "key": "aggregate",
+        "quantity": 187.0714,
+        "quantity_source": "derived",
+        "rate_key": "aggregate",
+        "source_entity_ids": [
+          "slab_ground",
+          "slab_upper",
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south"
+        ],
+        "unit": "cu ft"
+      },
+      {
+        "assumption_keys": [
+          "plaster_faces",
+          "plaster_thickness_ft"
+        ],
+        "category": "plaster",
+        "description": "Wall and ceiling plaster",
+        "formula": "net wall face area x plaster faces",
+        "key": "plaster",
+        "quantity": 735.0,
+        "quantity_source": "derived",
+        "rate_key": "plaster",
+        "source_entity_ids": [
+          "door_ground",
+          "door_upper",
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south",
+          "window_ground"
+        ],
+        "unit": "sq ft"
+      },
+      {
+        "assumption_keys": [
+          "flooring_wastage_pct"
+        ],
+        "category": "flooring",
+        "description": "Floor finish",
+        "formula": "sum(non-open room polygon areas) x (1 + flooring wastage)",
+        "key": "flooring",
+        "quantity": 378.0,
+        "quantity_source": "measured",
+        "rate_key": "flooring",
+        "source_entity_ids": [
+          "room_ground",
+          "room_upper"
+        ],
+        "unit": "sq ft"
+      },
+      {
+        "assumption_keys": [
+          "plaster_faces"
+        ],
+        "category": "paint",
+        "description": "Wall and ceiling paint",
+        "formula": "net wall face area x painted faces",
+        "key": "paint",
+        "quantity": 735.0,
+        "quantity_source": "derived",
+        "rate_key": "paint",
+        "source_entity_ids": [
+          "door_ground",
+          "door_upper",
+          "wall_ground_south",
+          "wall_ground_west",
+          "wall_upper_south",
+          "window_ground"
+        ],
+        "unit": "sq ft"
+      },
+      {
+        "assumption_keys": [],
+        "category": "doors",
+        "description": "Door units",
+        "formula": "count(cbm.openings where opening_type='door')",
+        "key": "door",
+        "quantity": 2,
+        "quantity_source": "measured",
+        "rate_key": "door",
+        "source_entity_ids": [
+          "door_ground",
+          "door_upper"
+        ],
+        "unit": "nos"
+      },
+      {
+        "assumption_keys": [],
+        "category": "windows",
+        "description": "Window units",
+        "formula": "count(cbm.openings where opening_type='window')",
+        "key": "window",
+        "quantity": 1,
+        "quantity_source": "measured",
+        "rate_key": "window",
+        "source_entity_ids": [
+          "window_ground"
+        ],
+        "unit": "nos"
+      },
+      {
+        "assumption_keys": [],
+        "category": "ventilator",
+        "description": "Ventilator units",
+        "formula": "count(cbm.openings where opening_type='ventilator')",
+        "key": "ventilator",
+        "quantity": 0,
+        "quantity_source": "not_provided",
+        "rate_key": "ventilator",
+        "source_entity_ids": [],
+        "unit": "nos"
+      },
+      {
+        "assumption_keys": [],
+        "category": "arch",
+        "description": "Arch units",
+        "formula": "count(cbm.openings where opening_type='arch')",
+        "key": "arch",
+        "quantity": 0,
+        "quantity_source": "not_provided",
+        "rate_key": "arch",
+        "source_entity_ids": [],
+        "unit": "nos"
+      },
+      {
+        "assumption_keys": [
+          "roofing_wastage_pct"
+        ],
+        "category": "roofing",
+        "description": "Roof finish",
+        "formula": "roof footprint from cbm.roof.polygon x (1 + roofing wastage)",
+        "key": "roofing",
+        "quantity": 283.5,
+        "quantity_source": "measured",
+        "rate_key": "roofing",
+        "source_entity_ids": [
+          "roof_main"
+        ],
+        "unit": "sq ft"
+      },
+      {
+        "assumption_keys": [
+          "electrical_allowance_per_sqft"
+        ],
+        "category": "electrical",
+        "description": "Electrical allowance",
+        "formula": "covered area x electrical allowance per sq ft",
+        "key": "electrical",
+        "quantity": 360.0,
+        "quantity_source": "assumed",
+        "rate_key": "electrical",
+        "source_entity_ids": [
+          "room_ground",
+          "room_upper"
+        ],
+        "unit": "sq ft"
+      },
+      {
+        "assumption_keys": [
+          "plumbing_allowance_per_sqft"
+        ],
+        "category": "plumbing",
+        "description": "Plumbing allowance",
+        "formula": "covered area x plumbing allowance per sq ft",
+        "key": "plumbing",
+        "quantity": 360.0,
+        "quantity_source": "assumed",
+        "rate_key": "plumbing",
+        "source_entity_ids": [
+          "room_ground",
+          "room_upper"
+        ],
+        "unit": "sq ft"
+      }
+    ],
+    "schema": "nakshai.boq.quantities.v1",
+    "source_of_truth": "canonical_building_model",
+    "unit_conversions": {
+      "cement_bag_volume_cft": 1.25,
+      "cu_yd_to_cu_ft": 27.0,
+      "marla_to_sq_ft": 272.25,
+      "ton_to_kg": 1000.0
+    },
+    "validation_status": "geometry_complete",
+    "warnings": []
+  },
+  "rate_per_sqft_pkr": 3200.0,
+  "rate_profile": {
+    "currency": "PKR",
+    "effective_date": "2026-01-01",
+    "fx_rate_to_usd": 278.0,
+    "metadata": {
+      "market_verified": false,
+      "profile_kind": "user_provided"
+    },
+    "profile_id": "pakistan_user_provided_v1",
+    "rate_source": "user-provided reference rates; not market verified",
+    "rates": {
+      "aggregate": 115.0,
+      "arch": 14000.0,
+      "bricks": 16.0,
+      "cement": 1350.0,
+      "door": 28000.0,
+      "electrical": 140.0,
+      "excavation": 120.0,
+      "flooring": 280.0,
+      "footing_concrete": 850.0,
+      "labor_electrical": 40.0,
+      "labor_excavation": 80.0,
+      "labor_flooring": 45.0,
+      "labor_footing_concrete": 130.0,
+      "labor_joinery": 3500.0,
+      "labor_masonry": 12.0,
+      "labor_pcc": 110.0,
+      "labor_plaster": 18.0,
+      "labor_plumbing": 55.0,
+      "labor_roofing": 35.0,
+      "labor_slab_concrete": 120.0,
+      "pcc": 450.0,
+      "plaster": 55.0,
+      "plumbing": 180.0,
+      "roofing": 220.0,
+      "sand": 45.0,
+      "slab_concrete": 920.0,
+      "steel": 265.0,
+      "ventilator": 6000.0,
+      "window": 18000.0
+    },
+    "region": "Pakistan"
+  },
+  "rate_table": [
+    {
+      "currency": "PKR",
+      "description": "Aggregate / crush",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 115.0,
+      "rate_key": "aggregate",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Arch units",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 14000.0,
+      "rate_key": "arch",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Brick masonry units",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 24.0,
+      "rate_key": "bricks",
+      "source": "manual_rate_override",
+      "unit": "nos",
+      "user_overridden": true
+    },
+    {
+      "currency": "PKR",
+      "description": "Cement",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 1500.0,
+      "rate_key": "cement",
+      "source": "manual_rate_override",
+      "unit": "bags",
+      "user_overridden": true
+    },
+    {
+      "currency": "PKR",
+      "description": "Door units",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 28000.0,
+      "rate_key": "door",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Electrical allowance",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 140.0,
+      "rate_key": "electrical",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Foundation excavation",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 120.0,
+      "rate_key": "excavation",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Floor finish",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 280.0,
+      "rate_key": "flooring",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Footing and tie-beam concrete",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 850.0,
+      "rate_key": "footing_concrete",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Arch installation labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": true,
+      "rate": 0.0,
+      "rate_key": "labor_arch",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Door installation labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": true,
+      "rate": 0.0,
+      "rate_key": "labor_door",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Electrical labour allowance",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 40.0,
+      "rate_key": "labor_electrical",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Excavation labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 80.0,
+      "rate_key": "labor_excavation",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Flooring labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 45.0,
+      "rate_key": "labor_flooring",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Footing concrete labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 130.0,
+      "rate_key": "labor_footing_concrete",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Masonry labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 12.0,
+      "rate_key": "labor_masonry",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Painting labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": true,
+      "rate": 0.0,
+      "rate_key": "labor_paint",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "PCC labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 110.0,
+      "rate_key": "labor_pcc",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Plaster labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 18.0,
+      "rate_key": "labor_plaster",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Plumbing labour allowance",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 55.0,
+      "rate_key": "labor_plumbing",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Roofing labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 35.0,
+      "rate_key": "labor_roofing",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Slab concrete labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 120.0,
+      "rate_key": "labor_slab_concrete",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Ventilator installation labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": true,
+      "rate": 0.0,
+      "rate_key": "labor_ventilator",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Window installation labour",
+      "effective_date": "2026-01-01",
+      "missing_rate": true,
+      "rate": 0.0,
+      "rate_key": "labor_window",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Wall and ceiling paint",
+      "effective_date": "2026-01-01",
+      "missing_rate": true,
+      "rate": 0.0,
+      "rate_key": "paint",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Plain cement concrete",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 450.0,
+      "rate_key": "pcc",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Wall and ceiling plaster",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 55.0,
+      "rate_key": "plaster",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Plumbing allowance",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 180.0,
+      "rate_key": "plumbing",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Roof finish",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 220.0,
+      "rate_key": "roofing",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "sq ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Sand",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 45.0,
+      "rate_key": "sand",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Floor slab concrete",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 920.0,
+      "rate_key": "slab_concrete",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "cu ft",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Reinforcing steel",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 265.0,
+      "rate_key": "steel",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "kg",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Ventilator units",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 6000.0,
+      "rate_key": "ventilator",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    },
+    {
+      "currency": "PKR",
+      "description": "Window units",
+      "effective_date": "2026-01-01",
+      "missing_rate": false,
+      "rate": 18000.0,
+      "rate_key": "window",
+      "source": "user-provided reference rates; not market verified",
+      "unit": "nos",
+      "user_overridden": false
+    }
+  ],
+  "schema": "nakshai.boq.estimate.v1",
+  "source_of_truth": "canonical_building_model",
+  "stages": [
+    {
+      "items": [
+        {
+          "category": "excavation",
+          "description": "Foundation excavation",
+          "item_no": "1.1",
+          "notes": "Quantity source: derived. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 57.375,
+          "rate_key": "excavation",
+          "total_pkr": 6885.0,
+          "unit": "cu ft",
+          "unit_price_pkr": 120.0
+        }
+      ],
+      "name": "Site Preparation & Earthwork",
+      "stage_id": "stage_1"
+    },
+    {
+      "items": [],
+      "name": "Foundation & PCC / Footings",
+      "stage_id": "stage_2"
+    },
+    {
+      "items": [],
+      "name": "Brick & Block Masonry",
+      "stage_id": "stage_3"
+    },
+    {
+      "items": [
+        {
+          "category": "steel",
+          "description": "Reinforcing steel allowance",
+          "item_no": "4.1",
+          "notes": "Quantity source: assumed. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 1964.25,
+          "rate_key": "steel",
+          "total_pkr": 520526.25,
+          "unit": "kg",
+          "unit_price_pkr": 265.0
+        },
+        {
+          "category": "cement",
+          "description": "Cement for concrete",
+          "item_no": "5.1",
+          "notes": "Quantity source: derived. Rate source: manual_rate_override.",
+          "quantity": 37.4143,
+          "rate_key": "cement",
+          "total_pkr": 56121.45,
+          "unit": "bags",
+          "unit_price_pkr": 1500.0
+        },
+        {
+          "category": "sand",
+          "description": "Sand for concrete",
+          "item_no": "6.1",
+          "notes": "Quantity source: derived. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 93.5357,
+          "rate_key": "sand",
+          "total_pkr": 4209.11,
+          "unit": "cu ft",
+          "unit_price_pkr": 45.0
+        },
+        {
+          "category": "aggregate",
+          "description": "Aggregate / crush for concrete",
+          "item_no": "7.1",
+          "notes": "Quantity source: derived. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 187.0714,
+          "rate_key": "aggregate",
+          "total_pkr": 21513.21,
+          "unit": "cu ft",
+          "unit_price_pkr": 115.0
+        }
+      ],
+      "name": "RCC Slabs, Steel & Concrete",
+      "stage_id": "stage_4"
+    },
+    {
+      "items": [
+        {
+          "category": "plaster",
+          "description": "Wall and ceiling plaster",
+          "item_no": "5.1",
+          "notes": "Quantity source: derived. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 735.0,
+          "rate_key": "plaster",
+          "total_pkr": 40425.0,
+          "unit": "sq ft",
+          "unit_price_pkr": 55.0
+        },
+        {
+          "category": "paint",
+          "description": "Wall and ceiling paint",
+          "item_no": "6.1",
+          "notes": "Quantity source: derived. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 735.0,
+          "rate_key": "paint",
+          "total_pkr": 0.0,
+          "unit": "sq ft",
+          "unit_price_pkr": 0.0
+        }
+      ],
+      "name": "Plastering & Finishes",
+      "stage_id": "stage_5"
+    },
+    {
+      "items": [
+        {
+          "category": "flooring",
+          "description": "Floor finish",
+          "item_no": "6.1",
+          "notes": "Quantity source: measured. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 378.0,
+          "rate_key": "flooring",
+          "total_pkr": 105840.0,
+          "unit": "sq ft",
+          "unit_price_pkr": 280.0
+        }
+      ],
+      "name": "Flooring & Tiling",
+      "stage_id": "stage_6"
+    },
+    {
+      "items": [
+        {
+          "category": "ventilator",
+          "description": "Ventilator units",
+          "item_no": "7.1",
+          "notes": "Quantity source: not_provided. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 0,
+          "rate_key": "ventilator",
+          "total_pkr": 0.0,
+          "unit": "nos",
+          "unit_price_pkr": 6000.0
+        },
+        {
+          "category": "arch",
+          "description": "Arch units",
+          "item_no": "8.1",
+          "notes": "Quantity source: not_provided. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 0,
+          "rate_key": "arch",
+          "total_pkr": 0.0,
+          "unit": "nos",
+          "unit_price_pkr": 14000.0
+        }
+      ],
+      "name": "Doors, Windows & Joinery",
+      "stage_id": "stage_7"
+    },
+    {
+      "items": [
+        {
+          "category": "roofing",
+          "description": "Roof finish",
+          "item_no": "8.1",
+          "notes": "Quantity source: measured. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 283.5,
+          "rate_key": "roofing",
+          "total_pkr": 62370.0,
+          "unit": "sq ft",
+          "unit_price_pkr": 220.0
+        },
+        {
+          "category": "electrical",
+          "description": "Electrical allowance",
+          "item_no": "9.1",
+          "notes": "Quantity source: assumed. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 360.0,
+          "rate_key": "electrical",
+          "total_pkr": 50400.0,
+          "unit": "sq ft",
+          "unit_price_pkr": 140.0
+        },
+        {
+          "category": "plumbing",
+          "description": "Plumbing allowance",
+          "item_no": "10.1",
+          "notes": "Quantity source: assumed. Rate source: user-provided reference rates; not market verified.",
+          "quantity": 360.0,
+          "rate_key": "plumbing",
+          "total_pkr": 64800.0,
+          "unit": "sq ft",
+          "unit_price_pkr": 180.0
+        }
+      ],
+      "name": "Roofing, Electrical & Plumbing",
+      "stage_id": "stage_8"
+    }
+  ],
+  "status": "preliminary",
+  "title": "M7 Geometry Benchmark",
+  "total_covered_area_sqft": 360.0,
+  "total_plot_area_sqft": 1350.0,
+  "totals": {
+    "currency": "PKR",
+    "effective_date": "2026-01-01",
+    "labour_subtotal": 162583.13,
+    "material_subtotal": 1394001.89,
+    "other_subtotal": 0.0,
+    "pkr_per_usd_assumption": 278.0,
+    "rate_profile_source": "user-provided reference rates; not market verified",
+    "total": 1556585.02,
+    "total_pkr": 1556585.02,
+    "total_usd": 5599.23
+  },
+  "validation": {
+    "engineer_approved": false,
+    "errors": [],
+    "preliminary": true,
+    "status": "geometry_complete",
+    "warnings": [
+      "Rate for 'labor_arch' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+      "Rate for 'labor_door' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+      "Rate for 'labor_paint' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+      "Rate for 'labor_ventilator' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+      "Rate for 'labor_window' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+      "Rate for 'paint' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+      "Rate profile 'pakistan_user_provided_v1' is user-provided and not market verified."
+    ]
+  },
+  "warnings": [
+    "Rate for 'labor_arch' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'labor_door' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'labor_paint' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'labor_ventilator' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'labor_window' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate for 'paint' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.",
+    "Rate profile 'pakistan_user_provided_v1' is user-provided and not market verified."
+  ],
+  "wastage_percentage": 5.0
+}

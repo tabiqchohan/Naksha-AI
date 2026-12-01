@@ -1,0 +1,66 @@
+{
+  "backend/app/auth/auth_utils.py": {
+    "bytes": 1838,
+    "sha256": "d5d887fdfa4766b5a2592b25df9bdbb285d9ad142cf147ec5bafc10ede8e0b62"
+  },
+  "backend/app/auth/dependencies.py": {
+    "bytes": 2312,
+    "sha256": "a77ad59bdd3456504191c598c59b81d04206851f620b08e71cb7d86f5160b193"
+  },
+  "backend/app/models/auth_schemas.py": {
+    "bytes": 2659,
+    "sha256": "d7a89e9b520d206de24bef58c9049a8f9fd22f2839e706d2b4e49d7a7e30d2e9"
+  },
+  "backend/app/models/monetization_models.py": {
+    "bytes": 7648,
+    "sha256": "2215fd3ab997e655f1ba62c8765191c2b1d0be92167b7d770e79f0a06fcd1ce1"
+  },
+  "backend/app/routers/admin.py": {
+    "bytes": 16078,
+    "sha256": "e08a4e90ba9f8e46c5d16e95a175751df66ad7dc567773b2820adb100762759f"
+  },
+  "backend/app/routers/auth.py": {
+    "bytes": 10196,
+    "sha256": "22c42a1d6d74ce6fbbd0059451f1dd23f25d640da0a9aaabf97486edd21b4eb7"
+  },
+  "backend/app/routers/collaboration.py": {
+    "bytes": 8180,
+    "sha256": "7c0bcfa7bf0df97eca7ac637d48b05537f2b44c524df839c7677661cea07f818"
+  },
+  "backend/app/routers/plans.py": {
+    "bytes": 27556,
+    "sha256": "1864528296602cd0198a3edc96462cbbdcad63c57a8101d4b2297e04c84b4cca"
+  },
+  "backend/app/routers/projects.py": {
+    "bytes": 9263,
+    "sha256": "872a8c464b57c9a5b6ce5f58f06603e1f35f150e2b87c180e89e1b7fb90ee168"
+  },
+  "backend/app/services/credit_service.py": {
+    "bytes": 9132,
+    "sha256": "893e4f0ea4225ce7d81b96f4be3d21adb8cbc99f73470453ec85da7e7de1c12a"
+  },
+  "backend/app/services/project_revision_service.py": {
+    "bytes": 4764,
+    "sha256": "66a8f553e887cacfcb34002081359040c3c2ce1ea1e84dbe15cb6e75cebd1b0f"
+  },
+  "backend/tests/test_m9_platform.py": {
+    "bytes": 15443,
+    "sha256": "59d4f4eda679edf039e03aa06e4183736680c251301d4c56092b0e873da259c6"
+  },
+  "frontend/src/App.jsx": {
+    "bytes": 27197,
+    "sha256": "a722d43a950970f1692a2bf9aa86c3fcb45e554d188afbaed8cff033c46af6fa"
+  },
+  "frontend/src/lib/m9Platform.js": {
+    "bytes": 2267,
+    "sha256": "9217f5f0ee1b0b761a6eff9295cb3fb0992b3b93c022a6ba312bfef9704942e5"
+  },
+  "frontend/src/lib/m9Platform.test.js": {
+    "bytes": 2332,
+    "sha256": "e262d3989357be961adeeb0d10e3911723a89791377ecfc591ad75ca41c56a67"
+  },
+  "frontend/src/services/api.js": {
+    "bytes": 8886,
+    "sha256": "9b1d23a0565cd1adb2a02b5ea5c36f6a12cc55f58cb88a8ace24864b3bbcc099"
+  }
+}

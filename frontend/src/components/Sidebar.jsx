@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { LayoutGrid, Layers, Bath, Utensils, BedDouble, Armchair, Car, Trees, Store, Briefcase, Sparkles, ArrowRight, ShieldCheck, Sun, RefreshCw } from 'lucide-react';
+import { LayoutGrid, Layers, Bath, Utensils, BedDouble, Armchair, Car, Trees, Store, Briefcase, Sparkles, ArrowRight, ShieldCheck, ShieldAlert, Sun, RefreshCw } from 'lucide-react';
 import { suggestLayouts } from '../services/api';
 
 const PLOT_PRESETS = [
@@ -28,6 +28,7 @@ const ROOM_TEMPLATES = [
 export default function Sidebar({
   plot, onUpdatePlot, onAddRoom, selectedPreset, setSelectedPreset, buildingType = 'house', setBuildingType, floors = 1, setFloors,
   bylawsReport, vastuReport, impactSummary, variants = [], variantCompare = {}, onSelectVariant, onRecalculate, statusMessage, disclaimer, bylawsPack, setBylawsPack, bylawsPacks = [], lang = 'en',
+  complianceSummary, onOpenCompliance, onRunCompliance, complianceLoading = false,
 }) {
   const t = (en, ur) => (lang === 'ur' ? ur : en);
   const [showAdvisor, setShowAdvisor] = useState(false);
@@ -42,7 +43,7 @@ export default function Sidebar({
   };
 
   return (
-    <aside className="w-72 bg-white border-r border-slate-200 flex flex-col h-[calc(100vh-4rem)] select-none z-20 shadow-xs">
+    <aside className="w-full md:w-72 bg-white border-r border-slate-200 flex flex-col h-full md:h-[calc(100vh-4rem)] select-none z-20 shadow-xs">
       <div className="flex-1 overflow-y-auto p-4 space-y-5">
         {statusMessage && <div className="text-[11px] bg-blue-50 border border-blue-200 text-blue-800 rounded-lg p-2">{statusMessage}</div>}
         <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-3 border border-blue-200">
@@ -70,6 +71,7 @@ export default function Sidebar({
         </div>
         {(bylawsReport || vastuReport || impactSummary || variants.length > 0) && <div className="h-px bg-slate-200" />}
         {bylawsReport && <div className="rounded-xl border border-slate-200 p-3"><div className="flex items-center gap-2 mb-2"><ShieldCheck className="w-4 h-4 text-slate-700" /><span className="text-xs font-bold">Bylaws Check</span><span className={`ml-auto text-[10px] px-2 py-0.5 rounded-full ${bylawsReport.passed ? 'bg-green-100 text-green-700':'bg-amber-100 text-amber-700'}`}>{bylawsReport.passed ? 'Pass (concept)':'Needs review'}</span></div><div className="space-y-1 max-h-36 overflow-auto">{(bylawsReport.checks||[]).slice(0,6).map((c,i)=><div key={i} className="text-[10px] text-slate-600">• {c.title}: <b className={c.status==='pass'?'text-green-700':c.status==='fail'?'text-red-700':'text-amber-700'}>{c.status}</b></div>)}</div></div>}
+        {complianceSummary && <div className="rounded-xl border border-slate-200 p-3 bg-slate-50"><div className="flex items-center gap-2 mb-2"><ShieldAlert className="w-4 h-4 text-slate-700" /><span className="text-xs font-bold">Bylaw Compliance (M8)</span><span className="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">{complianceSummary.displayStatus}</span></div><div className="text-[10px] text-slate-600">Pass {complianceSummary.PASS || 0} · Fail {complianceSummary.FAIL || 0} · Warning {complianceSummary.WARNING || 0} · Not evaluated {complianceSummary.NOT_EVALUATED || 0}</div>{complianceSummary.jurisdictionStatus === 'UNSUPPORTED' && <div className="text-[10px] text-red-700 mt-1">Compliance cannot be evaluated for this jurisdiction.</div>}<div className="flex gap-2 mt-2"><button onClick={onOpenCompliance} className="px-2 py-1 bg-blue-600 text-white text-[10px] rounded-lg font-semibold">View trace</button><button onClick={onRunCompliance} disabled={complianceLoading} className="px-2 py-1 bg-white border border-slate-300 text-slate-700 text-[10px] rounded-lg font-semibold disabled:opacity-50">{complianceLoading ? 'Checking...' : 'Check'}</button></div><p className="text-[9px] text-amber-800 mt-2">Compliance assistance only, not official approval. Verify with the authority and a qualified professional.</p></div>}
         {vastuReport && <div className="rounded-xl border border-slate-200 p-3"><div className="flex items-center gap-2 mb-2"><Sun className="w-4 h-4 text-amber-600" /><span className="text-xs font-bold">Vastu Advisory</span><span className="ml-auto text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full">{vastuReport.score}/100</span></div><p className="text-[10px] text-slate-600">{vastuReport.summary}</p></div>}
         {impactSummary && <div className="rounded-xl border border-slate-200 p-3"><span className="text-xs font-bold">{t('Change Impact','تبدیلی کا اثر')}</span><div className="text-[10px] text-slate-600 mt-1">Area: {impactSummary.covered_area_sqft ?? 0} sqft · PKR {Math.round(impactSummary.estimated_cost_pkr||0).toLocaleString()} · Rooms {impactSummary.rooms_count ?? '-'}</div>
           {impactSummary.sun_ventilation && <div className="text-[9px] text-slate-500 mt-1">Sun/Vent (concept): {impactSummary.sun_ventilation.cross_ventilation}</div>}

@@ -1,0 +1,20 @@
+
+FullName                                                                                                                 Length
+--------                                                                                                                 ------
+D:\Quarter04\home-builder-app\backend\alembic\env.py                                                                       1494
+D:\Quarter04\home-builder-app\backend\alembic\script.py.mako                                                                468
+D:\Quarter04\home-builder-app\backend\alembic\versions\0001_bootstrap.py                                                   1390
+D:\Quarter04\home-builder-app\backend\alembic\versions\0002_monetization_m1_foundation.py                                  6126
+D:\Quarter04\home-builder-app\backend\alembic\versions\0003_monetization_m1_remediation.py                                 3116
+D:\Quarter04\home-builder-app\backend\alembic\versions\0004_m3_subscription_rollover.py                                    1261
+D:\Quarter04\home-builder-app\backend\alembic\versions\0005_prod_reconciliation.py                                        11784
+D:\Quarter04\home-builder-app\backend\alembic\versions\__pycache__\0001_bootstrap.cpython-312.pyc                          2259
+D:\Quarter04\home-builder-app\backend\alembic\versions\__pycache__\0002_monetization_m1_foundation.cpython-312.pyc        10024
+D:\Quarter04\home-builder-app\backend\alembic\versions\__pycache__\0003_monetization_m1_remediation.cpython-312.pyc        4985
+D:\Quarter04\home-builder-app\backend\alembic\versions\__pycache__\0004_m3_subscription_rollover.cpython-312.pyc           2256
+D:\Quarter04\home-builder-app\backend\alembic\versions\__pycache__\0005_production_schema_reconciliation.cpython-312.pyc  16936
+D:\Quarter04\home-builder-app\backend\alembic\versions\__pycache__\0005_prod_reconciliation.cpython-312.pyc               16893
+D:\Quarter04\home-builder-app\backend\alembic\__pycache__\env.cpython-312.pyc                                              2627
+
+
+

@@ -1,0 +1,100 @@
+{
+  "status": "NOT_VERIFIED_OPERATIONAL",
+  "last_updated": "2026-11-30",
+  "metrics": [
+    {
+      "name": "gross_revenue_recorded",
+      "formula": "SUM(CreditTransaction.amount WHERE status in SUCCESS/COMPLETED AND type in PURCHASE/SUBSCRIPTION/SUBSCRIPTION_PURCHASE)",
+      "sources": [
+        "credit_transactions"
+      ],
+      "not_verified": [
+        "provider_settlement",
+        "fees",
+        "taxes"
+      ]
+    },
+    {
+      "name": "net_revenue",
+      "formula": "gross - provider_fees - refunds - chargebacks +/- adjustments",
+      "sources": [
+        "provider_statements",
+        "credit_transactions",
+        "invoices"
+      ],
+      "not_verified": [
+        "provider_fees",
+        "chargebacks",
+        "adjustments"
+      ]
+    },
+    {
+      "name": "ai_cost",
+      "formula": "SUM(provider_usage * unit_cost)",
+      "sources": [
+        "provider_billing_dashboards"
+      ],
+      "not_verified": [
+        "no_cost_fields_in_db",
+        "provider_invoices"
+      ]
+    },
+    {
+      "name": "generation_credit_cost",
+      "formula": "SUM(GenerationUsage.credits_consumed)",
+      "sources": [
+        "generation_usages",
+        "credit_ledger"
+      ],
+      "not_verified": [
+        "historical_completeness"
+      ]
+    },
+    {
+      "name": "credit_consumption",
+      "formula": "SUM(credit_ledger.delta WHERE delta<0)",
+      "sources": [
+        "credit_ledger",
+        "users.credits_balance"
+      ],
+      "not_verified": [
+        "legacy_drift"
+      ]
+    },
+    {
+      "name": "refunds_releases",
+      "formula": "SUM(credit_ledger.delta WHERE delta>0 AND refund/release reason) + provider_refunds",
+      "sources": [
+        "credit_ledger",
+        "credit_transactions",
+        "provider_reports"
+      ],
+      "not_verified": [
+        "provider_refund_execution"
+      ]
+    },
+    {
+      "name": "chargebacks",
+      "formula": "SUM(provider_dispute_amount) matched to transactions",
+      "sources": [
+        "provider_dashboards"
+      ],
+      "not_verified": [
+        "no_chargeback_model",
+        "no_webhook_evidence"
+      ]
+    },
+    {
+      "name": "churn",
+      "formula": "active(N) - retained(N+1) or canceled/expired without renewal",
+      "sources": [
+        "subscriptions",
+        "activity_logs"
+      ],
+      "not_verified": [
+        "analytics_pipeline",
+        "definition"
+      ]
+    }
+  ]
+}

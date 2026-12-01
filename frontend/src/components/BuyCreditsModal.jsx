@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X, Sparkles, CreditCard, CheckCircle2 } from 'lucide-react';
 import { getPricing, purchaseCredits, verifyPayment } from '../services/api';
 
-export default function BuyCreditsModal({ isOpen, onClose, onPurchased, lang = 'en' }) {
+export default function BuyCreditsModal({ isOpen, onClose, onPurchased, onOpenPolicy, lang = 'en' }) {
   const t = (en, ur) => (lang === 'ur' ? ur : en);
   const [packs, setPacks] = useState([]);
   const [method, setMethod] = useState('stripe');
@@ -10,6 +10,7 @@ export default function BuyCreditsModal({ isOpen, onClose, onPurchased, lang = '
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+  const [pricing, setPricing] = useState(null);
   const [prevOpen, setPrevOpen] = useState(isOpen);
 
   if (isOpen !== prevOpen) {
@@ -24,20 +25,21 @@ export default function BuyCreditsModal({ isOpen, onClose, onPurchased, lang = '
     if (!isOpen) return;
     getPricing()
       .then((d) => {
+        setPricing(d);
         const list = Object.entries(d?.packs || {}).map(([credits, p]) => ({ credits: Number(credits), ...p })).sort((a, b) => a.credits - b.credits);
         setPacks(list);
       })
-      .catch(() => setPacks([
-        { credits: 10, pkr: 500, usd: 1.8, name: '10 Credits' },
-        { credits: 25, pkr: 1000, usd: 3.6, name: '25 Credits' },
-        { credits: 50, pkr: 1800, usd: 6.5, name: '50 Credits' },
-        { credits: 100, pkr: 3000, usd: 10.8, name: '100 Credits' },
-      ]));
+      .catch(() => { setPricing(null); setPacks([]); });
   }, [isOpen]);
 
   if (!isOpen) return null;
 
+  const purchasesEnabled = pricing?.subscriptions_enabled === true;
   const handleBuy = async (pack) => {
+    if (!purchasesEnabled) {
+      setError(t('Purchases are disabled during owner-approved closed testing.', 'مالک کی منظور شدہ کلوزڈ ٹیسٹنگ کے دوران خریداری غیر فعال ہے۔'));
+      return;
+    }
     setSelected(pack.credits);
     setLoading(true);
     setError('');
@@ -108,7 +110,7 @@ export default function BuyCreditsModal({ isOpen, onClose, onPurchased, lang = '
               <button onClick={handleVerify} disabled={loading || !result.transaction_id} className="mt-1 px-2.5 py-1.5 bg-slate-800 text-white rounded-lg font-semibold disabled:opacity-50">{t('Verify / Refresh','تصدیق / ریفریش')}</button>
             </div>
           )}
-          <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">Production gateways confirm via webhook. Manual Verify is disabled unless ALLOW_MANUAL_PAYMENT_VERIFY=true or dev method is used.</p>
+<div className="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1"><p>{t('Closed testing: one-time 24 credits for eligible accounts; 8 credits per generation/variant; failed operations release/refund reserved credits. Purchases/subscriptions disabled unless SUBSCRIPTIONS_ENABLED is verified enabled.','Closed testing policy applies.')}</p><button onClick={() => onOpenPolicy?.('billing')} className="text-blue-600 hover:underline font-semibold">{t('View Billing/Credit/Refund Policies','View Billing/Credit/Refund Policies')}</button></div>
         </div>
       </div>
     </div>

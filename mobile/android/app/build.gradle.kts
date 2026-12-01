@@ -7,9 +7,15 @@ plugins {
 }
 
 val keystoreProperties = Properties()
-val keystorePropertiesFile = File(System.getProperty("user.home"), "NakshaAI-Keys/key.properties")
-if (keystorePropertiesFile.exists()) {
+val keystorePropertiesFilePath = System.getenv("ANDROID_KEYSTORE_PROPERTIES")
+    ?: (project.findProperty("androidKeystoreProperties") as String?)
+val keystorePropertiesFile = keystorePropertiesFilePath?.let { file(it) }
+if (keystorePropertiesFile?.exists() == true) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+fun signingValue(name: String, propName: String): String? {
+    return System.getenv(name) ?: keystoreProperties.getProperty(propName)
 }
 
 android {
@@ -32,21 +38,30 @@ android {
 
     signingConfigs {
         create("release") {
-            if (keystorePropertiesFile.exists()) {
-                storeFile = File("C:/Users/dell/NakshaAI-Keys/naksha-ai-upload-keystore.jks")
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+            val storeFilePath = signingValue("ANDROID_KEYSTORE_PATH", "storeFile")
+            val storePasswordValue = signingValue("ANDROID_KEYSTORE_PASSWORD", "storePassword")
+            val keyAliasValue = signingValue("ANDROID_KEY_ALIAS", "keyAlias")
+            val keyPasswordValue = signingValue("ANDROID_KEY_PASSWORD", "keyPassword")
+
+            if (!storeFilePath.isNullOrBlank() && !storePasswordValue.isNullOrBlank() && !keyAliasValue.isNullOrBlank() && !keyPasswordValue.isNullOrBlank()) {
+                storeFile = file(storeFilePath)
+                storePassword = storePasswordValue
+                keyAlias = keyAliasValue
+                keyPassword = keyPasswordValue
             }
         }
     }
 
     buildTypes {
         release {
-            if (keystorePropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
+            val releaseConfig = signingConfigs.getByName("release")
+            if (releaseConfig.storeFile != null) {
+                signingConfig = releaseConfig
             } else {
-                throw GradleException("Release signing configuration (key.properties / keystore) not found at ${keystorePropertiesFile.absolutePath}. Aborting release build.")
+                throw GradleException(
+                    "Release signing is not configured. Provide ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD " +
+                    "or set ANDROID_KEYSTORE_PROPERTIES/androidKeystoreProperties to a key.properties file outside the repository."
+                )
             }
         }
     }

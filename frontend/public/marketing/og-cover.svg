@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090d16"/><stop offset="100%" stop-color="#111827"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="220" fill="#2563eb" opacity="0.12"/>
+  <circle cx="220" cy="520" r="260" fill="#4f46e5" opacity="0.10"/>
+  <rect x="72" y="72" width="72" height="72" rx="18" fill="url(#accent)"/>
+  <path d="M108 122 L108 96 L132 96 M108 108 L126 108" stroke="white" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <text x="160" y="110" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#ffffff">NAKSHA <tspan fill="#60a5fa">AI</tspan></text>
+  <text x="160" y="138" font-family="Arial, sans-serif" font-size="18" fill="#94a3b8">CONCEPT ARCHITECTURAL INTELLIGENCE</text>
+  <text x="72" y="250" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#ffffff">AI-Assisted Concept</text>
+  <text x="72" y="314" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#93c5fd">Architectural Planning</text>
+  <text x="72" y="370" font-family="Arial, sans-serif" font-size="28" fill="#cbd5e1">2D/3D workflows • BOQ estimates • Drawing exports • Compliance assistance</text>
+  <text x="72" y="420" font-family="Arial, sans-serif" font-size="22" fill="#fbbf24">Concept/design assistance only — verify with qualified professionals before construction.</text>
+  <rect x="72" y="470" width="470" height="72" rx="16" fill="#0f172a" stroke="#334155"/>
+  <text x="96" y="514" font-family="Arial, sans-serif" font-size="22" fill="#e2e8f0">Illustrative marketing graphic — not a product screenshot</text>
+</svg>

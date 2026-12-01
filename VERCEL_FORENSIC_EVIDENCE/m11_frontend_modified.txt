@@ -1,0 +1,3 @@
+frontend/index.html
+frontend/src/App.jsx
+frontend/src/components/LandingPage.jsx

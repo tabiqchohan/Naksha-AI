@@ -1,0 +1,78 @@
+{
+  "milestone": "M17",
+  "status": "PASS WITH CONDITIONS",
+  "date": "2026-11-30",
+  "repo_head": "2240d20688c93b7d0c1143f9e091e6c0aeb0320e",
+  "branch": "main",
+  "scope_complete": {
+    "operational_baseline": "PASS",
+    "monitoring_metric_catalog": "PASS (source-level)",
+    "alert_definitions": "PASS (source-level)",
+    "incident_ownership_matrix": "PASS WITH CONDITIONS",
+    "incident_runbooks": "PASS (documented, not exercised)",
+    "support_operations": "NOT VERIFIED",
+    "backup_recovery": "NOT VERIFIED",
+    "regression_maintenance": "PASS (local); remote CI NOT VERIFIED",
+    "daily_weekly_review": "PASS (template)",
+    "business_metrics": "PASS (definitions); live values NOT VERIFIED",
+    "no_unapproved_scope_expansion": "PASS"
+  },
+  "tests": {
+    "m17_targeted": "10 passed in 2.84s",
+    "backend_full": "219 passed in 96.07s",
+    "frontend_lint": "PASS; 2 pre-existing warnings",
+    "frontend_test": "45 passed, 0 failed",
+    "frontend_build": "PASS",
+    "flutter_analyze": "1 info-level issue",
+    "flutter_test": "39 passed, 0 failed"
+  },
+  "live_checks": {
+    "render_health": {
+      "timestamp_utc": "2026-11-30T18:14:15.7148458Z",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "database": "ok",
+        "version": "1.0.0",
+        "environment": "development"
+      },
+      "production_environment_parity": "NOT VERIFIED"
+    },
+    "vercel_frontend": {
+      "timestamp_utc": "2026-11-30T18:14:17.7273906Z",
+      "status": 200,
+      "title": "nakashaai",
+      "script": "/assets/index-CSagP44z.js",
+      "style": "/assets/index-Bf8S15C4.css",
+      "deployment_parity": "NOT VERIFIED - stale bundle"
+    }
+  },
+  "conditions": [
+    "Live monitoring, dashboards and alert delivery are NOT VERIFIED; no external monitoring provider is configured.",
+    "Named incident ownership/on-call rota is OWNER ACTION REQUIRED.",
+    "Production PostgreSQL backup/PITR/restore evidence is NOT VERIFIED; M12 SQLite drill is historical only.",
+    "Support channel, ticket volume, SLA and Support Lead are NOT VERIFIED.",
+    "Vercel production still serves the stale nakashaai bundle; latest deployment parity NOT VERIFIED.",
+    "Render health reports environment=development; production environment parity NOT VERIFIED.",
+    "Live payment/webhook/refund/chargeback operations are NOT VERIFIED; closed-testing policy preserved.",
+    "Live frontend analytics/funnel ingestion is NOT VERIFIED.",
+    "Remote GitHub Actions CI is NOT VERIFIED.",
+    "Dependency/security audit gaps from M14 remain for owner triage.",
+    "M11-M16 prior conditions remain preserved and unresolved where previously reported."
+  ],
+  "unapproved_actions": {
+    "commit": false,
+    "push": false,
+    "pr": false,
+    "deployment": false,
+    "production_config_change": false,
+    "production_migration": false,
+    "production_data_change": false,
+    "monitoring_service_purchase": false,
+    "publishing": false,
+    "ad_spend": false,
+    "outreach": false
+  },
+  "evidence_directory": "M17_OPERATIONS_EVIDENCE",
+  "report": "NAKSHA_AI_PHASE17_OPERATIONS_REPORT.md"
+}

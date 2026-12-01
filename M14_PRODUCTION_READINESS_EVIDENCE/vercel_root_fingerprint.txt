@@ -1,0 +1,3 @@
+﻿<title>nakashaai</title>
+<script type="module" crossorigin src="/assets/index-CSagP44z.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/index-Bf8S15C4.css">

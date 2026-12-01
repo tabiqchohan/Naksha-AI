@@ -1,0 +1,4 @@
+﻿<meta name="description" content="Naksha AI - concept architectural planning with canonical 2D/3D workflows, drawings, BOQ, and compliance assistance." />
+<title>Naksha AI | Architectural Intelligence</title>
+<script type="module" crossorigin src="/assets/index-C_otFE9H.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/index-BaFAI0Tn.css">

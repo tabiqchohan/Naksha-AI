@@ -1,0 +1,7 @@
+{
+  "target": "https://naksha-ai.vercel.app",
+  "steps": [],
+  "title": "nakashaai",
+  "body_snippet": "Building Plan (Naksha) Form\nNumber of Floors:\n1\n2\n3\n4\n5\n1. Client Information\nFull Name*\nContact Number*\nEmail Address*\nProject Name*\nPlot Area (sq.ft)*\nPlot Length*\nPlot Width*\nPlot Facing Direction*\nSelect\nEast\nWest\nNorth\nSouth\nNorth-East\nNorth-West\nSouth-East\nSouth-West\nPlot Location*\nPlot Type*\nSelect\nResidential\nCommercial\nMixed\n2. Basic Building Information\nConstruction Type*\nSelect\nBrick Masonry\nConcrete Frame\nSteel Frame\nWood Frame\nFoundation Type*\nSelect\nShallow\nDeep\nRaft\nPile\nRoof Type",
+  "has_email": true
+}

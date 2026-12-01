@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://naksha-ai.vercel.app",
+    "status": 200
+  },
+  {
+    "url": "https://naksha-ai-git-main-tabiqchohans-projects.vercel.app",
+    "status": 200
+  },
+  {
+    "url": "https://naksha-ai-tabiqchohan.vercel.app",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

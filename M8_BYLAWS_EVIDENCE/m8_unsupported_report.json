@@ -1,0 +1,35 @@
+{
+  "checks": [],
+  "compliance_determinable": false,
+  "disclaimer": "Compliance assistance only. Results are provisional, are not official approval or professional certification, and must be verified with the relevant authority and a qualified professional.",
+  "jurisdiction_id": "unknown_authority",
+  "jurisdiction_name": "Unsupported jurisdiction: unknown_authority",
+  "jurisdiction_status": "UNSUPPORTED",
+  "legal_approval_claimed": false,
+  "missing_rules": [
+    "M8-SETBACK-FRONT",
+    "M8-SETBACK-REAR",
+    "M8-SETBACK-LEFT",
+    "M8-SETBACK-RIGHT",
+    "M8-COVERAGE-GROUND",
+    "M8-FAR-MAX",
+    "M8-HEIGHT-MAX",
+    "M8-STOREYS-MAX",
+    "M8-PARKING-PROVISION",
+    "M8-VENT-HABITABLE-OPENING",
+    "M8-SAFETY-STAIR",
+    "M8-SAFETY-ROOM-DOOR"
+  ],
+  "notes": [
+    "No configured rules exist for jurisdiction 'unknown_authority'. Compliance cannot be evaluated.",
+    "No rules from another city, province, or country were applied.",
+    "Compliance assistance only. Results are provisional, are not official approval or professional certification, and must be verified with the relevant authority and a qualified professional."
+  ],
+  "overall_status": "NOT_EVALUATED",
+  "pack_id": "unknown_authority",
+  "pack_name": "Unsupported jurisdiction",
+  "project_id": "m8_evidence_compliant",
+  "requested_jurisdiction_id": "unknown_authority",
+  "rule_set_version": "NOT_AVAILABLE",
+  "verified_source_backed": false
+}

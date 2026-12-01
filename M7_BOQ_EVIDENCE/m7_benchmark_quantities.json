@@ -1,0 +1,477 @@
+{
+  "cbm_fingerprint": "dbd4f17b6124f278753cb4edb2f73af9250ef4740439663bbe1d1575cbac5a86",
+  "estimator_version": "nakshai.boq.v1",
+  "geometry_summary": {
+    "aggregate_cft": 187.0714,
+    "bricks_count": 3559.7333,
+    "cement_bags": 37.4143,
+    "concrete_volume_cu_ft": 327.375,
+    "covered_area_sqft": 360.0,
+    "floor_area_sqft": 360.0,
+    "footing_concrete_volume_cu_ft": 57.375,
+    "foundation_volume_cu_ft": 57.375,
+    "masonry_volume_cu_ft": 238.375,
+    "open_area_sqft": 2340.0,
+    "opening_counts": {
+      "door": 2,
+      "window": 1
+    },
+    "opening_deduction_sqft": 61.5,
+    "paint_area_sqft": 735.0,
+    "pcc_volume_cu_ft": 9.5625,
+    "plaster_area_sqft": 735.0,
+    "roof_area_sqft": 270.0,
+    "roof_source": "cbm.roof.polygon",
+    "roof_source_entity_ids": [
+      "roof_main"
+    ],
+    "room_areas": [
+      {
+        "area_sqft": 180.0,
+        "declared_area_sqft": 180.0,
+        "id": "room_ground",
+        "level_id": "lvl_0",
+        "name": "Drawing Room",
+        "room_type": "drawing_room"
+      },
+      {
+        "area_sqft": 180.0,
+        "declared_area_sqft": 180.0,
+        "id": "room_upper",
+        "level_id": "lvl_1",
+        "name": "Bedroom",
+        "room_type": "bedroom"
+      }
+    ],
+    "sand_cft": 93.5357,
+    "site_area_sqft": 1350.0,
+    "slab_area_sqft": 360.0,
+    "slab_volume_cu_ft": 270.0,
+    "slabs": [
+      {
+        "area_sqft": 180.0,
+        "id": "slab_ground",
+        "level_id": "lvl_0",
+        "thickness_ft": 0.75,
+        "volume_cu_ft": 135.0
+      },
+      {
+        "area_sqft": 180.0,
+        "id": "slab_upper",
+        "level_id": "lvl_1",
+        "thickness_ft": 0.75,
+        "volume_cu_ft": 135.0
+      }
+    ],
+    "steel_kg": 1964.25,
+    "wall_count": 3,
+    "wall_metrics": [
+      {
+        "gross_face_area_sqft": 165.0,
+        "height_ft": 11.0,
+        "id": "wall_ground_west",
+        "length_ft": 15.0,
+        "level_id": "lvl_0",
+        "masonry_volume_cu_ft": 74.5,
+        "net_face_area_sqft": 149.0,
+        "net_length_ft": 11.0,
+        "opening_deduction_sqft": 16.0,
+        "source_opening_ids": [
+          "window_ground"
+        ],
+        "thickness_ft": 0.5
+      },
+      {
+        "gross_face_area_sqft": 132.0,
+        "height_ft": 11.0,
+        "id": "wall_ground_south",
+        "length_ft": 12.0,
+        "level_id": "lvl_0",
+        "masonry_volume_cu_ft": 80.625,
+        "net_face_area_sqft": 107.5,
+        "net_length_ft": 8.5,
+        "opening_deduction_sqft": 24.5,
+        "source_opening_ids": [
+          "door_ground"
+        ],
+        "thickness_ft": 0.75
+      },
+      {
+        "gross_face_area_sqft": 132.0,
+        "height_ft": 11.0,
+        "id": "wall_upper_south",
+        "length_ft": 12.0,
+        "level_id": "lvl_1",
+        "masonry_volume_cu_ft": 83.25,
+        "net_face_area_sqft": 111.0,
+        "net_length_ft": 9.0,
+        "opening_deduction_sqft": 21.0,
+        "source_opening_ids": [
+          "door_upper"
+        ],
+        "thickness_ft": 0.75
+      }
+    ],
+    "wall_net_face_area_sqft": 367.5,
+    "warnings": []
+  },
+  "line_items": [
+    {
+      "assumption_keys": [
+        "foundation_depth_ft",
+        "foundation_width_factor"
+      ],
+      "category": "excavation",
+      "description": "Foundation excavation",
+      "formula": "sum(deduped wall length x wall thickness x footing width factor x foundation depth)",
+      "key": "excavation",
+      "quantity": 57.375,
+      "quantity_source": "derived",
+      "rate_key": "excavation",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "foundation_depth_ft",
+        "foundation_width_factor"
+      ],
+      "category": "concrete",
+      "description": "Footing and tie-beam concrete",
+      "formula": "sum(deduped wall length x wall thickness x footing width factor x foundation depth)",
+      "key": "footing_concrete",
+      "quantity": 57.375,
+      "quantity_source": "derived",
+      "rate_key": "footing_concrete",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "pcc_thickness_ft"
+      ],
+      "category": "concrete",
+      "description": "Plain cement concrete under foundation",
+      "formula": "foundation footprint area x PCC thickness",
+      "key": "pcc",
+      "quantity": 9.5625,
+      "quantity_source": "derived",
+      "rate_key": "pcc",
+      "source_entity_ids": [
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "default_slab_thickness_ft"
+      ],
+      "category": "concrete",
+      "description": "Floor slab concrete",
+      "formula": "sum(canonical slab polygon area x slab thickness) or room area x assumed thickness",
+      "key": "slab_concrete",
+      "quantity": 270.0,
+      "quantity_source": "measured",
+      "rate_key": "slab_concrete",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper"
+      ],
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "brick_height_ft",
+        "brick_length_ft",
+        "brick_wastage_pct",
+        "brick_width_ft"
+      ],
+      "category": "masonry",
+      "description": "Brick masonry units",
+      "formula": "net wall volume / brick volume x (1 + brick wastage)",
+      "key": "bricks",
+      "quantity": 3560,
+      "quantity_source": "derived",
+      "rate_key": "bricks",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [
+        "steel_kg_per_cu_ft_concrete"
+      ],
+      "category": "steel",
+      "description": "Reinforcing steel allowance",
+      "formula": "(slab concrete volume + footing concrete volume) x steel kg per cu ft",
+      "key": "steel",
+      "quantity": 1964.25,
+      "quantity_source": "assumed",
+      "rate_key": "steel",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "unit": "kg"
+    },
+    {
+      "assumption_keys": [
+        "cement_bag_volume_cft",
+        "concrete_mix_aggregate_ratio",
+        "concrete_mix_cement_ratio",
+        "concrete_mix_sand_ratio"
+      ],
+      "category": "cement",
+      "description": "Cement for concrete",
+      "formula": "concrete volume x cement mix share / cement bag volume",
+      "key": "cement",
+      "quantity": 37.4143,
+      "quantity_source": "derived",
+      "rate_key": "cement",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "unit": "bags"
+    },
+    {
+      "assumption_keys": [
+        "concrete_mix_aggregate_ratio",
+        "concrete_mix_cement_ratio",
+        "concrete_mix_sand_ratio"
+      ],
+      "category": "sand",
+      "description": "Sand for concrete",
+      "formula": "concrete volume x sand mix share",
+      "key": "sand",
+      "quantity": 93.5357,
+      "quantity_source": "derived",
+      "rate_key": "sand",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "concrete_mix_aggregate_ratio",
+        "concrete_mix_cement_ratio",
+        "concrete_mix_sand_ratio"
+      ],
+      "category": "aggregate",
+      "description": "Aggregate / crush for concrete",
+      "formula": "concrete volume x aggregate mix share",
+      "key": "aggregate",
+      "quantity": 187.0714,
+      "quantity_source": "derived",
+      "rate_key": "aggregate",
+      "source_entity_ids": [
+        "slab_ground",
+        "slab_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south"
+      ],
+      "unit": "cu ft"
+    },
+    {
+      "assumption_keys": [
+        "plaster_faces",
+        "plaster_thickness_ft"
+      ],
+      "category": "plaster",
+      "description": "Wall and ceiling plaster",
+      "formula": "net wall face area x plaster faces",
+      "key": "plaster",
+      "quantity": 735.0,
+      "quantity_source": "derived",
+      "rate_key": "plaster",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "flooring_wastage_pct"
+      ],
+      "category": "flooring",
+      "description": "Floor finish",
+      "formula": "sum(non-open room polygon areas) x (1 + flooring wastage)",
+      "key": "flooring",
+      "quantity": 378.0,
+      "quantity_source": "measured",
+      "rate_key": "flooring",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "plaster_faces"
+      ],
+      "category": "paint",
+      "description": "Wall and ceiling paint",
+      "formula": "net wall face area x painted faces",
+      "key": "paint",
+      "quantity": 735.0,
+      "quantity_source": "derived",
+      "rate_key": "paint",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper",
+        "wall_ground_south",
+        "wall_ground_west",
+        "wall_upper_south",
+        "window_ground"
+      ],
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [],
+      "category": "doors",
+      "description": "Door units",
+      "formula": "count(cbm.openings where opening_type='door')",
+      "key": "door",
+      "quantity": 2,
+      "quantity_source": "measured",
+      "rate_key": "door",
+      "source_entity_ids": [
+        "door_ground",
+        "door_upper"
+      ],
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "windows",
+      "description": "Window units",
+      "formula": "count(cbm.openings where opening_type='window')",
+      "key": "window",
+      "quantity": 1,
+      "quantity_source": "measured",
+      "rate_key": "window",
+      "source_entity_ids": [
+        "window_ground"
+      ],
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "ventilator",
+      "description": "Ventilator units",
+      "formula": "count(cbm.openings where opening_type='ventilator')",
+      "key": "ventilator",
+      "quantity": 0,
+      "quantity_source": "not_provided",
+      "rate_key": "ventilator",
+      "source_entity_ids": [],
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [],
+      "category": "arch",
+      "description": "Arch units",
+      "formula": "count(cbm.openings where opening_type='arch')",
+      "key": "arch",
+      "quantity": 0,
+      "quantity_source": "not_provided",
+      "rate_key": "arch",
+      "source_entity_ids": [],
+      "unit": "nos"
+    },
+    {
+      "assumption_keys": [
+        "roofing_wastage_pct"
+      ],
+      "category": "roofing",
+      "description": "Roof finish",
+      "formula": "roof footprint from cbm.roof.polygon x (1 + roofing wastage)",
+      "key": "roofing",
+      "quantity": 283.5,
+      "quantity_source": "measured",
+      "rate_key": "roofing",
+      "source_entity_ids": [
+        "roof_main"
+      ],
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "electrical_allowance_per_sqft"
+      ],
+      "category": "electrical",
+      "description": "Electrical allowance",
+      "formula": "covered area x electrical allowance per sq ft",
+      "key": "electrical",
+      "quantity": 360.0,
+      "quantity_source": "assumed",
+      "rate_key": "electrical",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "unit": "sq ft"
+    },
+    {
+      "assumption_keys": [
+        "plumbing_allowance_per_sqft"
+      ],
+      "category": "plumbing",
+      "description": "Plumbing allowance",
+      "formula": "covered area x plumbing allowance per sq ft",
+      "key": "plumbing",
+      "quantity": 360.0,
+      "quantity_source": "assumed",
+      "rate_key": "plumbing",
+      "source_entity_ids": [
+        "room_ground",
+        "room_upper"
+      ],
+      "unit": "sq ft"
+    }
+  ],
+  "schema": "nakshai.boq.quantities.v1",
+  "source_of_truth": "canonical_building_model",
+  "unit_conversions": {
+    "cement_bag_volume_cft": 1.25,
+    "cu_yd_to_cu_ft": 27.0,
+    "marla_to_sq_ft": 272.25,
+    "ton_to_kg": 1000.0
+  },
+  "validation_status": "geometry_complete",
+  "warnings": []
+}

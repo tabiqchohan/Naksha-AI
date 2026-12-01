@@ -1,0 +1,11 @@
+﻿git branch --show-current
+git rev-parse --short HEAD
+Get-Command node,npx,playwright,google-chrome,chrome,msedge,flutter,adb,emulator
+Get-ChildItem Env:* | Where-Object Name matches ANDROID|KEYSTORE|SIGN|VERCEL|DEPLOY
+flutter devices --machine
+flutter emulators
+python -m http.server 4173 --bind 127.0.0.1 (served frontend/dist)
+python M11_FINAL_VERIFICATION_EVIDENCE/capture_web.py  (Playwright local dist, viewports 375/768/1280)
+python M11_FINAL_VERIFICATION_EVIDENCE/capture_web2.py
+python M11_FINAL_VERIFICATION_EVIDENCE/check_deployed.py
+python M11_FINAL_VERIFICATION_EVIDENCE/check_deployed2.py

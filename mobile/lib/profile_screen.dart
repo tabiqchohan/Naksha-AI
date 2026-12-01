@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'services/api_service.dart';
+import 'screens/legal_support_screen.dart';
 import 'services/language_service.dart';
 import 'login_screen.dart';
 import 'buy_credits_screen.dart';
@@ -103,8 +104,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           backgroundColor: const Color(0xFF2563EB),
                           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
                         ),
-                      )
-                    ],
+                      ),
+                      ListTile(
+              leading: const Icon(Icons.gavel_rounded),
+              title: Text(lang.t('Legal, Policies & Support', 'Legal, Policies & Support')),
+              subtitle: Text(lang.t('Terms, privacy, billing, credits, FAQs, bug reporting', 'Terms, privacy, billing, credits, FAQs, bug reporting')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LegalSupportScreen())),
+            ),
+          ],
                   ),
                 )
               : SingleChildScrollView(

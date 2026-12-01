@@ -1,0 +1,24 @@
+{
+  "cbm_fingerprint": "dbd4f17b6124f278753cb4edb2f73af9250ef4740439663bbe1d1575cbac5a86",
+  "download_json_quantities_identical": true,
+  "estimator_version": "nakshai.boq.v1",
+  "manual_rate_quantities_identical": true,
+  "manual_rate_total_changed": true,
+  "pkr_vs_usd_quantities_identical": true,
+  "quantity_signature": "aggregate:187.0714:cu ft|arch:0:nos|bricks:3560:nos|cement:37.4143:bags|door:2:nos|electrical:360.0:sq ft|excavation:57.375:cu ft|flooring:378.0:sq ft|footing_concrete:57.375:cu ft|paint:735.0:sq ft|pcc:9.5625:cu ft|plaster:735.0:sq ft|plumbing:360.0:sq ft|roofing:283.5:sq ft|sand:93.5357:cu ft|slab_concrete:270.0:cu ft|steel:1964.25:kg|ventilator:0:nos|window:1:nos",
+  "rates_do_not_affect_quantities": true,
+  "snapshot_quantities_identical": true,
+  "source_cbm_entity_ids": [
+    "door_ground",
+    "door_upper",
+    "roof_main",
+    "room_ground",
+    "room_upper",
+    "slab_ground",
+    "slab_upper",
+    "wall_ground_south",
+    "wall_ground_west",
+    "wall_upper_south",
+    "window_ground"
+  ]
+}

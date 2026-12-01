@@ -1,0 +1,21 @@
+{
+  "target": "https://naksha-ai.vercel.app",
+  "reachable": [
+    {
+      "url": "https://naksha-ai.vercel.app",
+      "status": 200
+    },
+    {
+      "url": "https://naksha-ai-git-main-tabiqchohans-projects.vercel.app",
+      "status": 200
+    },
+    {
+      "url": "https://naksha-ai-tabiqchohan.vercel.app",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "shots": [
+    "D:\\Quarter04\\home-builder-app\\M11_FINAL_VERIFICATION_EVIDENCE\\deployed_375_landing.png",
+    "D:\\Quarter04\\home-builder-app\\M11_FINAL_VERIFICATION_EVIDENCE\\deployed_1280_landing.png"
+  ]
+}

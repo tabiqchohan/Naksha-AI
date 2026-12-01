@@ -1,0 +1,17 @@
+﻿HTTP/1.1 405 Method Not Allowed
+Date: Sun, 29 Nov 2026 19:49:27 GMT
+Content-Type: application/json
+Connection: keep-alive
+allow: GET
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+rndr-id: a4b438d6-7cbf-4ed1
+Server: cloudflare
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-render-origin-server: uvicorn
+cf-cache-status: DYNAMIC
+CF-RAY: a62421fe08c79d0b-SIN
+alt-svc: h3=":443"; ma=86400
+

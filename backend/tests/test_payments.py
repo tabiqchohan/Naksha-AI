@@ -44,7 +44,7 @@ def test_jazzcash_webhook_signature(client, user, monkeypatch):
     )
     txn = purchase.json()["transaction_id"]
 
-    payload = json.dumps({"pp_TxnRefNo": txn, "pp_ResponseCode": "000"}).encode()
+    payload = json.dumps({"pp_TxnRefNo": txn, "pp_ResponseCode": "000", "pp_Amount": "50000"}).encode()
     signature = hmac.new(b"test-secret", payload, hashlib.sha256).hexdigest()
 
     invalid = client.post(

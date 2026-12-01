@@ -8,6 +8,8 @@ from app.models.monetization_models import Subscription, Invoice, CreditLedger
 from app.models.auth_schemas import PurchaseCredits, PaymentResponse
 from app.auth.dependencies import get_current_active_user
 from app.services.subscription_service import SubscriptionService
+from app.services.credit_service import CreditService
+from app.services import operational_monitoring as ops
 from datetime import datetime, timezone
 from pydantic import BaseModel
 import uuid
@@ -42,14 +44,68 @@ def _parse_webhook_payload(raw: bytes) -> dict:
         return {k: v[0] for k, v in form.items() if v}
 
 
+def _mark_transaction_failed(transaction: Transaction, db: Session):
+    if transaction and transaction.status not in ["completed", "failed"]:
+        transaction.status = "failed"
+        db.commit()
+
+
+def _record_webhook_event(idempotency_ref: str, provider: str, event_ref: str, user_id: int, db: Session) -> bool:
+    if db.query(CreditLedger).filter_by(idempotency_ref=idempotency_ref).first():
+        return False
+    db.add(CreditLedger(
+        user_id=user_id,
+        entry_type="webhook_event",
+        amount=0,
+        source=provider,
+        idempotency_ref=idempotency_ref,
+        description=f"Verified {provider} webhook {event_ref}"
+    ))
+    db.commit()
+    return True
+
+
+def _amount_matches_pkr(provider_amount, expected_pkr) -> bool:
+    if provider_amount is None or expected_pkr is None:
+        return False
+    try:
+        amount = Decimal(str(provider_amount))
+        expected = Decimal(str(expected_pkr))
+    except Exception:
+        return False
+    return amount == expected or amount == expected * 100
+
+
+def _stripe_checkout_matches_transaction(obj: dict, transaction: Transaction) -> bool:
+    pack = CREDIT_PACKS.get(transaction.credits_purchased)
+    if not pack:
+        return False
+    if str(obj.get("payment_status", "")).lower() != "paid":
+        return False
+    if str(obj.get("currency", "")).lower() != "usd":
+        return False
+    amount_total = obj.get("amount_total")
+    if amount_total is None:
+        return False
+    try:
+        expected_cents = int(Decimal(str(pack["usd"])) * 100)
+        return int(Decimal(str(amount_total))) == expected_cents
+    except Exception:
+        return False
+
+
 def _apply_credits(user: User, transaction: Transaction, db: Session):
     if transaction.status == "completed":
         return False
+    if not CreditService.grant_purchase(user, transaction.transaction_id, transaction.credits_purchased or 0, db):
+        transaction.status = "completed"
+        db.commit()
+        return False
     transaction.status = "completed"
-    user.credits = (user.credits or 0) + (transaction.credits_purchased or 0)
+    db.commit()
     if plan_value(user.plan_type) == "free" and (user.credits or 0) >= 50:
         user.plan_type = "pro"
-    db.commit()
+        db.commit()
     return True
 
 
@@ -57,11 +113,25 @@ def _apply_credits(user: User, transaction: Transaction, db: Session):
 def get_pricing():
     return {
         "packs": CREDIT_PACKS,
+        "subscriptions_enabled": bool(settings.SUBSCRIPTIONS_ENABLED),
+        "plan_catalog": {
+            "free": {"usd": 0, "pkr": 0, "credits": 10, "name": "Free"},
+            "starter": {"usd": 7, "pkr": 1499, "credits": 80, "name": "Starter"},
+            "pro": {"usd": 19, "pkr": 4499, "credits": 300, "name": "Pro"},
+            "architect": {"usd": 49, "pkr": 11999, "credits": 1000, "name": "Architect"},
+            "studio": {"usd": 129, "pkr": 29999, "credits": 3000, "name": "Studio"},
+        },
         "subscriptions": {
             "starter": {"usd": 7, "pkr": 1499, "credits": 80},
             "pro": {"usd": 19, "pkr": 4499, "credits": 300},
             "architect": {"usd": 49, "pkr": 11999, "credits": 1000},
             "studio": {"usd": 129, "pkr": 29999, "credits": 3000},
+        },
+        "closed_testing": {
+            "enabled": not settings.SUBSCRIPTIONS_ENABLED,
+            "initial_allocation_credits": 24,
+            "generation_cost_credits": 8,
+            "note": "Closed-testing allocation is one-time and distinct from permanent Free plan entitlement."
         },
         "currency": {"pkr": "PKR", "usd": "USD"}
     }
@@ -116,6 +186,7 @@ def purchase_credits(req: PurchaseCredits, current_user: User = Depends(get_curr
                 db.commit()
                 return PaymentResponse(success=True, message="Redirecting to Stripe checkout.", transaction_id=txn_id, payment_url=session.url)
             except Exception as e:
+                _mark_transaction_failed(transaction, db)
                 return PaymentResponse(success=False, message=f"Stripe setup error: {e}. Configure STRIPE_SECRET_KEY on backend.", transaction_id=txn_id)
         return PaymentResponse(success=True, message="Stripe not fully configured (test placeholder). Use dev mode locally or set STRIPE_SECRET_KEY.", transaction_id=txn_id, payment_url=f"{frontend_base}/?payment=pending&txn={txn_id}&method=stripe")
     return PaymentResponse(success=True, message="Development payment record created. Verify to apply credits (configure real gateways for production).", transaction_id=txn_id)
@@ -367,22 +438,27 @@ def cancel_subscription(current_user: User = Depends(get_current_active_user), d
 
 @router.post("/webhook/stripe")
 async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
+    ops.record_payment_webhook_attempt("stripe")
     payload = await request.body()
     sig = request.headers.get("stripe-signature")
     secret = os.getenv("STRIPE_WEBHOOK_SECRET")
     stripe_key = os.getenv("STRIPE_SECRET_KEY")
+    webhook_user_id = None
     if not stripe_key or not secret:
+        ops.record_payment_webhook_failure("not_configured", "stripe")
         return {"received": True, "processed": False, "message": "Stripe webhook not configured"}
     try:
         import stripe
         stripe.api_key = stripe_key
-        event = stripe.Webhook.construct_event(payload, sig, secret)
+        try:
+            event = stripe.Webhook.construct_event(payload, sig, secret)
+        except Exception as exc:
+            ops.record_payment_webhook_failure("signature_invalid", "stripe")
+            raise HTTPException(status_code=401, detail="Invalid Stripe signature") from exc
         event_id = event.get("id")
-
-        # Idempotency check via ledger reference
-        idemp_ref = f"evt_{event_id}"
-        existing_ledger = db.query(CreditLedger).filter_by(idempotency_ref=idemp_ref).first()
-        if existing_ledger:
+        idemp_ref = f"evt_{event_id}" if event_id else None
+        if idemp_ref and db.query(CreditLedger).filter_by(idempotency_ref=idemp_ref).first():
+            ops.record_payment_webhook_duplicate("stripe")
             return {"received": True, "processed": True, "duplicate": True}
 
         event_type = event.get("type")
@@ -393,10 +469,14 @@ async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
             txn_id = meta.get("transaction_id")
             if txn_id:
                 tx = db.query(Transaction).filter(Transaction.transaction_id == txn_id).first()
-                if tx:
+                if tx and tx.payment_method == "stripe":
                     user = db.query(User).filter(User.id == tx.user_id).first()
                     if user:
-                        _apply_credits(user, tx, db)
+                        webhook_user_id = user.id
+                        if _stripe_checkout_matches_transaction(obj, tx):
+                            _apply_credits(user, tx, db)
+                        else:
+                            _mark_transaction_failed(tx, db)
             elif obj.get("mode") == "subscription":
                 user_id_str = meta.get("user_id")
                 plan_slug = meta.get("plan_slug")
@@ -405,6 +485,7 @@ async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
                 if user_id_str and plan_slug:
                     user = db.query(User).filter(User.id == int(user_id_str)).first()
                     if user:
+                        webhook_user_id = user.id
                         sub = db.query(Subscription).filter(Subscription.user_id == user.id).first()
                         if not sub:
                             sub = Subscription(
@@ -436,6 +517,7 @@ async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
                 if not sub and cust_id:
                     sub = db.query(Subscription).filter(Subscription.provider_customer_id == cust_id).first()
                 if sub:
+                    webhook_user_id = sub.user_id
                     sub.status = "active" if status_val == "active" else ("past_due" if status_val == "past_due" else sub.status)
                     if status_val in ["canceled", "unpaid"]:
                         sub.status = "canceled"
@@ -446,20 +528,20 @@ async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
             if sub_id:
                 sub = db.query(Subscription).filter(Subscription.provider_subscription_id == sub_id).first()
                 if sub:
+                    webhook_user_id = sub.user_id
                     sub.status = "expired"
                     db.commit()
 
         elif event_type == "invoice.paid":
             inv_id = obj.get("id")
             sub_id = obj.get("subscription")
-            cust_id = obj.get("customer")
             amount_paid = Decimal(str(obj.get("amount_paid", 0) / 100))
             if inv_id:
-                # Record invoice idempotently
                 existing_inv = db.query(Invoice).filter_by(provider_invoice_id=inv_id).first()
                 if not existing_inv and sub_id:
                     sub = db.query(Subscription).filter(Subscription.provider_subscription_id == sub_id).first()
                     if sub:
+                        webhook_user_id = sub.user_id
                         inv = Invoice(
                             user_id=sub.user_id,
                             subscription_id=sub.id,
@@ -479,92 +561,164 @@ async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
             if sub_id:
                 sub = db.query(Subscription).filter(Subscription.provider_subscription_id == sub_id).first()
                 if sub:
+                    webhook_user_id = sub.user_id
                     sub.status = "past_due"
                     db.commit()
 
+        if event_id and webhook_user_id is not None:
+            _record_webhook_event(idemp_ref, "stripe", event_id, webhook_user_id, db)
+        ops.record_payment_webhook_success("stripe")
         return {"received": True, "processed": True}
+    except HTTPException:
+        raise
     except Exception as e:
+        ops.record_payment_webhook_failure("processing_error", "stripe")
         raise HTTPException(status_code=400, detail=f"Webhook error: {e}")
 
 
 @router.post("/webhook/jazzcash")
 async def jazzcash_webhook(request: Request, db: Session = Depends(get_db)):
+    ops.record_payment_webhook_attempt("jazzcash")
     raw = await request.body()
     secret = os.getenv("JAZZCASH_HASH_KEY", "")
-    if secret:
-        sig = request.headers.get("x-jazzcash-signature", "")
-        expected = hmac.new(secret.encode(), raw, hashlib.sha256).hexdigest()
-        if not sig or not hmac.compare_digest(expected, sig.strip()):
-            raise HTTPException(status_code=401, detail="Invalid JazzCash signature")
+    if not secret:
+        ops.record_payment_webhook_failure("not_configured", "jazzcash")
+        raise HTTPException(status_code=503, detail="JazzCash webhook is not configured")
+    sig = request.headers.get("x-jazzcash-signature", "")
+    expected = hmac.new(secret.encode(), raw, hashlib.sha256).hexdigest()
+    if not sig or not hmac.compare_digest(expected, sig.strip()):
+        ops.record_payment_webhook_failure("signature_invalid", "jazzcash")
+        raise HTTPException(status_code=401, detail="Invalid JazzCash signature")
+
     data = _parse_webhook_payload(raw)
     txn_id = data.get("pp_TxnRefNo") or data.get("transaction_id")
+    if not txn_id:
+        ops.record_payment_webhook_failure("missing_transaction_reference", "jazzcash")
+        return {"received": True, "processed": False, "message": "JazzCash webhook missing transaction reference."}
+
+    marker_ref = f"webhook_jazzcash_{txn_id}"
+    if db.query(CreditLedger).filter_by(idempotency_ref=marker_ref).first():
+        ops.record_payment_webhook_duplicate("jazzcash")
+        return {"received": True, "processed": True, "duplicate": True}
+
+    tx = db.query(Transaction).filter(Transaction.transaction_id == txn_id).first()
+    if not tx:
+        ops.record_payment_webhook_failure("transaction_not_found", "jazzcash")
+        return {"received": True, "processed": False, "message": "JazzCash transaction not found."}
+    user = db.query(User).filter(User.id == tx.user_id).first()
+    if not user:
+        ops.record_payment_webhook_failure("owner_not_found", "jazzcash")
+        return {"received": True, "processed": False, "message": "JazzCash transaction owner not found."}
+
     code = str(data.get("pp_ResponseCode", ""))
-    if txn_id and code in ["000", "121"]:
-        tx = db.query(Transaction).filter(Transaction.transaction_id == txn_id).first()
-        if tx:
-            user = db.query(User).filter(User.id == tx.user_id).first()
-            if user:
-                _apply_credits(user, tx, db)
-                sub = db.query(Subscription).filter(Subscription.user_id == user.id, Subscription.provider == "jazzcash").order_by(Subscription.created_at.desc()).first()
-                if sub and sub.status in ["pending", "past_due"]:
-                    sub.status = "active"
-                    db.commit()
-                    db.refresh(sub)
-                    SubscriptionService.process_billing_cycle(sub, db)
-                    inv = Invoice(
-                        user_id=user.id,
-                        subscription_id=sub.id,
-                        invoice_number=f"INV-JC-{txn_id[-8:].upper()}",
-                        provider_invoice_id=txn_id,
-                        amount=Decimal(str(tx.amount_pkr)),
-                        currency="pkr",
-                        status="paid",
-                        paid_at=datetime.now(timezone.utc)
-                    )
-                    db.add(inv)
-                    db.commit()
-                return {"received": True, "processed": True}
-    return {"received": True, "processed": False, "message": "JazzCash webhook received but no valid transaction/status processed."}
+    if code not in ["000", "121"]:
+        _mark_transaction_failed(tx, db)
+        ops.record_payment_webhook_failure("provider_declined", "jazzcash")
+        return {"received": True, "processed": False, "message": "JazzCash payment was not successful."}
+    if not _amount_matches_pkr(data.get("pp_Amount"), tx.amount_pkr):
+        _mark_transaction_failed(tx, db)
+        ops.record_payment_webhook_failure("amount_mismatch", "jazzcash")
+        return {"received": True, "processed": False, "message": "JazzCash amount does not match transaction."}
+
+    _apply_credits(user, tx, db)
+    sub = db.query(Subscription).filter(Subscription.user_id == user.id, Subscription.provider == "jazzcash").order_by(Subscription.created_at.desc()).first()
+    if sub and sub.status in ["pending", "past_due"]:
+        sub.status = "active"
+        db.commit()
+        db.refresh(sub)
+        SubscriptionService.process_billing_cycle(sub, db)
+        if not db.query(Invoice).filter_by(provider_invoice_id=txn_id).first():
+            inv = Invoice(
+                user_id=user.id,
+                subscription_id=sub.id,
+                invoice_number=f"INV-JC-{txn_id[-8:].upper()}",
+                provider_invoice_id=txn_id,
+                amount=Decimal(str(tx.amount_pkr)),
+                currency="pkr",
+                status="paid",
+                paid_at=datetime.now(timezone.utc)
+            )
+            db.add(inv)
+            db.commit()
+    _record_webhook_event(marker_ref, "jazzcash", txn_id, user.id, db)
+    ops.record_payment_webhook_success("jazzcash")
+    return {"received": True, "processed": True}
 
 
 @router.post("/webhook/easypaisa")
 async def easypaisa_webhook(request: Request, db: Session = Depends(get_db)):
+    ops.record_payment_webhook_attempt("easypaisa")
     raw = await request.body()
     secret = os.getenv("EASYPAISA_HASH_KEY", "")
-    if secret:
-        sig = request.headers.get("x-easypaisa-signature", "")
-        expected = hmac.new(secret.encode(), raw, hashlib.sha256).hexdigest()
-        if not sig or not hmac.compare_digest(expected, sig.strip()):
-            raise HTTPException(status_code=401, detail="Invalid Easypaisa signature")
+    if not secret:
+        ops.record_payment_webhook_failure("not_configured", "easypaisa")
+        raise HTTPException(status_code=503, detail="Easypaisa webhook is not configured")
+    sig = request.headers.get("x-easypaisa-signature", "")
+    expected = hmac.new(secret.encode(), raw, hashlib.sha256).hexdigest()
+    if not sig or not hmac.compare_digest(expected, sig.strip()):
+        ops.record_payment_webhook_failure("signature_invalid", "easypaisa")
+        raise HTTPException(status_code=401, detail="Invalid Easypaisa signature")
+
     data = _parse_webhook_payload(raw)
     txn_id = data.get("orderRefNum") or data.get("transaction_id")
+    if not txn_id:
+        ops.record_payment_webhook_failure("missing_transaction_reference", "easypaisa")
+        return {"received": True, "processed": False, "message": "Easypaisa webhook missing transaction reference."}
+
+    marker_ref = f"webhook_easypaisa_{txn_id}"
+    if db.query(CreditLedger).filter_by(idempotency_ref=marker_ref).first():
+        ops.record_payment_webhook_duplicate("easypaisa")
+        return {"received": True, "processed": True, "duplicate": True}
+
+    tx = db.query(Transaction).filter(Transaction.transaction_id == txn_id).first()
+    if not tx:
+        ops.record_payment_webhook_failure("transaction_not_found", "easypaisa")
+        return {"received": True, "processed": False, "message": "Easypaisa transaction not found."}
+    user = db.query(User).filter(User.id == tx.user_id).first()
+    if not user:
+        ops.record_payment_webhook_failure("owner_not_found", "easypaisa")
+        return {"received": True, "processed": False, "message": "Easypaisa transaction owner not found."}
+
     status_val = str(data.get("transactionStatus", "")).lower()
-    if txn_id and status_val in ["paid", "success", "completed"]:
-        tx = db.query(Transaction).filter(Transaction.transaction_id == txn_id).first()
-        if tx:
-            user = db.query(User).filter(User.id == tx.user_id).first()
-            if user:
-                _apply_credits(user, tx, db)
-                sub = db.query(Subscription).filter(Subscription.user_id == user.id, Subscription.provider == "easypaisa").order_by(Subscription.created_at.desc()).first()
-                if sub and sub.status in ["pending", "past_due"]:
-                    sub.status = "active"
-                    db.commit()
-                    db.refresh(sub)
-                    SubscriptionService.process_billing_cycle(sub, db)
-                    inv = Invoice(
-                        user_id=user.id,
-                        subscription_id=sub.id,
-                        invoice_number=f"INV-EP-{txn_id[-8:].upper()}",
-                        provider_invoice_id=txn_id,
-                        amount=Decimal(str(tx.amount_pkr)),
-                        currency="pkr",
-                        status="paid",
-                        paid_at=datetime.now(timezone.utc)
-                    )
-                    db.add(inv)
-                    db.commit()
-                return {"received": True, "processed": True}
-    return {"received": True, "processed": False, "message": "Easypaisa webhook received but no valid transaction/status processed."}
+    if status_val not in ["paid", "success", "completed"]:
+        _mark_transaction_failed(tx, db)
+        ops.record_payment_webhook_failure("provider_declined", "easypaisa")
+        return {"received": True, "processed": False, "message": "Easypaisa payment was not successful."}
+
+    currency = str(data.get("currency", "")).upper()
+    if currency and currency != "PKR":
+        _mark_transaction_failed(tx, db)
+        ops.record_payment_webhook_failure("currency_mismatch", "easypaisa")
+        return {"received": True, "processed": False, "message": "Easypaisa currency does not match transaction."}
+    provider_amount = data.get("amount") or data.get("transactionAmount")
+    if not _amount_matches_pkr(provider_amount, tx.amount_pkr):
+        _mark_transaction_failed(tx, db)
+        ops.record_payment_webhook_failure("amount_mismatch", "easypaisa")
+        return {"received": True, "processed": False, "message": "Easypaisa amount does not match transaction."}
+
+    _apply_credits(user, tx, db)
+    sub = db.query(Subscription).filter(Subscription.user_id == user.id, Subscription.provider == "easypaisa").order_by(Subscription.created_at.desc()).first()
+    if sub and sub.status in ["pending", "past_due"]:
+        sub.status = "active"
+        db.commit()
+        db.refresh(sub)
+        SubscriptionService.process_billing_cycle(sub, db)
+        if not db.query(Invoice).filter_by(provider_invoice_id=txn_id).first():
+            inv = Invoice(
+                user_id=user.id,
+                subscription_id=sub.id,
+                invoice_number=f"INV-EP-{txn_id[-8:].upper()}",
+                provider_invoice_id=txn_id,
+                amount=Decimal(str(tx.amount_pkr)),
+                currency="pkr",
+                status="paid",
+                paid_at=datetime.now(timezone.utc)
+            )
+            db.add(inv)
+            db.commit()
+    _record_webhook_event(marker_ref, "easypaisa", txn_id, user.id, db)
+    ops.record_payment_webhook_success("easypaisa")
+    return {"received": True, "processed": True}
 
 
 @router.get("/history")

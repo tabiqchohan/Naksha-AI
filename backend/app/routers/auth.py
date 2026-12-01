@@ -22,13 +22,17 @@ from app.models.auth_schemas import (
     MessageResponse,
     PasswordResetConfirm,
     PasswordResetRequest,
+    ProfileUpdate,
     RegisterResponse,
     Token,
     UserCreate,
     UserResponse,
 )
+from app.models.monetization_models import CreditLedger, CreditUsage
 from app.models.user_models import Base, User
 from app.services.email_service import send_email
+from app.services.credit_service import CreditService
+from app.services import operational_monitoring as ops
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -93,7 +97,7 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
         username=username,
         full_name=user.full_name,
         hashed_password=get_password_hash(user.password),
-        credits=3,
+        credits=0,
         plan_type="free",
     )
     db.add(db_user)
@@ -101,7 +105,15 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
     verification_token = _issue_verification(db_user)
     db.commit()
     db.refresh(db_user)
+    if settings.SUBSCRIPTIONS_ENABLED:
+        db_user.credits = 24
+        db.commit()
+        db.refresh(db_user)
+    else:
+        CreditService.ensure_closed_testing_allocation(db_user, db)
+        db.refresh(db_user)
 
+    ops.record_business_signup()
     payload = UserResponse.model_validate(db_user).model_dump()
     payload["verification_token"] = verification_token if _debug_tokens_enabled() else None
     return payload
@@ -123,13 +135,87 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
         )
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Account is disabled")
+    CreditService.ensure_closed_testing_allocation(user, db)
     access_token = create_access_token(data={"sub": user.username})
     return {"access_token": access_token, "token_type": "bearer", "user": user}
 
 
 @router.get("/me", response_model=UserResponse)
-def get_me(current_user: User = Depends(get_current_active_user)):
+def get_me(db: Session = Depends(get_db), current_user: User = Depends(get_current_active_user)):
+    CreditService.ensure_closed_testing_allocation(current_user, db)
+    db.refresh(current_user)
     return current_user
+
+
+@router.patch("/me", response_model=UserResponse)
+def update_me(req: ProfileUpdate, db: Session = Depends(get_db), current_user: User = Depends(get_current_active_user)):
+    if not verify_password(req.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=403, detail="Current password is incorrect")
+
+    email = str(req.email).strip().lower() if req.email is not None else None
+    username = req.username.strip() if req.username is not None else None
+    if email and email != str(current_user.email).lower():
+        if db.query(User).filter(func.lower(User.email) == email, User.id != current_user.id).first():
+            raise HTTPException(status_code=400, detail="Email already registered")
+        current_user.email = email
+        current_user.is_verified = False
+        _issue_verification(current_user)
+    if username and username.lower() != current_user.username.lower():
+        if db.query(User).filter(func.lower(User.username) == username.lower(), User.id != current_user.id).first():
+            raise HTTPException(status_code=400, detail="Username already taken")
+        current_user.username = username
+    if req.full_name is not None:
+        current_user.full_name = req.full_name
+
+    db.commit()
+    db.refresh(current_user)
+    return current_user
+
+
+@router.get("/me/credits/history")
+def get_my_credit_history(db: Session = Depends(get_db), current_user: User = Depends(get_current_active_user)):
+    ledger_entries = (
+        db.query(CreditLedger)
+        .filter(CreditLedger.user_id == current_user.id)
+        .order_by(CreditLedger.created_at.desc())
+        .all()
+    )
+    usages = (
+        db.query(CreditUsage)
+        .filter(CreditUsage.user_id == current_user.id)
+        .order_by(CreditUsage.created_at.desc())
+        .all()
+    )
+    return {
+        "status": "success",
+        "user_id": current_user.id,
+        "balance": current_user.credits or 0,
+        "ledger": [
+            {
+                "id": entry.id,
+                "entry_type": entry.entry_type,
+                "amount": entry.amount,
+                "source": entry.source,
+                "idempotency_ref": entry.idempotency_ref,
+                "description": entry.description,
+                "created_at": entry.created_at,
+            }
+            for entry in ledger_entries
+        ],
+        "usages": [
+            {
+                "id": usage.id,
+                "operation_type": usage.operation_type,
+                "credit_cost": usage.credit_cost,
+                "status": usage.status,
+                "idempotency_key": usage.idempotency_key,
+                "project_id": usage.project_id,
+                "failure_reason": usage.failure_reason,
+                "created_at": usage.created_at,
+            }
+            for usage in usages
+        ],
+    }
 
 
 @router.post("/password-reset/request", response_model=MessageResponse)

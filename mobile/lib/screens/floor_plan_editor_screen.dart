@@ -50,7 +50,20 @@ class _FloorPlanEditorScreenState extends State<FloorPlanEditorScreen> {
   int _cbmRequestSequence = 0;
   bool _isSyncingCbm = false;
 
+  Map<String, dynamic>? _cbm;
+  // ignore: unused_field
+  String? _projectId;
+  // ignore: unused_field
+  int? _projectRevision;
+
   CanonicalBuildingModelData toCbm({String projectId = 'proj_mobile', String title = 'Concept Plan'}) {
+    if (_cbm != null) {
+      final copy = Map<String, dynamic>.from(_cbm!);
+      copy['project_id'] = projectId;
+      copy['title'] = title;
+      copy['material_estimate'] = _materialEstimate;
+      return CanonicalBuildingModelData.fromJson(copy);
+    }
     final site = CbmSite(plotWidth: _plot.width, plotLength: _plot.length, unit: _plot.unit);
     final levels = [CbmBuildingLevel(levelId: 'lvl_0', index: 0, name: 'Ground Floor')];
     final roomPolygons = _rooms.map((r) => CbmRoomPolygon(
@@ -61,55 +74,34 @@ class _FloorPlanEditorScreenState extends State<FloorPlanEditorScreen> {
       polygon: [[r.x, r.y], [r.x + r.width, r.y], [r.x + r.width, r.y + r.length], [r.x, r.y + r.length]],
       areaSqft: r.sqft,
     )).toList();
-
-    return CanonicalBuildingModelData(
-      projectId: projectId,
-      title: title,
-      site: site,
-      levels: levels,
-      walls: [],
-      rooms: roomPolygons,
-      materialEstimate: _materialEstimate,
-    );
+    return CanonicalBuildingModelData(projectId: projectId, title: title, site: site, levels: levels, walls: const [], rooms: roomPolygons, materialEstimate: _materialEstimate);
   }
 
   void _applyCanonicalCbm(Map<String, dynamic> cbmMap) {
     try {
       final cbm = CanonicalBuildingModelData.fromJson(cbmMap);
       setState(() {
+        _cbm = Map<String, dynamic>.from(cbmMap);
         _plot.width = cbm.site.plotWidth;
         _plot.length = cbm.site.plotLength;
         _rooms.clear();
         for (final rp in cbm.rooms) {
-          double minX = double.infinity, minY = double.infinity;
-          double maxX = double.negativeInfinity, maxY = double.negativeInfinity;
+          double minX = double.infinity, minY = double.infinity, maxX = double.negativeInfinity, maxY = double.negativeInfinity;
           for (final pt in rp.polygon) {
             if (pt.length >= 2) {
-              minX = minX < pt[0] ? minX : pt[0];
-              minY = minY < pt[1] ? minY : pt[1];
-              maxX = maxX > pt[0] ? maxX : pt[0];
-              maxY = maxY > pt[1] ? maxY : pt[1];
+              if (pt[0] < minX) minX = pt[0];
+              if (pt[1] < minY) minY = pt[1];
+              if (pt[0] > maxX) maxX = pt[0];
+              if (pt[1] > maxY) maxY = pt[1];
             }
           }
           final x = minX.isFinite ? minX : 0.0;
           final y = minY.isFinite ? minY : 0.0;
-          final w = (maxX - minX).isFinite ? (maxX - minX) : 10.0;
-          final l = (maxY - minY).isFinite ? (maxY - minY) : 10.0;
-
-          _rooms.add(RoomModel(
-            id: rp.id,
-            name: rp.name,
-            type: rp.roomType,
-            x: x,
-            y: y,
-            width: w > 0 ? w : 10,
-            length: l > 0 ? l : 10,
-            color: _colorFor(rp.roomType),
-          ));
+          final w = (maxX - minX).isFinite && (maxX - minX) > 0 ? (maxX - minX) : 10.0;
+          final l = (maxY - minY).isFinite && (maxY - minY) > 0 ? (maxY - minY) : 10.0;
+          _rooms.add(RoomModel(id: rp.id, name: rp.name, type: rp.roomType, x: x, y: y, width: w, length: l, color: _colorFor(rp.roomType)));
         }
-        if (cbm.materialEstimate != null) {
-          _materialEstimate = cbm.materialEstimate;
-        }
+        if (cbm.materialEstimate != null) _materialEstimate = cbm.materialEstimate;
       });
     } catch (_) {}
   }
@@ -153,13 +145,21 @@ class _FloorPlanEditorScreenState extends State<FloorPlanEditorScreen> {
   void _loadInitial() {
     final p = widget.initialPlan;
     if (p == null) return;
-    final data = p['floor_plan_data'] is Map ? Map<String, dynamic>.from(p['floor_plan_data']) : p;
-    final plot = data['plot'] is Map ? data['plot'] : null;
-    if (plot != null) { _plot.width = (plot['width'] as num?)?.toDouble() ?? _plot.width; _plot.length = (plot['length'] as num?)?.toDouble() ?? _plot.length; }
-    final rooms = data['rooms'];
-    if (rooms is List) _applyRooms(rooms);
+    final data = p['floor_plan_data'] is Map ? Map<String, dynamic>.from(p['floor_plan_data']) : Map<String, dynamic>.from(p);
+    _projectId = (p['project_id'] ?? p['id'] ?? data['project_id'])?.toString();
+    final rev = p['revision'] ?? data['revision'];
+    _projectRevision = rev is num ? rev.toInt() : int.tryParse('$rev');
+    final cbm = data['cbm'];
+    if (cbm is Map) {
+      _applyCanonicalCbm(Map<String, dynamic>.from(cbm));
+    } else {
+      final plot = data['plot'] is Map ? data['plot'] : null;
+      if (plot != null) { _plot.width = (plot['width'] as num?)?.toDouble() ?? _plot.width; _plot.length = (plot['length'] as num?)?.toDouble() ?? _plot.length; }
+      final rooms = data['rooms'];
+      if (rooms is List) _applyRooms(rooms);
+    }
     _bylawsReport = data['bylaws_report'] is Map ? Map<String, dynamic>.from(data['bylaws_report']) : null;
-    _materialEstimate = data['material_estimate'] is Map ? Map<String, dynamic>.from(data['material_estimate']) : null;
+    _materialEstimate = data['material_estimate'] is Map ? Map<String, dynamic>.from(data['material_estimate']) : _materialEstimate;
   }
 
   Color _colorFor(String type) {
@@ -324,7 +324,7 @@ class _FloorPlanEditorScreenState extends State<FloorPlanEditorScreen> {
             const SizedBox(height: 6),
             Text(lang.t('Open an interactive isometric concept preview. Rotate, pan, zoom, and switch floors inside the viewer.', 'انٹرایکٹو آئیسومیٹرک تصوراتی پیش نظارہ کھولیں۔ ویور میں گھمائیں، پین کریں، زوم کریں اور منزلیں تبدیل کریں۔'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: Color(0xFF475569))),
             const SizedBox(height: 16),
-            ElevatedButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Viewer3DScreen(plan: _currentPlanMap()))), icon: const Icon(Icons.open_in_new), label: Text(lang.t('Open 3D Viewer', 'تھری ڈی ویور کھولیں'))),
+            ElevatedButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Viewer3DScreen(cbm: _currentPlanMap()))), icon: const Icon(Icons.open_in_new), label: Text(lang.t('Open 3D Viewer', 'تھری ڈی ویور کھولیں'))),
           ])))))
         else Expanded(child: Row(children: [
           Container(width: 56, color: Colors.white, child: Column(children: [

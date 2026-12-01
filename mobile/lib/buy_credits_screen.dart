@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'services/api_service.dart';
 import 'services/language_service.dart';
-import 'login_screen.dart';
+import 'screens/legal_support_screen.dart';
 
 class BuyCreditsScreen extends StatefulWidget {
   const BuyCreditsScreen({super.key});
@@ -47,52 +47,28 @@ class _BuyCreditsScreenState extends State<BuyCreditsScreen> {
     }
   }
 
-  Future<bool> _ensureAuth() async {
-    final t = await ApiService.token();
-    if (t != null && t.isNotEmpty) return true;
-    if (!mounted) return false;
-    await Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
-    return (await ApiService.token()) != null;
-  }
-
   Future<void> _buy(Map p) async {
     final lang = LanguageScope.of(context);
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text(lang.t('Temporarily Unavailable', 'عارضی طور پر دستیاب نہیں')),
-        content: Text(lang.t('Subscriptions and credit purchases are temporarily disabled during Google Play Closed Testing.', 'گوگل پلے کلوزڈ ٹیسٹنگ کے دوران سبسکرپشنز اور کریڈٹس کی خریداری عارضی طور پر معطل ہے۔')),
+        title: Text(lang.t('Temporarily Unavailable', 'Ø¹Ø§Ø±Ø¶ÛŒ Ø·ÙˆØ± Ù¾Ø± Ø¯Ø³ØªÛŒØ§Ø¨ Ù†ÛÛŒÚº')),
+        content: Text(lang.t('Closed testing: purchases/subscriptions disabled; 24 one-time credits for eligible accounts; 8 credits per generation/variant; failures release/refund credits. See Policies.', 'Ú¯ÙˆÚ¯Ù„ Ù¾Ù„Û’ Ú©Ù„ÙˆØ²Úˆ Ù¹ÛŒØ³Ù¹Ù†Ú¯ Ú©Û’ Ø¯ÙˆØ±Ø§Ù† Ø³Ø¨Ø³Ú©Ø±Ù¾Ø´Ù†Ø² Ø§ÙˆØ± Ú©Ø±ÛŒÚˆÙ¹Ø³ Ú©ÛŒ Ø®Ø±ÛŒØ¯Ø§Ø±ÛŒ Ø¹Ø§Ø±Ø¶ÛŒ Ø·ÙˆØ± Ù¾Ø± Ù…Ø¹Ø·Ù„ ÛÛ’Û”')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(lang.t('OK', 'ٹھیک ہے'))),
+          TextButton(onPressed: () { Navigator.pop(context); Navigator.push(context, MaterialPageRoute(builder: (_) => const LegalSupportScreen(initialTab: 'billing'))); }, child: Text(lang.t('Policies','Policies'))),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(lang.t('OK', 'Ù¹Ú¾ÛŒÚ© ÛÛ’'))),
         ],
       ),
     );
   }
 
-  Future<void> _verify(String txn) async {
-    final lang = LanguageScope.of(context);
-    try {
-      final res = await ApiService.post('/payments/verify/$txn', {}, auth: true);
-      final msg = res['message']?.toString() ?? res.toString();
-      if (!mounted) return;
-      if (res['credits'] != null) {
-        final u = await ApiService.getUser() ?? {};
-        u['credits'] = res['credits'];
-        await ApiService.saveSession(await ApiService.getToken() ?? '', u);
-      }
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${lang.t('Verify', 'تصدیق')}: $e')));
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     final lang = LanguageScope.of(context);
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
-      appBar: AppBar(backgroundColor: Colors.white, elevation: 0, title: Text(lang.t('Buy Credits', 'کریڈٹس خریدیں'), style: const TextStyle(color: Color(0xFF0F172A)))),
+      appBar: AppBar(backgroundColor: Colors.white, elevation: 0, title: Text(lang.t('Buy Credits', 'Ú©Ø±ÛŒÚˆÙ¹Ø³ Ø®Ø±ÛŒØ¯ÛŒÚº'), style: const TextStyle(color: Color(0xFF0F172A)))),
       body: loading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
@@ -100,20 +76,20 @@ class _BuyCreditsScreenState extends State<BuyCreditsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(lang.t('Choose a Plan', 'پلان منتخب کریں'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  Text(lang.t('Choose a Plan', 'Ù¾Ù„Ø§Ù† Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚº'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 6),
-                  Text(lang.t('Backend-managed credits/payments. Manual verify is gated for production gateways.', 'کریڈٹس/ادائیگیاں بیک اینڈ سے منظم۔ پروڈکشن گیٹ ویز کے لیے مینوئل تصدیق مشروط ہے۔'), style: const TextStyle(color: Color(0xFF64748B), fontSize: 12)),
+                  Text(lang.t('Backend-managed credits/payments. Manual verify is gated for production gateways.', 'Ú©Ø±ÛŒÚˆÙ¹Ø³/Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒØ§Úº Ø¨ÛŒÚ© Ø§ÛŒÙ†Úˆ Ø³Û’ Ù…Ù†Ø¸Ù…Û” Ù¾Ø±ÙˆÚˆÚ©Ø´Ù† Ú¯ÛŒÙ¹ ÙˆÛŒØ² Ú©Û’ Ù„ÛŒÛ’ Ù…ÛŒÙ†ÙˆØ¦Ù„ ØªØµØ¯ÛŒÙ‚ Ù…Ø´Ø±ÙˆØ· ÛÛ’Û”'), style: const TextStyle(color: Color(0xFF64748B), fontSize: 12)),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
                     initialValue: method,
                     items: [
-                      DropdownMenuItem(value: 'stripe', child: Text(lang.t('Stripe (card)', 'اسٹرائپ (کارڈ)'))),
-                      DropdownMenuItem(value: 'jazzcash', child: Text(lang.t('JazzCash', 'جاز کیش'))),
-                      DropdownMenuItem(value: 'easypaisa', child: Text(lang.t('Easypaisa', 'ایزی پیسہ'))),
-                      DropdownMenuItem(value: 'dev', child: Text(lang.t('Dev/test record', 'ڈیو/ٹیسٹ ریکارڈ'))),
+                      DropdownMenuItem(value: 'stripe', child: Text(lang.t('Stripe (card)', 'Ø§Ø³Ù¹Ø±Ø§Ø¦Ù¾ (Ú©Ø§Ø±Úˆ)'))),
+                      DropdownMenuItem(value: 'jazzcash', child: Text(lang.t('JazzCash', 'Ø¬Ø§Ø² Ú©ÛŒØ´'))),
+                      DropdownMenuItem(value: 'easypaisa', child: Text(lang.t('Easypaisa', 'Ø§ÛŒØ²ÛŒ Ù¾ÛŒØ³Û'))),
+                      DropdownMenuItem(value: 'dev', child: Text(lang.t('Dev/test record', 'ÚˆÛŒÙˆ/Ù¹ÛŒØ³Ù¹ Ø±ÛŒÚ©Ø§Ø±Úˆ'))),
                     ],
                     onChanged: (v) => setState(() => method = v ?? 'stripe'),
-                    decoration: InputDecoration(labelText: lang.t('Payment Method', 'ادائیگی کا طریقہ'), border: const OutlineInputBorder()),
+                    decoration: InputDecoration(labelText: lang.t('Payment Method', 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ Ú©Ø§ Ø·Ø±ÛŒÙ‚Û'), border: const OutlineInputBorder()),
                   ),
                   const SizedBox(height: 16),
                   ...plans.map((p) => Container(
@@ -126,8 +102,8 @@ class _BuyCreditsScreenState extends State<BuyCreditsScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(p['name']?.toString() ?? '${p['credits']} ${lang.t('Credits', 'کریڈٹس')}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                                  Text('${p['credits']} ${lang.t('Credits', 'کریڈٹس')} · \$${p['usd']}', style: const TextStyle(color: Color(0xFF64748B))),
+                                  Text(p['name']?.toString() ?? '${p['credits']} ${lang.t('Credits', 'Ú©Ø±ÛŒÚˆÙ¹Ø³')}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                                  Text('${p['credits']} ${lang.t('Credits', 'Ú©Ø±ÛŒÚˆÙ¹Ø³')} Â· \$${p['usd']}', style: const TextStyle(color: Color(0xFF64748B))),
                                 ],
                               ),
                             ),
@@ -139,7 +115,7 @@ class _BuyCreditsScreenState extends State<BuyCreditsScreen> {
                                 ElevatedButton(
                                   onPressed: buyingId == '${p['credits']}' ? null : () => _buy(Map<String, dynamic>.from(p)),
                                   style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2563EB)),
-                                  child: Text(buyingId == '${p['credits']}' ? '...' : lang.t('Buy', 'خریدیں')),
+                                  child: Text(buyingId == '${p['credits']}' ? '...' : lang.t('Buy', 'Ø®Ø±ÛŒØ¯ÛŒÚº')),
                                 ),
                               ],
                             )

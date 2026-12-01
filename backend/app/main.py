@@ -1,8 +1,12 @@
 import logging
+import os
 import threading
 import time
+import uuid
+from decimal import Decimal
 
 from fastapi import Depends, FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import inspect, text
@@ -12,9 +16,10 @@ from app.config import settings
 from app.database import engine, get_db
 from app.models import project_models, user_models, monetization_models
 from app.models.monetization_models import PlanCatalog
-from decimal import Decimal
 from app.routers import auth, payments, plans, projects, collaboration, admin
+from app.services import operational_monitoring as ops
 
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper())
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
@@ -32,43 +37,71 @@ _rate_buckets: dict[tuple[str, str], tuple[float, int]] = {}
 _rate_lock = threading.Lock()
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    logger.warning("Validation error request_id=%s path=%s", getattr(request.state, "request_id", None), request.url.path)
+    return JSONResponse(status_code=422, content={"detail": "Invalid request payload.", "code": "VALIDATION_ERROR"})
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    request_id = getattr(request.state, "request_id", "unknown")
+    logger.exception("Unhandled error request_id=%s path=%s", request_id, request.url.path)
+    return JSONResponse(status_code=500, content={"detail": "Internal server error.", "request_id": request_id})
+
+
 @app.middleware("http")
 async def security_headers_and_rate_limit(request: Request, call_next):
+    request_id = request.headers.get("x-request-id") or uuid.uuid4().hex[:12]
+    request.state.request_id = request_id
     path = request.url.path
-    if request.method == "POST" and path in _auth_rate_paths:
-        client = request.client.host if request.client else "unknown"
-        key = (client, path)
-        now = time.time()
-        with _rate_lock:
-            window_start, count = _rate_buckets.get(key, (now, 0))
-            if now - window_start >= 60:
-                window_start, count = now, 0
-            count += 1
-            _rate_buckets[key] = (window_start, count)
-        if count > settings.RATE_LIMIT_AUTH_PER_MINUTE:
-            return JSONResponse(
-                status_code=429,
-                content={"detail": "Too many requests. Please try again later."},
-                headers={"Retry-After": "60"},
-            )
+    client = request.client.host if request.client else "unknown"
+    now = time.time()
 
+    content_length = request.headers.get("content-length")
+    if content_length and content_length.isdigit() and int(content_length) > settings.MAX_REQUEST_BODY_BYTES:
+        return JSONResponse(status_code=413, content={"detail": "Request body too large.", "request_id": request_id})
+
+    limit = settings.RATE_LIMIT_AUTH_PER_MINUTE if (request.method == "POST" and path in _auth_rate_paths) else settings.RATE_LIMIT_API_PER_MINUTE
+    bucket_key = (client, "auth" if path in _auth_rate_paths else "api")
+    with _rate_lock:
+        window_start, count = _rate_buckets.get(bucket_key, (now, 0))
+        if now - window_start >= 60:
+            window_start, count = now, 0
+        count += 1
+        _rate_buckets[bucket_key] = (window_start, count)
+        if len(_rate_buckets) > 5000:
+            cutoff = now - 120
+            for key, (started, _) in list(_rate_buckets.items()):
+                if started < cutoff:
+                    _rate_buckets.pop(key, None)
+    if count > limit:
+        return JSONResponse(status_code=429, content={"detail": "Too many requests. Please try again later.", "request_id": request_id}, headers={"Retry-After": "60"})
+
+    start = time.perf_counter()
     response = await call_next(request)
+    elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
+    ops.record_http_request(response.status_code, elapsed_ms)
+    response.headers.setdefault("X-Request-ID", request_id)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    response.headers.setdefault("Cross-Origin-Resource-Policy", "same-site")
     if settings.is_production:
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+    if path.startswith(settings.API_V1_STR) or path in {"/", "/health"}:
+        logger.info("request_id=%s method=%s path=%s status=%s ms=%s", request_id, request.method, path, response.status_code, elapsed_ms)
     return response
 
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
-    allow_origin_regex=r"https://(.*\.)?vercel\.app",
+    allow_origin_regex=r"https://(naksha-ai(?:-[a-z0-9-]+)?\.vercel\.app)",
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-Idempotency-Key"],
 )
 
 
@@ -112,8 +145,6 @@ def _ensure_user_columns():
 def _check_production_secrets():
     if not settings.is_production:
         return
-    if settings.SECRET_KEY.startswith("nakshai-super-secret-key-change-in-production"):
-        logger.warning("SECRET_KEY is still the default value. Set a strong SECRET_KEY in production.")
     if not settings.BACKEND_CORS_ORIGINS:
         logger.warning("BACKEND_CORS_ORIGINS is not set; using FRONTEND_URL for CORS.")
 
@@ -173,6 +204,7 @@ def health(db: Session = Depends(get_db)):
         db.execute(text("SELECT 1"))
     except Exception:
         db_status = "error"
+    ops.record_health(db_status == "ok")
     return {
         "status": "ok" if db_status == "ok" else "degraded",
         "database": db_status,

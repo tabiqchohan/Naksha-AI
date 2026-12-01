@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-11-29T19:16:21.638423Z",
+  "source_db": "M12_SECURITY_RELIABILITY_EVIDENCE\\backup_drill\\source.db",
+  "backup_file": "M12_SECURITY_RELIABILITY_EVIDENCE\\backup_drill\\source.db.bak",
+  "restored_db": "M12_SECURITY_RELIABILITY_EVIDENCE\\backup_drill\\restored.db",
+  "restored_rows": [
+    [
+      "Alpha"
+    ]
+  ],
+  "status": "PASS"
+}

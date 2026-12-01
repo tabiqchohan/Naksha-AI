@@ -1,0 +1,69 @@
+[
+  {
+    "viewport": "375",
+    "shots": [
+      "landing_full",
+      "after_start",
+      "BOQ / Cost",
+      "Compliance",
+      "Export",
+      "Credits"
+    ],
+    "overflow": false,
+    "errors": [],
+    "has_canvas": false,
+    "has_3d_text": true
+  },
+  {
+    "viewport": "768",
+    "shots": [
+      "landing_full",
+      "after_start"
+    ],
+    "overflow": false,
+    "errors": [],
+    "studio_trigger": "Start Designing",
+    "has_canvas": false,
+    "has_3d_text": true,
+    "click_errors": [
+      {
+        "BOQ / Cost": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"BOQ / Cost\").first\n    - locator resolved to <h4 class=\"text-lg font-bo"
+      },
+      {
+        "Compliance": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Compliance\").first\n    - locator resolved to <p class=\"text-base sm:tex"
+      },
+      {
+        "Export": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Export\").first\n    - locator resolved to <p class=\"text-base sm:text-lg"
+      },
+      {
+        "Credits": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Credits\").first\n    - locator resolved to <p class=\"text-sm text-slate-"
+      }
+    ]
+  },
+  {
+    "viewport": "1280",
+    "shots": [
+      "landing_full",
+      "after_start"
+    ],
+    "overflow": false,
+    "errors": [],
+    "studio_trigger": "Start Designing",
+    "has_canvas": false,
+    "has_3d_text": true,
+    "click_errors": [
+      {
+        "BOQ / Cost": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"BOQ / Cost\").first\n    - locator resolved to <h4 class=\"text-lg font-bo"
+      },
+      {
+        "Compliance": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Compliance\").first\n    - locator resolved to <p class=\"text-base sm:tex"
+      },
+      {
+        "Export": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Export\").first\n    - locator resolved to <p class=\"text-base sm:text-lg"
+      },
+      {
+        "Credits": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Credits\").first\n    - locator resolved to <p class=\"text-sm text-slate-"
+      }
+    ]
+  }
+]

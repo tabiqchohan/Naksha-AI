@@ -1,0 +1,103 @@
+[
+  {
+    "viewport": "375",
+    "steps": [],
+    "console_errors": [],
+    "page_errors": [],
+    "fatal": "Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:4173/\", waiting until \"networkidle\"\n"
+  },
+  {
+    "viewport": "768",
+    "steps": [
+      {
+        "step": "landing",
+        "status": "captured"
+      },
+      {
+        "step": "auth_modal",
+        "status": "captured",
+        "trigger": "Sign In"
+      },
+      {
+        "step": "BOQ",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"BOQ\").first\n    - locator resolved to <p class=\"text-base sm:text-lg text-slate-400 max-w-3xl mx-auto mb-10 leading-relax"
+      },
+      {
+        "step": "Compliance",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Compliance\").first\n    - locator resolved to <p class=\"text-base sm:text-lg text-slate-400 max-w-3xl mx-auto mb-10 leadin"
+      },
+      {
+        "step": "Exports",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Exports\").first\n    - locator resolved to <p class=\"text-sm font-semibold text-white\">Same CBM drives 2D, 3D, exports, an"
+      },
+      {
+        "step": "3D",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"3D\").first\n    - locator resolved to <p class=\"text-base sm:text-lg text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxe"
+      },
+      {
+        "step": "2D",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"2D\").first\n    - locator resolved to <p class=\"text-base sm:text-lg text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxe"
+      }
+    ],
+    "console_errors": [
+      "error:Access to fetch at 'https://naksha-ai-usaz.onrender.com/api/v1/plans/bylaws-packs' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "error:Failed to load resource: net::ERR_FAILED",
+      "error:Access to fetch at 'https://naksha-ai-usaz.onrender.com/api/v1/plans/cbm-estimate' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "error:Failed to load resource: net::ERR_FAILED"
+    ],
+    "page_errors": [],
+    "horizontal_overflow": false
+  },
+  {
+    "viewport": "1280",
+    "steps": [
+      {
+        "step": "landing",
+        "status": "captured"
+      },
+      {
+        "step": "auth_modal",
+        "status": "captured",
+        "trigger": "Sign In"
+      },
+      {
+        "step": "BOQ",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"BOQ\").first\n    - locator resolved to <p class=\"text-base sm:text-lg text-slate-400 max-w-3xl mx-auto mb-10 leading-relax"
+      },
+      {
+        "step": "Compliance",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Compliance\").first\n    - locator resolved to <p class=\"text-base sm:text-lg text-slate-400 max-w-3xl mx-auto mb-10 leadin"
+      },
+      {
+        "step": "Exports",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Exports\").first\n    - locator resolved to <p class=\"text-sm font-semibold text-white\">Same CBM drives 2D, 3D, exports, an"
+      },
+      {
+        "step": "3D",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"3D\").first\n    - locator resolved to <p class=\"text-base sm:text-lg text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxe"
+      },
+      {
+        "step": "2D",
+        "status": "not_captured",
+        "error": "Locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for get_by_text(\"2D\").first\n    - locator resolved to <p class=\"text-base sm:text-lg text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxe"
+      }
+    ],
+    "console_errors": [
+      "error:Access to fetch at 'https://naksha-ai-usaz.onrender.com/api/v1/plans/bylaws-packs' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "error:Failed to load resource: net::ERR_FAILED",
+      "error:Access to fetch at 'https://naksha-ai-usaz.onrender.com/api/v1/plans/cbm-estimate' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "error:Failed to load resource: net::ERR_FAILED"
+    ],
+    "page_errors": [],
+    "horizontal_overflow": false
+  }
+]

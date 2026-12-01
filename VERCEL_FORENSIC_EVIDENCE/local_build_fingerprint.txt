@@ -1,0 +1,4 @@
+﻿has_old_form=False
+has_nakashaai=False
+has_m11_landing=False
+has_start_designing=True

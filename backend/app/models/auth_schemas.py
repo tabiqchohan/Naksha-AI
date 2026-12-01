@@ -54,6 +54,13 @@ class RegisterResponse(UserResponse):
     verification_token: Optional[str] = None
 
 
+class ProfileUpdate(BaseModel):
+    email: Optional[EmailStr] = None
+    username: Optional[str] = None
+    full_name: Optional[str] = None
+    current_password: str
+
+
 class PasswordResetRequest(BaseModel):
     email: EmailStr
 

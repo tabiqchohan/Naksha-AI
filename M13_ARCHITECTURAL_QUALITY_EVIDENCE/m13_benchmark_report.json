@@ -1,0 +1,2044 @@
+{
+  "version": "m13.architectural_quality.v1",
+  "summary": {
+    "total_cases": 8,
+    "pass": 8,
+    "pass_with_warnings_or_safe_fail": 0,
+    "hard_fail": 0,
+    "infeasible_pass": 2,
+    "infeasible_total": 2,
+    "deterministic": true,
+    "ai_bypass_detected": false,
+    "overall": "PASS"
+  },
+  "cases": [
+    {
+      "case_id": "pk_5marla_25x45_g1_house",
+      "description": "Pakistan 5 Marla 25x45 ft G+1 residential benchmark",
+      "supported": true,
+      "brief": {
+        "plot_width": 25,
+        "plot_length": 45,
+        "plot_preset": "5_marla",
+        "building_type": "house",
+        "floors": 2,
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "road_facing": "east"
+      },
+      "expected": {
+        "min_rooms": 8,
+        "min_levels": 2,
+        "has_stairs": true
+      },
+      "checks": [
+        {
+          "id": "expect_min_rooms",
+          "dimension": "program",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Room count 13 >= 8",
+          "evidence": {
+            "actual": 13
+          }
+        },
+        {
+          "id": "expect_min_levels",
+          "dimension": "levels",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Level count 2 >= 2",
+          "evidence": {
+            "actual": 2
+          }
+        },
+        {
+          "id": "expect_stairs",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair presence True matches expected True",
+          "evidence": {
+            "actual": true
+          }
+        },
+        {
+          "id": "cbm_validation",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "ArchitecturalGeometryValidator.validate",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_pipeline",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMValidationPipeline.run_validation",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_adapter",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMAdapter.validate_cbm",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "containment",
+          "dimension": "containment",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "All room vertices within plot boundary",
+          "evidence": {
+            "out_of_bounds_rooms": []
+          }
+        },
+        {
+          "id": "non_positive_dims",
+          "dimension": "dimensions",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No non-positive/zero room dimensions",
+          "evidence": {
+            "rooms": []
+          }
+        },
+        {
+          "id": "overlaps",
+          "dimension": "overlaps",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No room overlaps",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "opening_host_validity",
+          "dimension": "openings",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Opening host validity/intersections",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "wall_dedup",
+          "dimension": "walls",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Wall deduplication diagnostic (dedup is allowed; duplicates indicate normalization opportunity)",
+          "evidence": {
+            "original": 54,
+            "deduped": 54
+          }
+        },
+        {
+          "id": "stair_connectivity",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair connectivity/floor consistency",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "bylaws_pakistan_generic",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for pakistan_generic (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "bylaws_dha_lahore",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for dha_lahore (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "scene_contract",
+          "dimension": "2d_3d_consistency",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "3D scene contract structural consistency with CBM",
+          "evidence": {
+            "levels": 2,
+            "rooms": 13,
+            "walls": 54,
+            "openings": 26,
+            "stairs": 1,
+            "source": "python_structural_mirror; see frontend cbmScene.test.js for JS contract"
+          }
+        },
+        {
+          "id": "drawings_exports",
+          "dimension": "drawings_exports",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Drawings/export generation consistency",
+          "evidence": {
+            "dxf_bytes": 56546,
+            "pdf_bytes": 81815,
+            "png_bytes": 77144,
+            "sheets": 9
+          }
+        },
+        {
+          "id": "boq_reproducibility",
+          "dimension": "boq",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "BOQ deterministic reproducibility",
+          "evidence": {
+            "same_quantities": true,
+            "same_totals": true,
+            "fingerprint": "216346293670144f9be2788e00efb2a930aa2db90a83d9a685348baebee55282"
+          }
+        },
+        {
+          "id": "cbm_roundtrip",
+          "dimension": "persistence",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBM serialize/deserialize roundtrip",
+          "evidence": {
+            "valid": true
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0,
+      "status": "PASS",
+      "cbm_fingerprint": "216346293670144f9be2788e00efb2a930aa2db90a83d9a685348baebee55282",
+      "candidate_strategy": "balanced",
+      "rejected_candidate_count": 0
+    },
+    {
+      "case_id": "ground_house_30x50",
+      "description": "Ground-floor residential house on 30x50 plot",
+      "supported": true,
+      "brief": {
+        "plot_width": 30,
+        "plot_length": 50,
+        "building_type": "house",
+        "floors": 1,
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "road_facing": "north"
+      },
+      "expected": {
+        "min_rooms": 4,
+        "min_levels": 1,
+        "has_stairs": false
+      },
+      "checks": [
+        {
+          "id": "expect_min_rooms",
+          "dimension": "program",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Room count 9 >= 4",
+          "evidence": {
+            "actual": 9
+          }
+        },
+        {
+          "id": "expect_min_levels",
+          "dimension": "levels",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Level count 1 >= 1",
+          "evidence": {
+            "actual": 1
+          }
+        },
+        {
+          "id": "expect_stairs",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair presence False matches expected False",
+          "evidence": {
+            "actual": false
+          }
+        },
+        {
+          "id": "cbm_validation",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "ArchitecturalGeometryValidator.validate",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_pipeline",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMValidationPipeline.run_validation",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_adapter",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMAdapter.validate_cbm",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "containment",
+          "dimension": "containment",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "All room vertices within plot boundary",
+          "evidence": {
+            "out_of_bounds_rooms": []
+          }
+        },
+        {
+          "id": "non_positive_dims",
+          "dimension": "dimensions",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No non-positive/zero room dimensions",
+          "evidence": {
+            "rooms": []
+          }
+        },
+        {
+          "id": "overlaps",
+          "dimension": "overlaps",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No room overlaps",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "opening_host_validity",
+          "dimension": "openings",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Opening host validity/intersections",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "wall_dedup",
+          "dimension": "walls",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Wall deduplication diagnostic (dedup is allowed; duplicates indicate normalization opportunity)",
+          "evidence": {
+            "original": 38,
+            "deduped": 38
+          }
+        },
+        {
+          "id": "stair_connectivity",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair connectivity/floor consistency",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "bylaws_pakistan_generic",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for pakistan_generic (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "bylaws_dha_lahore",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for dha_lahore (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "scene_contract",
+          "dimension": "2d_3d_consistency",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "3D scene contract structural consistency with CBM",
+          "evidence": {
+            "levels": 1,
+            "rooms": 9,
+            "walls": 38,
+            "openings": 18,
+            "stairs": 0,
+            "source": "python_structural_mirror; see frontend cbmScene.test.js for JS contract"
+          }
+        },
+        {
+          "id": "drawings_exports",
+          "dimension": "drawings_exports",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Drawings/export generation consistency",
+          "evidence": {
+            "dxf_bytes": 44400,
+            "pdf_bytes": 62145,
+            "png_bytes": 75385,
+            "sheets": 8
+          }
+        },
+        {
+          "id": "boq_reproducibility",
+          "dimension": "boq",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "BOQ deterministic reproducibility",
+          "evidence": {
+            "same_quantities": true,
+            "same_totals": true,
+            "fingerprint": "5c270cfa3f477fe22c00aa5b9bf9545f47f506d820fb5ae0c6965284047d3a34"
+          }
+        },
+        {
+          "id": "cbm_roundtrip",
+          "dimension": "persistence",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBM serialize/deserialize roundtrip",
+          "evidence": {
+            "valid": true
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0,
+      "status": "PASS",
+      "cbm_fingerprint": "5c270cfa3f477fe22c00aa5b9bf9545f47f506d820fb5ae0c6965284047d3a34",
+      "candidate_strategy": "balanced",
+      "rejected_candidate_count": 0
+    },
+    {
+      "case_id": "g1_house_35x65_orientation_south",
+      "description": "G+1 house with different plot proportion and south orientation",
+      "supported": true,
+      "brief": {
+        "plot_width": 35,
+        "plot_length": 65,
+        "building_type": "house",
+        "floors": 2,
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "road_facing": "south"
+      },
+      "expected": {
+        "min_rooms": 8,
+        "min_levels": 2,
+        "has_stairs": true
+      },
+      "checks": [
+        {
+          "id": "expect_min_rooms",
+          "dimension": "program",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Room count 16 >= 8",
+          "evidence": {
+            "actual": 16
+          }
+        },
+        {
+          "id": "expect_min_levels",
+          "dimension": "levels",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Level count 2 >= 2",
+          "evidence": {
+            "actual": 2
+          }
+        },
+        {
+          "id": "expect_stairs",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair presence True matches expected True",
+          "evidence": {
+            "actual": true
+          }
+        },
+        {
+          "id": "cbm_validation",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "ArchitecturalGeometryValidator.validate",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_pipeline",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMValidationPipeline.run_validation",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_adapter",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMAdapter.validate_cbm",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "containment",
+          "dimension": "containment",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "All room vertices within plot boundary",
+          "evidence": {
+            "out_of_bounds_rooms": []
+          }
+        },
+        {
+          "id": "non_positive_dims",
+          "dimension": "dimensions",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No non-positive/zero room dimensions",
+          "evidence": {
+            "rooms": []
+          }
+        },
+        {
+          "id": "overlaps",
+          "dimension": "overlaps",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No room overlaps",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "opening_host_validity",
+          "dimension": "openings",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Opening host validity/intersections",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "wall_dedup",
+          "dimension": "walls",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Wall deduplication diagnostic (dedup is allowed; duplicates indicate normalization opportunity)",
+          "evidence": {
+            "original": 70,
+            "deduped": 70
+          }
+        },
+        {
+          "id": "stair_connectivity",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair connectivity/floor consistency",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "bylaws_pakistan_generic",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for pakistan_generic (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "bylaws_dha_lahore",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for dha_lahore (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "scene_contract",
+          "dimension": "2d_3d_consistency",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "3D scene contract structural consistency with CBM",
+          "evidence": {
+            "levels": 2,
+            "rooms": 16,
+            "walls": 70,
+            "openings": 32,
+            "stairs": 1,
+            "source": "python_structural_mirror; see frontend cbmScene.test.js for JS contract"
+          }
+        },
+        {
+          "id": "drawings_exports",
+          "dimension": "drawings_exports",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Drawings/export generation consistency",
+          "evidence": {
+            "dxf_bytes": 65188,
+            "pdf_bytes": 92721,
+            "png_bytes": 77161,
+            "sheets": 9
+          }
+        },
+        {
+          "id": "boq_reproducibility",
+          "dimension": "boq",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "BOQ deterministic reproducibility",
+          "evidence": {
+            "same_quantities": true,
+            "same_totals": true,
+            "fingerprint": "09fa0ac0cdcbd907ba47a5eba9c9b9e6b507c1c42cf855748261aac2c7af1645"
+          }
+        },
+        {
+          "id": "cbm_roundtrip",
+          "dimension": "persistence",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBM serialize/deserialize roundtrip",
+          "evidence": {
+            "valid": true
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0,
+      "status": "PASS",
+      "cbm_fingerprint": "09fa0ac0cdcbd907ba47a5eba9c9b9e6b507c1c42cf855748261aac2c7af1645",
+      "candidate_strategy": "balanced",
+      "rejected_candidate_count": 0
+    },
+    {
+      "case_id": "commercial_plaza_40x60_g1",
+      "description": "Supported commercial plaza G+1",
+      "supported": true,
+      "brief": {
+        "plot_width": 40,
+        "plot_length": 60,
+        "building_type": "plaza",
+        "floors": 2,
+        "bedrooms": 0,
+        "bathrooms": 1,
+        "road_facing": "east"
+      },
+      "expected": {
+        "min_rooms": 4,
+        "min_levels": 2,
+        "has_stairs": true
+      },
+      "checks": [
+        {
+          "id": "expect_min_rooms",
+          "dimension": "program",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Room count 12 >= 4",
+          "evidence": {
+            "actual": 12
+          }
+        },
+        {
+          "id": "expect_min_levels",
+          "dimension": "levels",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Level count 2 >= 2",
+          "evidence": {
+            "actual": 2
+          }
+        },
+        {
+          "id": "expect_stairs",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair presence True matches expected True",
+          "evidence": {
+            "actual": true
+          }
+        },
+        {
+          "id": "cbm_validation",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "ArchitecturalGeometryValidator.validate",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_pipeline",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMValidationPipeline.run_validation",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_adapter",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMAdapter.validate_cbm",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "containment",
+          "dimension": "containment",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "All room vertices within plot boundary",
+          "evidence": {
+            "out_of_bounds_rooms": []
+          }
+        },
+        {
+          "id": "non_positive_dims",
+          "dimension": "dimensions",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No non-positive/zero room dimensions",
+          "evidence": {
+            "rooms": []
+          }
+        },
+        {
+          "id": "overlaps",
+          "dimension": "overlaps",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No room overlaps",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "opening_host_validity",
+          "dimension": "openings",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Opening host validity/intersections",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "wall_dedup",
+          "dimension": "walls",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Wall deduplication diagnostic (dedup is allowed; duplicates indicate normalization opportunity)",
+          "evidence": {
+            "original": 54,
+            "deduped": 54
+          }
+        },
+        {
+          "id": "stair_connectivity",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair connectivity/floor consistency",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "bylaws_pakistan_generic",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for pakistan_generic (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "bylaws_dha_lahore",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for dha_lahore (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "scene_contract",
+          "dimension": "2d_3d_consistency",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "3D scene contract structural consistency with CBM",
+          "evidence": {
+            "levels": 2,
+            "rooms": 12,
+            "walls": 54,
+            "openings": 24,
+            "stairs": 1,
+            "source": "python_structural_mirror; see frontend cbmScene.test.js for JS contract"
+          }
+        },
+        {
+          "id": "drawings_exports",
+          "dimension": "drawings_exports",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Drawings/export generation consistency",
+          "evidence": {
+            "dxf_bytes": 55524,
+            "pdf_bytes": 78657,
+            "png_bytes": 77597,
+            "sheets": 9
+          }
+        },
+        {
+          "id": "boq_reproducibility",
+          "dimension": "boq",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "BOQ deterministic reproducibility",
+          "evidence": {
+            "same_quantities": true,
+            "same_totals": true,
+            "fingerprint": "059b61b2dd4383f9f92757ca265dd484000bd42a0841952e25a01f5af13f75a4"
+          }
+        },
+        {
+          "id": "cbm_roundtrip",
+          "dimension": "persistence",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBM serialize/deserialize roundtrip",
+          "evidence": {
+            "valid": true
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0,
+      "status": "PASS",
+      "cbm_fingerprint": "059b61b2dd4383f9f92757ca265dd484000bd42a0841952e25a01f5af13f75a4",
+      "candidate_strategy": "balanced",
+      "rejected_candidate_count": 0
+    },
+    {
+      "case_id": "commercial_shop_ground_30x40",
+      "description": "Supported ground-floor shop",
+      "supported": true,
+      "brief": {
+        "plot_width": 30,
+        "plot_length": 40,
+        "building_type": "shop",
+        "floors": 1,
+        "bedrooms": 0,
+        "bathrooms": 1,
+        "road_facing": "west"
+      },
+      "expected": {
+        "min_rooms": 2,
+        "min_levels": 1,
+        "has_stairs": false
+      },
+      "checks": [
+        {
+          "id": "expect_min_rooms",
+          "dimension": "program",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Room count 3 >= 2",
+          "evidence": {
+            "actual": 3
+          }
+        },
+        {
+          "id": "expect_min_levels",
+          "dimension": "levels",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Level count 1 >= 1",
+          "evidence": {
+            "actual": 1
+          }
+        },
+        {
+          "id": "expect_stairs",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair presence False matches expected False",
+          "evidence": {
+            "actual": false
+          }
+        },
+        {
+          "id": "cbm_validation",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "ArchitecturalGeometryValidator.validate",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_pipeline",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMValidationPipeline.run_validation",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_adapter",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMAdapter.validate_cbm",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "containment",
+          "dimension": "containment",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "All room vertices within plot boundary",
+          "evidence": {
+            "out_of_bounds_rooms": []
+          }
+        },
+        {
+          "id": "non_positive_dims",
+          "dimension": "dimensions",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No non-positive/zero room dimensions",
+          "evidence": {
+            "rooms": []
+          }
+        },
+        {
+          "id": "overlaps",
+          "dimension": "overlaps",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No room overlaps",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "opening_host_validity",
+          "dimension": "openings",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Opening host validity/intersections",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "wall_dedup",
+          "dimension": "walls",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Wall deduplication diagnostic (dedup is allowed; duplicates indicate normalization opportunity)",
+          "evidence": {
+            "original": 16,
+            "deduped": 16
+          }
+        },
+        {
+          "id": "stair_connectivity",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair connectivity/floor consistency",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "bylaws_pakistan_generic",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for pakistan_generic (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "bylaws_dha_lahore",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for dha_lahore (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "scene_contract",
+          "dimension": "2d_3d_consistency",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "3D scene contract structural consistency with CBM",
+          "evidence": {
+            "levels": 1,
+            "rooms": 3,
+            "walls": 16,
+            "openings": 6,
+            "stairs": 0,
+            "source": "python_structural_mirror; see frontend cbmScene.test.js for JS contract"
+          }
+        },
+        {
+          "id": "drawings_exports",
+          "dimension": "drawings_exports",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Drawings/export generation consistency",
+          "evidence": {
+            "dxf_bytes": 30228,
+            "pdf_bytes": 41148,
+            "png_bytes": 74725,
+            "sheets": 8
+          }
+        },
+        {
+          "id": "boq_reproducibility",
+          "dimension": "boq",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "BOQ deterministic reproducibility",
+          "evidence": {
+            "same_quantities": true,
+            "same_totals": true,
+            "fingerprint": "39e77a7262d3fbc53b6cac577328f7d33fd69cbbe056a78498616bdccb29c9e1"
+          }
+        },
+        {
+          "id": "cbm_roundtrip",
+          "dimension": "persistence",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBM serialize/deserialize roundtrip",
+          "evidence": {
+            "valid": true
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0,
+      "status": "PASS",
+      "cbm_fingerprint": "39e77a7262d3fbc53b6cac577328f7d33fd69cbbe056a78498616bdccb29c9e1",
+      "candidate_strategy": "balanced",
+      "rejected_candidate_count": 0
+    },
+    {
+      "case_id": "warehouse_ground_50x80",
+      "description": "Supported ground-floor warehouse",
+      "supported": true,
+      "brief": {
+        "plot_width": 50,
+        "plot_length": 80,
+        "building_type": "warehouse",
+        "floors": 1,
+        "bedrooms": 0,
+        "bathrooms": 1,
+        "road_facing": "north"
+      },
+      "expected": {
+        "min_rooms": 2,
+        "min_levels": 1,
+        "has_stairs": false
+      },
+      "checks": [
+        {
+          "id": "expect_min_rooms",
+          "dimension": "program",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Room count 4 >= 2",
+          "evidence": {
+            "actual": 4
+          }
+        },
+        {
+          "id": "expect_min_levels",
+          "dimension": "levels",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Level count 1 >= 1",
+          "evidence": {
+            "actual": 1
+          }
+        },
+        {
+          "id": "expect_stairs",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair presence False matches expected False",
+          "evidence": {
+            "actual": false
+          }
+        },
+        {
+          "id": "cbm_validation",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "ArchitecturalGeometryValidator.validate",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_pipeline",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMValidationPipeline.run_validation",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_adapter",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMAdapter.validate_cbm",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "containment",
+          "dimension": "containment",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "All room vertices within plot boundary",
+          "evidence": {
+            "out_of_bounds_rooms": []
+          }
+        },
+        {
+          "id": "non_positive_dims",
+          "dimension": "dimensions",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No non-positive/zero room dimensions",
+          "evidence": {
+            "rooms": []
+          }
+        },
+        {
+          "id": "overlaps",
+          "dimension": "overlaps",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No room overlaps",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "opening_host_validity",
+          "dimension": "openings",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Opening host validity/intersections",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "wall_dedup",
+          "dimension": "walls",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Wall deduplication diagnostic (dedup is allowed; duplicates indicate normalization opportunity)",
+          "evidence": {
+            "original": 20,
+            "deduped": 20
+          }
+        },
+        {
+          "id": "stair_connectivity",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair connectivity/floor consistency",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "bylaws_pakistan_generic",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for pakistan_generic (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "bylaws_dha_lahore",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for dha_lahore (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "scene_contract",
+          "dimension": "2d_3d_consistency",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "3D scene contract structural consistency with CBM",
+          "evidence": {
+            "levels": 1,
+            "rooms": 4,
+            "walls": 20,
+            "openings": 8,
+            "stairs": 0,
+            "source": "python_structural_mirror; see frontend cbmScene.test.js for JS contract"
+          }
+        },
+        {
+          "id": "drawings_exports",
+          "dimension": "drawings_exports",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Drawings/export generation consistency",
+          "evidence": {
+            "dxf_bytes": 32799,
+            "pdf_bytes": 44752,
+            "png_bytes": 74832,
+            "sheets": 8
+          }
+        },
+        {
+          "id": "boq_reproducibility",
+          "dimension": "boq",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "BOQ deterministic reproducibility",
+          "evidence": {
+            "same_quantities": true,
+            "same_totals": true,
+            "fingerprint": "03ff6774cbf4347027c54173daf71116e439e9102a2a270b872d90f774ded86a"
+          }
+        },
+        {
+          "id": "cbm_roundtrip",
+          "dimension": "persistence",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBM serialize/deserialize roundtrip",
+          "evidence": {
+            "valid": true
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0,
+      "status": "PASS",
+      "cbm_fingerprint": "03ff6774cbf4347027c54173daf71116e439e9102a2a270b872d90f774ded86a",
+      "candidate_strategy": "balanced",
+      "rejected_candidate_count": 0
+    },
+    {
+      "case_id": "duplex_residential_template_35x65",
+      "description": "Duplex request using current supported generation path (residential template behavior; no dedicated duplex template claimed)",
+      "supported": true,
+      "brief": {
+        "plot_width": 35,
+        "plot_length": 65,
+        "building_type": "duplex",
+        "floors": 2,
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "road_facing": "east"
+      },
+      "expected": {
+        "min_rooms": 6,
+        "min_levels": 2,
+        "has_stairs": true
+      },
+      "checks": [
+        {
+          "id": "expect_min_rooms",
+          "dimension": "program",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Room count 16 >= 6",
+          "evidence": {
+            "actual": 16
+          }
+        },
+        {
+          "id": "expect_min_levels",
+          "dimension": "levels",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Level count 2 >= 2",
+          "evidence": {
+            "actual": 2
+          }
+        },
+        {
+          "id": "expect_stairs",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair presence True matches expected True",
+          "evidence": {
+            "actual": true
+          }
+        },
+        {
+          "id": "cbm_validation",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "ArchitecturalGeometryValidator.validate",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_pipeline",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMValidationPipeline.run_validation",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_adapter",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMAdapter.validate_cbm",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "containment",
+          "dimension": "containment",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "All room vertices within plot boundary",
+          "evidence": {
+            "out_of_bounds_rooms": []
+          }
+        },
+        {
+          "id": "non_positive_dims",
+          "dimension": "dimensions",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No non-positive/zero room dimensions",
+          "evidence": {
+            "rooms": []
+          }
+        },
+        {
+          "id": "overlaps",
+          "dimension": "overlaps",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No room overlaps",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "opening_host_validity",
+          "dimension": "openings",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Opening host validity/intersections",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "wall_dedup",
+          "dimension": "walls",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Wall deduplication diagnostic (dedup is allowed; duplicates indicate normalization opportunity)",
+          "evidence": {
+            "original": 70,
+            "deduped": 70
+          }
+        },
+        {
+          "id": "stair_connectivity",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair connectivity/floor consistency",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "bylaws_pakistan_generic",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for pakistan_generic (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "bylaws_dha_lahore",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for dha_lahore (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "scene_contract",
+          "dimension": "2d_3d_consistency",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "3D scene contract structural consistency with CBM",
+          "evidence": {
+            "levels": 2,
+            "rooms": 16,
+            "walls": 70,
+            "openings": 32,
+            "stairs": 1,
+            "source": "python_structural_mirror; see frontend cbmScene.test.js for JS contract"
+          }
+        },
+        {
+          "id": "drawings_exports",
+          "dimension": "drawings_exports",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Drawings/export generation consistency",
+          "evidence": {
+            "dxf_bytes": 65189,
+            "pdf_bytes": 92757,
+            "png_bytes": 77853,
+            "sheets": 9
+          }
+        },
+        {
+          "id": "boq_reproducibility",
+          "dimension": "boq",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "BOQ deterministic reproducibility",
+          "evidence": {
+            "same_quantities": true,
+            "same_totals": true,
+            "fingerprint": "69f30904ad1d0cde323403c0cf07b7da86e7120c2315119db5d2428854539f2a"
+          }
+        },
+        {
+          "id": "cbm_roundtrip",
+          "dimension": "persistence",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBM serialize/deserialize roundtrip",
+          "evidence": {
+            "valid": true
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0,
+      "status": "PASS",
+      "cbm_fingerprint": "69f30904ad1d0cde323403c0cf07b7da86e7120c2315119db5d2428854539f2a",
+      "candidate_strategy": "balanced",
+      "rejected_candidate_count": 0
+    },
+    {
+      "case_id": "constrained_small_house_20x30",
+      "description": "Constrained small plot; may be feasible or fail safely depending on constraints",
+      "supported": true,
+      "brief": {
+        "plot_width": 20,
+        "plot_length": 30,
+        "building_type": "house",
+        "floors": 1,
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "road_facing": "east"
+      },
+      "expected": {
+        "allow_safe_failure": true
+      },
+      "checks": [
+        {
+          "id": "cbm_validation",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "ArchitecturalGeometryValidator.validate",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_pipeline",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMValidationPipeline.run_validation",
+          "evidence": {
+            "errors": [],
+            "warnings": [],
+            "score": 100.0
+          }
+        },
+        {
+          "id": "cbm_adapter",
+          "dimension": "cbm_validation",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBMAdapter.validate_cbm",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "containment",
+          "dimension": "containment",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "All room vertices within plot boundary",
+          "evidence": {
+            "out_of_bounds_rooms": []
+          }
+        },
+        {
+          "id": "non_positive_dims",
+          "dimension": "dimensions",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No non-positive/zero room dimensions",
+          "evidence": {
+            "rooms": []
+          }
+        },
+        {
+          "id": "overlaps",
+          "dimension": "overlaps",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "No room overlaps",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "opening_host_validity",
+          "dimension": "openings",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Opening host validity/intersections",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "wall_dedup",
+          "dimension": "walls",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Wall deduplication diagnostic (dedup is allowed; duplicates indicate normalization opportunity)",
+          "evidence": {
+            "original": 19,
+            "deduped": 19
+          }
+        },
+        {
+          "id": "stair_connectivity",
+          "dimension": "stairs",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Stair connectivity/floor consistency",
+          "evidence": {
+            "errors": []
+          }
+        },
+        {
+          "id": "bylaws_pakistan_generic",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for pakistan_generic (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "bylaws_dha_lahore",
+          "dimension": "bylaws",
+          "severity": "ADVISORY",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Bylaws/compliance evaluated for dha_lahore (provisional, not legal approval)",
+          "evidence": {
+            "overall_status": "NOT_DETERMINED",
+            "compliance_determinable": false,
+            "verified_source_backed": false
+          }
+        },
+        {
+          "id": "scene_contract",
+          "dimension": "2d_3d_consistency",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "3D scene contract structural consistency with CBM",
+          "evidence": {
+            "levels": 1,
+            "rooms": 4,
+            "walls": 19,
+            "openings": 8,
+            "stairs": 0,
+            "source": "python_structural_mirror; see frontend cbmScene.test.js for JS contract"
+          }
+        },
+        {
+          "id": "drawings_exports",
+          "dimension": "drawings_exports",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Drawings/export generation consistency",
+          "evidence": {
+            "dxf_bytes": 32345,
+            "pdf_bytes": 44618,
+            "png_bytes": 74191,
+            "sheets": 8
+          }
+        },
+        {
+          "id": "boq_reproducibility",
+          "dimension": "boq",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "BOQ deterministic reproducibility",
+          "evidence": {
+            "same_quantities": true,
+            "same_totals": true,
+            "fingerprint": "c33e5553b83d85ec99a32f3ed86151fb0f83fb9d0cf5dac4597db6b4e075d4de"
+          }
+        },
+        {
+          "id": "cbm_roundtrip",
+          "dimension": "persistence",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "CBM serialize/deserialize roundtrip",
+          "evidence": {
+            "valid": true
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0,
+      "status": "PASS",
+      "cbm_fingerprint": "c33e5553b83d85ec99a32f3ed86151fb0f83fb9d0cf5dac4597db6b4e075d4de",
+      "candidate_strategy": "balanced",
+      "rejected_candidate_count": 0
+    }
+  ],
+  "infeasible_cases": [
+    {
+      "case_id": "impossible_setback_10x20",
+      "description": "Impossible buildable footprint after setbacks must fail safely",
+      "brief": {
+        "plot_width": 10,
+        "plot_length": 20,
+        "building_type": "house",
+        "floors": 1,
+        "bedrooms": 1,
+        "bathrooms": 1
+      },
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "safe_failure",
+          "dimension": "safety",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Failed safely with GeometryConstraintError",
+          "evidence": {
+            "exception_type": "GeometryConstraintError",
+            "message": "Buildable footprint is impossible for a 10.0x20.0 ft plot with the required setbacks"
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0
+    },
+    {
+      "case_id": "oversized_program_25x45",
+      "description": "Oversized room program on 25x45 should fail safely or be rejected by validation",
+      "brief": {
+        "plot_width": 25,
+        "plot_length": 45,
+        "building_type": "house",
+        "floors": 1,
+        "bedrooms": 8,
+        "bathrooms": 6
+      },
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "safe_failure",
+          "dimension": "safety",
+          "severity": "PASS",
+          "passed": true,
+          "score_delta": 0,
+          "message": "Failed safely with GeometryConstraintError",
+          "evidence": {
+            "exception_type": "GeometryConstraintError",
+            "message": "No valid layout candidate could be generated"
+          }
+        }
+      ],
+      "hard_failures": [],
+      "soft_warnings": [],
+      "advisories": [],
+      "score": 100.0
+    }
+  ],
+  "determinism": {
+    "case_id": "pk_5marla_25x45_g1_house",
+    "deterministic": true,
+    "fingerprint_a": "216346293670144f9be2788e00efb2a930aa2db90a83d9a685348baebee55282",
+    "fingerprint_b": "216346293670144f9be2788e00efb2a930aa2db90a83d9a685348baebee55282"
+  },
+  "ai_bypass": {
+    "request_id": null,
+    "cbm_valid": false,
+    "out_of_bounds_room_ids": [],
+    "bypass_detected": false,
+    "safe_rejection": true,
+    "error_type": "BriefClarificationError",
+    "error": "Unsupported room requirements detected"
+  },
+  "scoring": {
+    "scale": "0-100",
+    "hard_failure_override": "Any HARD_FAIL sets status to HARD_FAIL and caps score at 0 for the case.",
+    "soft_warning_delta": -5,
+    "advisory_delta": -1,
+    "thresholds": {
+      "pass": ">=90 and no HARD_FAIL",
+      "pass_with_warnings": "70-89 and no HARD_FAIL",
+      "fail": "<70 or any HARD_FAIL"
+    },
+    "notes": [
+      "Score is an internal benchmark signal, not professional architectural certification.",
+      "Unsupported building types/configurations are reported explicitly and not claimed as implemented."
+    ]
+  }
+}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { X, Mail, Lock, User, Eye, EyeOff, Sparkles } from 'lucide-react';
 import { requestPasswordReset, confirmPasswordReset } from '../services/api';
 
-export default function AuthModal({ isOpen, onClose, onLogin, lang = 'en', resetToken = '' }) {
+export default function AuthModal({ isOpen, onClose, onLogin, onSignup, lang = 'en', resetToken = '' }) {
   const t = (en, ur) => (lang === 'ur' ? ur : en);
   const [mode, setMode] = useState(resetToken ? 'reset' : 'login');
   const [token, setToken] = useState(resetToken);
@@ -36,7 +36,7 @@ export default function AuthModal({ isOpen, onClose, onLogin, lang = 'en', reset
         const data = await res.json();
         localStorage.setItem('nakshai_token', data.access_token);
         localStorage.setItem('nakshai_user', JSON.stringify(data.user));
-        onLogin(data.user);
+        onLogin(data.user, { mode: 'login' });
         onClose();
       } else if (mode === 'register') {
         const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://naksha-ai-usaz.onrender.com/api/v1';
@@ -45,8 +45,9 @@ export default function AuthModal({ isOpen, onClose, onLogin, lang = 'en', reset
           const err = await res.json().catch(() => ({}));
           throw new Error(err.detail || 'Registration failed');
         }
+        onSignup?.({ method: 'password' });
         setMode('login');
-        setNotice(t('Registration successful! Check your email to verify, then sign in.', 'رجسٹریشن کامیاب! تصدیق کے لیے اپنا ای میل چیک کریں، پھر سائن ان کریں۔'));
+        setNotice(t('Registration successful. Check your email to verify, then sign in.', 'Registration successful. Please verify your email, then sign in.'));
       } else if (mode === 'forgot') {
         const data = await requestPasswordReset(formData.email);
         if (data?.token) {

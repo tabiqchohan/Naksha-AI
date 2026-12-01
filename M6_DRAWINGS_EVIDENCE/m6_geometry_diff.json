@@ -1,0 +1,142 @@
+{
+  "benchmark": {
+    "levels": 2,
+    "openings": 3,
+    "project_id": "m6_benchmark",
+    "rooms": 2,
+    "stairs": 1,
+    "title": "M6 Two Storey Benchmark",
+    "walls": 4
+  },
+  "drawing_sheets": [
+    {
+      "number": "A-00",
+      "title": "SITE BOUNDARY AND SETBACKS",
+      "type": "site"
+    },
+    {
+      "elevation": 0.0,
+      "level_id": "lvl_0",
+      "number": "A-01",
+      "title": "GROUND FLOOR PLAN",
+      "type": "floor_plan"
+    },
+    {
+      "elevation": 10.0,
+      "level_id": "lvl_1",
+      "number": "A-02",
+      "title": "FIRST FLOOR PLAN",
+      "type": "floor_plan"
+    },
+    {
+      "number": "A-R",
+      "title": "ROOF PLAN",
+      "type": "roof"
+    },
+    {
+      "number": "A-E",
+      "title": "BUILDING ELEVATIONS",
+      "type": "elevations"
+    },
+    {
+      "number": "A-S",
+      "title": "BUILDING SECTIONS",
+      "type": "sections"
+    },
+    {
+      "number": "A-ST",
+      "title": "STAIRCASE DETAILS",
+      "type": "stairs"
+    },
+    {
+      "number": "A-DS",
+      "title": "DOOR AND WINDOW SCHEDULES",
+      "type": "openings_schedule"
+    },
+    {
+      "number": "A-AR",
+      "title": "ROOM AND FLOOR AREA SCHEDULES",
+      "type": "area_schedule"
+    }
+  ],
+  "dxf_entities": {
+    "door_segments": 1,
+    "ground_external_wall_segments": 2,
+    "opening_checks": [
+      {
+        "expected_end": [
+          8.5,
+          5.0
+        ],
+        "expected_start": [
+          5.0,
+          5.0
+        ],
+        "layer": "DOORS",
+        "matched": true,
+        "opening_id": "door_ground"
+      },
+      {
+        "expected_end": [
+          3.0,
+          13.0
+        ],
+        "expected_start": [
+          3.0,
+          9.0
+        ],
+        "layer": "WINDOWS",
+        "matched": true,
+        "opening_id": "window_ground"
+      },
+      {
+        "expected_end": [
+          7.0,
+          25.0
+        ],
+        "expected_start": [
+          4.0,
+          25.0
+        ],
+        "layer": "L01_DOORS",
+        "matched": true,
+        "opening_id": "door_upper"
+      }
+    ],
+    "upper_door_segments": 1,
+    "upper_external_wall_segments": 2,
+    "upper_window_segments": 0,
+    "window_segments": 1
+  },
+  "files": {
+    "m6_benchmark_drawings.dxf": {
+      "bytes": 26774,
+      "sha256": "f7a9fae35cc1e900a0395b8e1f40df329217cc903db2d3b3895e22e63719e990"
+    },
+    "m6_benchmark_drawings.pdf": {
+      "bytes": 38730,
+      "sha256": "4c7d7180484a6a2fc3efb4e74345e9e821ee63d020262d7bf0da7a7c481fa9b7"
+    },
+    "m6_benchmark_drawings.png": {
+      "bytes": 77450,
+      "sha256": "83a722019388b82129d5b8a94a85f3c7e28bf0b3d9813cc9ed3a0ba410f3c6f4"
+    },
+    "m6_benchmark_project_data.json": {
+      "bytes": 18124,
+      "sha256": "1a0b3d4cd4a5cf951f27d92f176830f756ef057e3aaeee2a766b3b1e4c8dd4b3"
+    }
+  },
+  "geometry_parity": {
+    "max_opening_deviation_ft": 0.0,
+    "max_wall_deviation_ft": 0.0,
+    "pass": true
+  },
+  "revision": {
+    "date": "2026-11-27",
+    "revision": "R7",
+    "schema_version": "1.1.0",
+    "source": "canonical_model_metadata"
+  },
+  "schema": "nakshai.m6-evidence.v1",
+  "tolerance_ft": 0.01
+}

@@ -1,0 +1,76 @@
+NAKSHA AI GEOMETRY-BASED BOQ
+schema,nakshai.boq.estimate.v1
+estimator_version,nakshai.boq.v1
+project_id,m7_evidence_benchmark
+cbm_fingerprint,dbd4f17b6124f278753cb4edb2f73af9250ef4740439663bbe1d1575cbac5a86
+rate_profile_id,pakistan_user_provided_v1
+currency,PKR
+created_at,2026-11-27T00:00:00+00:00
+
+item,description,category,quantity,unit,quantity_source,rate,rate_key,subtotal,rate_source,source_entity_ids
+excavation,Foundation excavation,excavation,57.375,cu ft,derived,120.0,excavation,6885.0,user-provided reference rates; not market verified,wall_ground_south|wall_ground_west|wall_upper_south
+footing_concrete,Footing and tie-beam concrete,concrete,57.375,cu ft,derived,850.0,footing_concrete,48768.75,user-provided reference rates; not market verified,wall_ground_south|wall_ground_west|wall_upper_south
+pcc,Plain cement concrete under foundation,concrete,9.5625,cu ft,derived,450.0,pcc,4303.12,user-provided reference rates; not market verified,wall_ground_south|wall_ground_west|wall_upper_south
+slab_concrete,Floor slab concrete,concrete,270.0,cu ft,measured,920.0,slab_concrete,248400.0,user-provided reference rates; not market verified,slab_ground|slab_upper
+bricks,Brick masonry units,masonry,3560,nos,derived,16.0,bricks,56960.0,user-provided reference rates; not market verified,door_ground|door_upper|wall_ground_south|wall_ground_west|wall_upper_south|window_ground
+steel,Reinforcing steel allowance,steel,1964.25,kg,assumed,265.0,steel,520526.25,user-provided reference rates; not market verified,slab_ground|slab_upper|wall_ground_south|wall_ground_west|wall_upper_south
+cement,Cement for concrete,cement,37.4143,bags,derived,1350.0,cement,50509.3,user-provided reference rates; not market verified,slab_ground|slab_upper|wall_ground_south|wall_ground_west|wall_upper_south
+sand,Sand for concrete,sand,93.5357,cu ft,derived,45.0,sand,4209.11,user-provided reference rates; not market verified,slab_ground|slab_upper|wall_ground_south|wall_ground_west|wall_upper_south
+aggregate,Aggregate / crush for concrete,aggregate,187.0714,cu ft,derived,115.0,aggregate,21513.21,user-provided reference rates; not market verified,slab_ground|slab_upper|wall_ground_south|wall_ground_west|wall_upper_south
+plaster,Wall and ceiling plaster,plaster,735.0,sq ft,derived,55.0,plaster,40425.0,user-provided reference rates; not market verified,door_ground|door_upper|wall_ground_south|wall_ground_west|wall_upper_south|window_ground
+flooring,Floor finish,flooring,378.0,sq ft,measured,280.0,flooring,105840.0,user-provided reference rates; not market verified,room_ground|room_upper
+paint,Wall and ceiling paint,paint,735.0,sq ft,derived,0.0,paint,0.0,user-provided reference rates; not market verified,door_ground|door_upper|wall_ground_south|wall_ground_west|wall_upper_south|window_ground
+door,Door units,doors,2,nos,measured,28000.0,door,56000.0,user-provided reference rates; not market verified,door_ground|door_upper
+window,Window units,windows,1,nos,measured,18000.0,window,18000.0,user-provided reference rates; not market verified,window_ground
+ventilator,Ventilator units,ventilator,0,nos,not_provided,6000.0,ventilator,0.0,user-provided reference rates; not market verified,
+arch,Arch units,arch,0,nos,not_provided,14000.0,arch,0.0,user-provided reference rates; not market verified,
+roofing,Roof finish,roofing,283.5,sq ft,measured,220.0,roofing,62370.0,user-provided reference rates; not market verified,roof_main
+electrical,Electrical allowance,electrical,360.0,sq ft,assumed,140.0,electrical,50400.0,user-provided reference rates; not market verified,room_ground|room_upper
+plumbing,Plumbing allowance,plumbing,360.0,sq ft,assumed,180.0,plumbing,64800.0,user-provided reference rates; not market verified,room_ground|room_upper
+excavation,Excavation labour,excavation,57.375,cu ft,derived,80.0,labor_excavation,4590.0,user-provided reference rates; not market verified,wall_ground_south|wall_ground_west|wall_upper_south
+footing_concrete,Footing concrete labour,concrete,57.375,cu ft,derived,130.0,labor_footing_concrete,7458.75,user-provided reference rates; not market verified,wall_ground_south|wall_ground_west|wall_upper_south
+pcc,PCC labour,concrete,9.5625,cu ft,derived,110.0,labor_pcc,1051.88,user-provided reference rates; not market verified,wall_ground_south|wall_ground_west|wall_upper_south
+slab_concrete,Slab concrete labour,concrete,270.0,cu ft,measured,120.0,labor_slab_concrete,32400.0,user-provided reference rates; not market verified,slab_ground|slab_upper
+bricks,Masonry labour,masonry,3560,nos,derived,12.0,labor_masonry,42720.0,user-provided reference rates; not market verified,door_ground|door_upper|wall_ground_south|wall_ground_west|wall_upper_south|window_ground
+plaster,Plaster labour,plaster,735.0,sq ft,derived,18.0,labor_plaster,13230.0,user-provided reference rates; not market verified,door_ground|door_upper|wall_ground_south|wall_ground_west|wall_upper_south|window_ground
+flooring,Flooring labour,flooring,378.0,sq ft,measured,45.0,labor_flooring,17010.0,user-provided reference rates; not market verified,room_ground|room_upper
+paint,Painting labour,paint,735.0,sq ft,derived,0.0,labor_paint,0.0,user-provided reference rates; not market verified,door_ground|door_upper|wall_ground_south|wall_ground_west|wall_upper_south|window_ground
+door,Door installation labour,doors,2,nos,measured,0.0,labor_door,0.0,user-provided reference rates; not market verified,door_ground|door_upper
+window,Window installation labour,windows,1,nos,measured,0.0,labor_window,0.0,user-provided reference rates; not market verified,window_ground
+ventilator,Ventilator installation labour,ventilator,0,nos,not_provided,0.0,labor_ventilator,0.0,user-provided reference rates; not market verified,
+arch,Arch installation labour,arch,0,nos,not_provided,0.0,labor_arch,0.0,user-provided reference rates; not market verified,
+roofing,Roofing labour,roofing,283.5,sq ft,measured,35.0,labor_roofing,9922.5,user-provided reference rates; not market verified,roof_main
+electrical,Electrical labour allowance,electrical,360.0,sq ft,assumed,40.0,labor_electrical,14400.0,user-provided reference rates; not market verified,room_ground|room_upper
+plumbing,Plumbing labour allowance,plumbing,360.0,sq ft,assumed,55.0,labor_plumbing,19800.0,user-provided reference rates; not market verified,room_ground|room_upper
+
+total_type,amount
+material_subtotal,1359909.74
+labour_subtotal,162583.13
+other_subtotal,0.0
+total,1522492.87
+total_pkr,1522492.87
+total_usd,5476.59
+
+assumption
+Foundation excavation depth assumed at 1.5 ft; not engineer-approved.
+Footing width estimated as wall thickness x 1.5; structural design not provided.
+PCC layer thickness assumed at 0.25 ft.
+Floor slab thickness uses CBM slab thickness or 0.75 ft when slab geometry is absent.
+Concrete material quantities use a visible 1.0:2.0:4.0 volumetric mix assumption.
+One cement bag is treated as 1.25 cu ft.
+Brick size assumed as 0.75 x 0.375 x 0.25 ft with 5.0% wastage.
+Flooring and roofing wastage allowances are 5.0% and 5.0%.
+"Steel quantity uses 6.0 kg per cu ft of concrete as a preliminary assumption, not structural reinforcement design."
+Plaster is applied to 2 wall face(s) at 0.05 ft thickness.
+Electrical allowance is 140.0 per sq ft and plumbing allowance is 180.0 per sq ft.
+Currency conversion uses 278.0 PKR per USD.
+Rate profile 'pakistan_user_provided_v1' uses user-provided reference rates; not market verified; effective date 2026-01-01.
+
+warning
+Rate for 'labor_arch' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.
+Rate for 'labor_door' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.
+Rate for 'labor_paint' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.
+Rate for 'labor_ventilator' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.
+Rate for 'labor_window' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.
+Rate for 'paint' is missing in profile 'pakistan_user_provided_v1'; subtotal was priced at zero.
+Rate profile 'pakistan_user_provided_v1' is user-provided and not market verified.

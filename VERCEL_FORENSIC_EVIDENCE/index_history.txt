@@ -1,0 +1,1 @@
+6a3ed7c feat: NakshaAI - Complete AI Floor Plan Generator with Building Types, Multi-Storey, DXF/PDF Export, Auth, Credits & Payments

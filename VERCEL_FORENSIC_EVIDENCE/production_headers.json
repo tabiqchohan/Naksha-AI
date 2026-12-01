@@ -1,0 +1,16 @@
+﻿{
+    "Access-Control-Allow-Origin":  "*",
+    "Age":  "508490",
+    "Content-Disposition":  "inline",
+    "Strict-Transport-Security":  "max-age=63072000; includeSubDomains; preload",
+    "X-Vercel-Cache":  "HIT",
+    "X-Vercel-Id":  "sin1::72lpn-1795978139146-b78240aa0eec",
+    "Accept-Ranges":  "bytes",
+    "Content-Length":  "456",
+    "Cache-Control":  "public, max-age=0, must-revalidate",
+    "Content-Type":  "text/html; charset=utf-8",
+    "Date":  "Sun, 29 Nov 2026 18:48:59 GMT",
+    "ETag":  "\"e3de71506873149dd08972db29ef3dfa\"",
+    "Last-Modified":  "Mon, 23 Nov 2026 21:34:09 GMT",
+    "Server":  "Vercel"
+}

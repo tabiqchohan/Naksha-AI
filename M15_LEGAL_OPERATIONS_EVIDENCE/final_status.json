@@ -1,0 +1,12 @@
+{
+  "milestone": "M15",
+  "status": "PASS WITH CONDITIONS",
+  "date": "2026-11-30",
+  "conditions": [
+    "Independent legal review pending; policies are drafts, not legal advice/certification.",
+    "Operational support/contact channel NOT VERIFIED; owner must configure and verify.",
+    "Live payment/refund/chargeback/provider operations NOT VERIFIED.",
+    "Production retention/backup/provider AI data retention terms NOT VERIFIED.",
+    "Deployed/browser/device visual QA NOT VERIFIED."
+  ]
+}

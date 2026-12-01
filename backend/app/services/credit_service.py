@@ -3,6 +3,7 @@ from sqlalchemy.exc import IntegrityError
 from fastapi import HTTPException, status
 from app.models.user_models import User, plan_value
 from app.models.monetization_models import CreditLedger, CreditUsage, PlanCatalog
+from app.services import operational_monitoring as ops
 import json
 import hashlib
 import uuid
@@ -23,6 +24,10 @@ OPERATION_COSTS = {
 }
 
 
+CLOSED_TESTING_ALLOCATION_CREDITS = 24
+CLOSED_TESTING_ALLOCATION_REF_PREFIX = "closed_testing_alloc_v1"
+
+
 class CreditService:
     @staticmethod
     def get_operation_cost(operation_type: str) -> int:
@@ -31,6 +36,54 @@ class CreditService:
     @staticmethod
     def get_available_credits(user: User, db: Session) -> int:
         return user.credits or 0
+
+    @staticmethod
+    def ensure_closed_testing_allocation(user: User, db: Session) -> bool:
+        """Grant the owner-approved one-time 24-credit closed-testing allocation.
+
+        Idempotent via deterministic ledger ref. Does not modify existing balances
+        when allocation already exists. Preserves historical/paid balances.
+        """
+        from app.config import settings
+        if settings.SUBSCRIPTIONS_ENABLED:
+            return False
+        ref = f"{CLOSED_TESTING_ALLOCATION_REF_PREFIX}_{user.id}"
+        existing = db.query(CreditLedger).filter_by(idempotency_ref=ref).first()
+        if existing:
+            return False
+
+        locked_user = db.query(User).filter_by(id=user.id).with_for_update().first()
+        if not locked_user:
+            return False
+        existing = db.query(CreditLedger).filter_by(idempotency_ref=ref).first()
+        if existing:
+            return False
+
+        has_any_ledger = db.query(CreditLedger.id).filter(CreditLedger.user_id == locked_user.id).first() is not None
+        initial_credits = locked_user.credits or 0
+        # Preserve pre-existing balances: if account already has credits/history but
+        # no closed-testing marker, record marker without adding duplicate credits.
+        grant_amount = 0 if has_any_ledger or initial_credits > 0 else CLOSED_TESTING_ALLOCATION_CREDITS
+
+        db.add(CreditLedger(
+            user_id=locked_user.id,
+            entry_type="grant",
+            amount=grant_amount,
+            source="closed_testing_allocation",
+            idempotency_ref=ref,
+            description="One-time closed-testing allocation marker (24 credits, owner-approved M10)"
+        ))
+        if grant_amount:
+            locked_user.credits = initial_credits + grant_amount
+        try:
+            db.commit()
+            db.refresh(locked_user)
+            user.credits = locked_user.credits
+            return True
+        except IntegrityError:
+            db.rollback()
+            db.refresh(user)
+            return False
 
     @staticmethod
     def reserve_credits(user: User, operation_type: str, idempotency_key: str, db: Session, project_id: int = None, payload: dict = None) -> CreditUsage:
@@ -44,28 +97,53 @@ class CreditService:
         existing_usage = db.query(CreditUsage).filter_by(idempotency_key=idempotency_key).first()
         if existing_usage:
             if existing_usage.user_id != user.id:
+                ops.record_credit_reservation_failure("idempotency_mismatch", operation_type)
                 raise HTTPException(status_code=400, detail="Idempotency key mismatch for user")
             # Verify payload fingerprint / signature conflict
             if existing_usage.model_metadata and existing_usage.model_metadata != payload_signature:
+                ops.record_credit_reservation_failure("payload_conflict", operation_type)
                 raise HTTPException(status_code=400, detail="Idempotency key reuse with conflicting payload or parameters")
             if existing_usage.credit_cost != cost or existing_usage.operation_type != operation_type:
+                ops.record_credit_reservation_failure("operation_conflict", operation_type)
                 raise HTTPException(status_code=400, detail="Idempotency key reuse with conflicting operation or cost")
+            ops.record_credit_reservation("idempotent_reuse", operation_type)
             return existing_usage
 
         # Row-level locking on user row for PostgreSQL concurrency safety (`with_for_update`)
         locked_user = db.query(User).filter_by(id=user.id).with_for_update().first()
         if not locked_user:
+            ops.record_credit_reservation_failure("user_not_found", operation_type)
             raise HTTPException(status_code=404, detail="User not found")
 
-        # Check available balance
+        from app.config import settings
+        bypass_for_plan = settings.SUBSCRIPTIONS_ENABLED and plan_value(locked_user.plan_type) in ["pro", "enterprise"]
         available = locked_user.credits or 0
-        if plan_value(locked_user.plan_type) not in ["pro", "enterprise"] and available < cost:
+        if not bypass_for_plan and available < cost:
+            ops.record_credit_reservation_failure("insufficient_credits", operation_type)
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail=f"Insufficient credits. Required: {cost}, Available: {available}. Please purchase more credits or upgrade."
             )
 
-        # Create CreditUsage (status='reserved')
+        if cost > 0 and not bypass_for_plan:
+            # Atomic balance deduction to prevent concurrent overspend.
+            updated = db.query(User).filter(User.id == locked_user.id, (User.credits or 0) >= cost)
+            # SQLAlchemy can't compare None>=cost reliably in Python expression; use explicit condition
+            from sqlalchemy import and_, or_
+            updated = db.query(User).filter(
+                User.id == locked_user.id,
+                User.credits.isnot(None),
+                User.credits >= cost,
+            ).update({User.credits: User.credits - cost}, synchronize_session=False)
+            if updated != 1:
+                db.rollback()
+                ops.record_credit_reservation_failure("concurrent_insufficient_credits", operation_type)
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail=f"Insufficient credits. Required: {cost}. Please purchase more credits or upgrade."
+                )
+            db.refresh(locked_user)
+
         usage = CreditUsage(
             user_id=locked_user.id,
             operation_type=operation_type,
@@ -77,33 +155,34 @@ class CreditService:
         )
         db.add(usage)
 
-        # If cost > 0, deduct via CreditLedger reservation entry
-        if cost > 0:
+        if cost > 0 and not bypass_for_plan:
             ledger_ref = f"res_{idempotency_key}"
             existing_ledger = db.query(CreditLedger).filter_by(idempotency_ref=ledger_ref).first()
             if not existing_ledger:
-                ledger_entry = CreditLedger(
+                db.add(CreditLedger(
                     user_id=locked_user.id,
                     entry_type="reservation",
                     amount=-cost,
                     source=operation_type,
                     idempotency_ref=ledger_ref,
                     description=f"Reservation for {operation_type}"
-                )
-                db.add(ledger_entry)
-                locked_user.credits = max(0, (locked_user.credits or 0) - cost)
+                ))
 
         try:
             db.commit()
             db.refresh(usage)
+            ops.record_credit_reservation("reserved", operation_type)
             return usage
         except IntegrityError:
             db.rollback()
             existing_usage = db.query(CreditUsage).filter_by(idempotency_key=idempotency_key).first()
             if existing_usage:
                 if not existing_usage.model_metadata or existing_usage.model_metadata == payload_signature:
+                    ops.record_credit_reservation("idempotent_reuse", operation_type)
                     return existing_usage
+                ops.record_credit_reservation_failure("payload_conflict", operation_type)
                 raise HTTPException(status_code=400, detail="Idempotency key reuse with conflicting payload or parameters")
+            ops.record_credit_reservation_failure("concurrent_conflict", operation_type)
             raise HTTPException(status_code=400, detail="Concurrent idempotency conflict")
 
     @staticmethod
@@ -112,6 +191,13 @@ class CreditService:
         if usage and usage.status == "reserved":
             usage.status = "completed"
             db.commit()
+            db.refresh(usage)
+            ops.record_credit_commit(usage.operation_type)
+        elif usage:
+            ops.record_credit_commit_skipped(f"status_{usage.status}", usage.operation_type)
+        else:
+            ops.record_credit_inconsistency("commit_missing_usage", "unknown")
+        return usage
 
     @staticmethod
     def release_reservation(idempotency_key: str, reason: str, db: Session):
@@ -137,6 +223,11 @@ class CreditService:
                     if user:
                         user.credits = (user.credits or 0) + cost
             db.commit()
+            ops.record_credit_release(reason, usage.operation_type)
+        elif usage:
+            ops.record_credit_release_skipped(f"status_{usage.status}", usage.operation_type)
+        else:
+            ops.record_credit_inconsistency("release_missing_usage", "unknown")
 
     @staticmethod
     def grant_purchase(user: User, transaction_id_str: str, credits_amount: int, db: Session):

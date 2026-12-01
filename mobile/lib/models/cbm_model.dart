@@ -5,6 +5,10 @@ class CbmSite {
   final double? marlaSize;
   final double? totalAreaSqft;
   final Map<String, double> setbacks;
+  final List<List<double>> boundary;
+  final String? orientation;
+  final List<String> roadAccess;
+  final Map<String, dynamic> metadata;
 
   CbmSite({
     required this.plotWidth,
@@ -13,9 +17,17 @@ class CbmSite {
     this.marlaSize,
     this.totalAreaSqft,
     Map<String, double>? setbacks,
-  }) : setbacks = setbacks ?? {'front': 6.0, 'rear': 6.0, 'left': 3.0, 'right': 3.0};
+    List<List<double>>? boundary,
+    this.orientation,
+    List<String>? roadAccess,
+    Map<String, dynamic>? metadata,
+  })  : setbacks = setbacks ?? {'front': 6.0, 'rear': 6.0, 'left': 3.0, 'right': 3.0},
+        boundary = boundary ?? const [],
+        roadAccess = roadAccess ?? const [],
+        metadata = metadata ?? const {};
 
   factory CbmSite.fromJson(Map<String, dynamic> json) {
+    final boundaryRaw = json['boundary'] as List? ?? [];
     return CbmSite(
       plotWidth: (json['plot_width'] as num?)?.toDouble() ?? 50.0,
       plotLength: (json['plot_length'] as num?)?.toDouble() ?? 60.0,
@@ -23,6 +35,10 @@ class CbmSite {
       marlaSize: (json['marla_size'] as num?)?.toDouble(),
       totalAreaSqft: (json['total_area_sqft'] as num?)?.toDouble(),
       setbacks: (json['setbacks'] as Map?)?.map((k, v) => MapEntry(k.toString(), (v as num).toDouble())) ?? {'front': 6.0, 'rear': 6.0, 'left': 3.0, 'right': 3.0},
+      boundary: boundaryRaw.map((pt) => pt is List ? pt.map((e) => (e as num).toDouble()).toList() : <double>[0, 0]).toList(),
+      orientation: json['orientation']?.toString(),
+      roadAccess: (json['road_access'] as List? ?? []).map((e) => e.toString()).toList(),
+      metadata: json['metadata'] is Map ? Map<String, dynamic>.from(json['metadata']) : {},
     );
   }
 
@@ -33,6 +49,10 @@ class CbmSite {
     if (marlaSize != null) 'marla_size': marlaSize,
     if (totalAreaSqft != null) 'total_area_sqft': totalAreaSqft,
     'setbacks': setbacks,
+    if (boundary.isNotEmpty) 'boundary': boundary,
+    if (orientation != null) 'orientation': orientation,
+    if (roadAccess.isNotEmpty) 'road_access': roadAccess,
+    if (metadata.isNotEmpty) 'metadata': metadata,
   };
 }
 
@@ -43,6 +63,7 @@ class CbmBuildingLevel {
   final double elevation;
   final double height;
   final double slabThickness;
+  final Map<String, dynamic> metadata;
 
   CbmBuildingLevel({
     required this.levelId,
@@ -51,7 +72,8 @@ class CbmBuildingLevel {
     this.elevation = 0.0,
     this.height = 11.0,
     this.slabThickness = 0.75,
-  });
+    Map<String, dynamic>? metadata,
+  }) : metadata = metadata ?? const {};
 
   factory CbmBuildingLevel.fromJson(Map<String, dynamic> json) {
     return CbmBuildingLevel(
@@ -61,6 +83,7 @@ class CbmBuildingLevel {
       elevation: (json['elevation'] as num?)?.toDouble() ?? 0.0,
       height: (json['height'] as num?)?.toDouble() ?? 11.0,
       slabThickness: (json['slab_thickness'] as num?)?.toDouble() ?? 0.75,
+      metadata: json['metadata'] is Map ? Map<String, dynamic>.from(json['metadata']) : {},
     );
   }
 
@@ -71,6 +94,7 @@ class CbmBuildingLevel {
     'elevation': elevation,
     'height': height,
     'slab_thickness': slabThickness,
+    if (metadata.isNotEmpty) 'metadata': metadata,
   };
 }
 
@@ -188,7 +212,7 @@ class CanonicalBuildingModelData {
   final Map<String, dynamic> metadata;
 
   CanonicalBuildingModelData({
-    this.schemaVersion = '1.0.0',
+    this.schemaVersion = '1.1.0',
     required this.projectId,
     required this.title,
     this.description,
@@ -205,7 +229,7 @@ class CanonicalBuildingModelData {
 
   factory CanonicalBuildingModelData.fromJson(Map<String, dynamic> json) {
     return CanonicalBuildingModelData(
-      schemaVersion: json['schema_version'] ?? '1.0.0',
+      schemaVersion: json['schema_version'] ?? '1.1.0',
       projectId: json['project_id'] ?? 'proj_default',
       title: json['title'] ?? 'Building Project',
       description: json['description']?.toString(),

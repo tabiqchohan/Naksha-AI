@@ -42,7 +42,7 @@ def test_jazzcash_subscription_webhook_flow(client, user, monkeypatch):
     txn_id = res.json()["transaction_id"]
 
     # Build valid webhook payload & signature
-    payload = json.dumps({"pp_TxnRefNo": txn_id, "pp_ResponseCode": "000"}).encode()
+    payload = json.dumps({"pp_TxnRefNo": txn_id, "pp_ResponseCode": "000", "pp_Amount": "449900"}).encode()
     signature = hmac.new(b"test-jc-secret", payload, hashlib.sha256).hexdigest()
 
     # Test invalid signature rejection
@@ -87,7 +87,7 @@ def test_easypaisa_subscription_webhook_flow(client, user, monkeypatch):
     txn_id = res.json()["transaction_id"]
 
     # Build valid webhook payload & signature
-    payload = json.dumps({"orderRefNum": txn_id, "transactionStatus": "success"}).encode()
+    payload = json.dumps({"orderRefNum": txn_id, "transactionStatus": "success", "amount": "11999", "currency": "PKR"}).encode()
     signature = hmac.new(b"test-ep-secret", payload, hashlib.sha256).hexdigest()
 
     valid_res = client.post(
@@ -118,7 +118,7 @@ def test_local_subscription_manual_renewal(client, user, monkeypatch):
         headers=user["headers"],
     )
     txn_id = res.json()["transaction_id"]
-    payload = json.dumps({"pp_TxnRefNo": txn_id, "pp_ResponseCode": "000"}).encode()
+    payload = json.dumps({"pp_TxnRefNo": txn_id, "pp_ResponseCode": "000", "pp_Amount": "149900"}).encode()
     signature = hmac.new(b"test-jc-secret", payload, hashlib.sha256).hexdigest()
     client.post("/api/v1/payments/webhook/jazzcash", content=payload, headers={"x-jazzcash-signature": signature})
 

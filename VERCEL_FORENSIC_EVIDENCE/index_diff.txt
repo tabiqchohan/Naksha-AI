@@ -1,0 +1,16 @@
+
+InputObject                                                                                                                                                    SideIndicator
+-----------                                                                                                                                                    -------------
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />                                                                                                  =>           
+    <title>nakashaai</title>                                                                                                                                   =>           
+    <script type="module" crossorigin src="/assets/index-CSagP44z.js"></script>                                                                                =>           
+    <link rel="stylesheet" crossorigin href="/assets/index-Bf8S15C4.css">                                                                                      =>           
+                                                                                                                                                               =>           
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />                                                                                               <=           
+    <meta name="description" content="Naksha AI - concept architectural planning with canonical 2D/3D workflows, drawings, BOQ, and compliance assistance." /> <=           
+    <title>Naksha AI | Architectural Intelligence</title>                                                                                                      <=           
+    <script type="module" crossorigin src="/assets/index-C-yO8xKm.js"></script>                                                                                <=           
+    <link rel="stylesheet" crossorigin href="/assets/index-DzjPnuzq.css">                                                                                      <=           
+
+
+

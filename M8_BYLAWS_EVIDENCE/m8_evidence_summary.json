@@ -1,0 +1,67 @@
+{
+  "files": {
+    "m8_known_violation_report.json": {
+      "bytes": 13373,
+      "sha256": "5752411a84d7a114d230d028e071fa87d61cfef9af90bc6b64079471e05f0747"
+    },
+    "m8_missing_input_report.json": {
+      "bytes": 13743,
+      "sha256": "efd177a9c874f4f9dd7a94513dbecaec2d86e0842820f88874df360301c72cb8"
+    },
+    "m8_rule_traceability.json": {
+      "bytes": 35964,
+      "sha256": "240f5f8e2021de363f618a59dd4f74d828eb5a68bc8913e13902e938d1b708e7"
+    },
+    "m8_rule_traceability_table.md": {
+      "bytes": 20983,
+      "sha256": "b084e74241d05fdd8a0384ee4b833c80a9e0e59f2ddeeecdeeb8852858db3b65"
+    },
+    "m8_setback_consolidation.json": {
+      "bytes": 708,
+      "sha256": "3cb80a1318c42c9c9c1fbe70b6928e9fbfebda2e84fdcc0523ed774e3a787e98"
+    },
+    "m8_supported_report.json": {
+      "bytes": 13259,
+      "sha256": "1c57c56f425c22442bf8178e82601ba4517d324bd00e34f5d00fa497169f2970"
+    },
+    "m8_unsupported_report.json": {
+      "bytes": 1467,
+      "sha256": "1abc6ed8f27635bcec8d2f986ec477f587bfbe613e39071568bc334f223cb988"
+    }
+  },
+  "missing_input_not_evaluated_count": 8,
+  "rule_ids": [
+    "M8-SETBACK-FRONT",
+    "M8-SETBACK-REAR",
+    "M8-SETBACK-LEFT",
+    "M8-SETBACK-RIGHT",
+    "M8-COVERAGE-GROUND",
+    "M8-FAR-MAX",
+    "M8-HEIGHT-MAX",
+    "M8-STOREYS-MAX",
+    "M8-PARKING-PROVISION",
+    "M8-VENT-HABITABLE-OPENING",
+    "M8-SAFETY-STAIR",
+    "M8-SAFETY-ROOM-DOOR"
+  ],
+  "rule_trace_rows": 60,
+  "supported_check_count": 12,
+  "supported_overall_status": "NOT_DETERMINED",
+  "unsupported_missing_rule_count": 12,
+  "unsupported_overall_status": "NOT_EVALUATED",
+  "violation_overall_status": "NOT_DETERMINED",
+  "violation_statuses": {
+    "M8-COVERAGE-GROUND": "FAIL",
+    "M8-FAR-MAX": "PASS",
+    "M8-HEIGHT-MAX": "FAIL",
+    "M8-PARKING-PROVISION": "PASS",
+    "M8-SAFETY-ROOM-DOOR": "FAIL",
+    "M8-SAFETY-STAIR": "FAIL",
+    "M8-SETBACK-FRONT": "WARNING",
+    "M8-SETBACK-LEFT": "WARNING",
+    "M8-SETBACK-REAR": "WARNING",
+    "M8-SETBACK-RIGHT": "WARNING",
+    "M8-STOREYS-MAX": "FAIL",
+    "M8-VENT-HABITABLE-OPENING": "FAIL"
+  }
+}

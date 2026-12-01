@@ -158,11 +158,11 @@ class ApiService {
 
   // CBM API Integration Helpers
   static Future<dynamic> cbmUpdate(Map<String, dynamic> cbm) async {
-    return post('/plans/cbm-update', cbm, auth: true);
+    return post('/plans/cbm-update', {'cbm': cbm}, auth: true);
   }
 
   static Future<dynamic> cbmBoq(Map<String, dynamic> cbm) async {
-    return post('/plans/cbm-boq', cbm, auth: true);
+    return post('/plans/cbm-boq', {'cbm': cbm}, auth: true);
   }
 
   static Future<dynamic> cbmDrawings(Map<String, dynamic> plan) async {
@@ -178,7 +178,18 @@ class ApiService {
   }
 
   static Future<dynamic> cbmCompliance(Map<String, dynamic> cbm, {String packId = 'pakistan_generic'}) async {
-    return post('/plans/cbm-compliance', {'cbm': cbm, 'pack_id': packId}, auth: true);
+    return post('/plans/cbm-compliance', {'cbm': cbm, 'jurisdiction_id': packId}, auth: true);
+  }
+
+  static Future<dynamic> saveProject(Map<String, dynamic> payload) async {
+    return post('/projects/save', payload, auth: true);
+  }
+
+  static Future<dynamic> updateProject(String projectId, Map<String, dynamic> payload) async {
+    final res = await http.put(Uri.parse('$baseUrl/projects/$projectId'), headers: await headers(auth: true), body: jsonEncode(payload));
+    if (res.statusCode == 401) { await logout(); }
+    if (res.statusCode < 200 || res.statusCode >= 300) throw _error(res);
+    return _decode(res);
   }
 
   static Future<void> saveSession(String token, Map<String, dynamic> user) async {

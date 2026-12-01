@@ -1,0 +1,6 @@
+﻿local_dist_index=9C4983912BAFE3D910314F4BB0C34ECDB42C9EA23C4C97A64A874EB68C1AFAA6
+prod_index=31937792373923189A7951C2EE1439630DB91D5671A919F6FBC8492B05FD57F4
+local_js=frontend/dist/assets/index-C-yO8xKm.js
+prod_js=/assets/index-CSagP44z.js
+local_title=Naksha AI | Architectural Intelligence
+prod_title=nakashaai

@@ -3,9 +3,11 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 from app.database import get_db
 from app.models.user_models import User, Transaction
+from app.models.project_models import Project
 from app.models.monetization_models import PlanCatalog, Subscription, Invoice, CreditLedger, CreditUsage, AdminAuditLog
 from app.auth.dependencies import get_current_active_user
 from app.services.credit_service import CreditService
+from app.services import operational_monitoring as ops
 from pydantic import BaseModel, Field
 from typing import Optional
 from decimal import Decimal
@@ -21,8 +23,10 @@ def get_current_admin_user(current_user: User = Depends(get_current_active_user)
     return current_user
 
 
-def log_admin_action(admin_user_id: int, action_type: str, target_resource: str, prev_val: str, new_val: str, reason: str, db: Session):
-    req_id = f"aud_{uuid.uuid4().hex[:12]}"
+def log_admin_action(admin_user_id: int, action_type: str, target_resource: str, prev_val: str, new_val: str, reason: str, db: Session, request_id: Optional[str] = None):
+    req_id = request_id or f"aud_{uuid.uuid4().hex[:12]}"
+    if db.query(AdminAuditLog).filter_by(request_id=req_id).first():
+        raise HTTPException(status_code=409, detail="Audit reference already used")
     log = AdminAuditLog(
         admin_user_id=admin_user_id,
         action_type=action_type,
@@ -45,6 +49,20 @@ class PlanUpdateRequest(BaseModel):
 
 class CreditAdjustmentRequest(BaseModel):
     amount: int = Field(..., description="Positive to grant, negative to deduct")
+    reason: str = Field(..., min_length=3)
+    reference_id: str = Field(..., min_length=2)
+
+
+class AccountAccessRequest(BaseModel):
+    is_active: Optional[bool] = None
+    is_admin: Optional[bool] = None
+    reason: str = Field(..., min_length=3)
+    reference_id: str = Field(..., min_length=2)
+
+
+class ProjectAdminRequest(BaseModel):
+    is_favorite: Optional[bool] = None
+    flagged: Optional[bool] = None
     reason: str = Field(..., min_length=3)
     reference_id: str = Field(..., min_length=2)
 
@@ -85,6 +103,34 @@ def admin_dashboard(admin: User = Depends(get_current_admin_user), db: Session =
             "total_credits_consumed": int(total_credits_consumed),
         }
     }
+
+
+@router.get("/operations/dashboard")
+def admin_operations_dashboard(admin: User = Depends(get_current_admin_user), db: Session = Depends(get_db)):
+    now = datetime.datetime.utcnow()
+    cutoff_24h = now - datetime.timedelta(hours=24)
+    cutoff_7d = now - datetime.timedelta(days=7)
+    business = admin_dashboard(admin=admin, db=db)["metrics"]
+    business.update(
+        {
+            "signups_24h": db.query(User).filter(User.created_at >= cutoff_24h).count(),
+            "signups_7d": db.query(User).filter(User.created_at >= cutoff_7d).count(),
+            "completed_generations_24h": db.query(CreditUsage)
+            .filter(CreditUsage.status == "completed", CreditUsage.created_at >= cutoff_24h)
+            .count(),
+            "released_reservations_24h": db.query(CreditUsage)
+            .filter(CreditUsage.status == "released", CreditUsage.created_at >= cutoff_24h)
+            .count(),
+        }
+    )
+    snapshot = ops.snapshot()
+    snapshot["business_metrics"] = business
+    snapshot["metric_catalog"] = ops.METRIC_CATALOG
+    snapshot["alert_definitions"] = ops.ALERT_RULES
+    snapshot["live_monitoring"] = "NOT VERIFIED"
+    snapshot["support_operations"] = "NOT VERIFIED"
+    snapshot["backup_recovery"] = "NOT VERIFIED"
+    return snapshot
 
 
 @router.get("/plans")
@@ -157,6 +203,88 @@ def admin_list_users(skip: int = 0, limit: int = 50, search: Optional[str] = Non
     }
 
 
+@router.post("/users/{user_id}/access")
+def admin_update_user_access(user_id: int, req: AccountAccessRequest, admin: User = Depends(get_current_admin_user), db: Session = Depends(get_db)):
+    if db.query(AdminAuditLog).filter_by(request_id=f"aud_access_{req.reference_id}").first():
+        raise HTTPException(status_code=409, detail="Audit reference already used")
+    target_user = db.query(User).filter_by(id=user_id).first()
+    if not target_user:
+        raise HTTPException(status_code=404, detail="User not found")
+    if req.is_admin is False and target_user.id == admin.id:
+        raise HTTPException(status_code=400, detail="Administrators cannot remove their own admin access")
+
+    previous = f"active:{target_user.is_active},admin:{target_user.is_admin}"
+    if req.is_active is not None:
+        target_user.is_active = req.is_active
+    if req.is_admin is not None:
+        target_user.is_admin = req.is_admin
+    db.commit()
+    db.refresh(target_user)
+    new_value = f"active:{target_user.is_active},admin:{target_user.is_admin}"
+    log_admin_action(
+        admin.id,
+        "UPDATE_ACCOUNT_ACCESS",
+        f"user:{user_id}",
+        previous,
+        new_value,
+        req.reason,
+        db,
+        request_id=f"aud_access_{req.reference_id}",
+    )
+    return {
+        "success": True,
+        "user_id": user_id,
+        "is_active": target_user.is_active,
+        "is_admin": target_user.is_admin,
+    }
+
+
+@router.post("/projects/{project_id}/moderate")
+def admin_moderate_project(project_id: str, req: ProjectAdminRequest, admin: User = Depends(get_current_admin_user), db: Session = Depends(get_db)):
+    if db.query(AdminAuditLog).filter_by(request_id=f"aud_project_{req.reference_id}").first():
+        raise HTTPException(status_code=409, detail="Audit reference already used")
+    project = db.query(Project).filter(Project.project_id == project_id).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    previous = f"favorite:{project.is_favorite},flagged:{bool((project.floor_plan_data or {}).get('admin_flagged'))}"
+    data = dict(project.floor_plan_data or {})
+    if req.is_favorite is not None:
+        project.is_favorite = req.is_favorite
+    if req.flagged is not None:
+        data["admin_flagged"] = bool(req.flagged)
+        flags = list(data.get("admin_flags") or [])
+        flags.append(
+            {
+                "admin_user_id": admin.id,
+                "flagged": bool(req.flagged),
+                "reason": req.reason,
+                "timestamp": datetime.datetime.utcnow().isoformat(),
+            }
+        )
+        data["admin_flags"] = flags
+    project.floor_plan_data = data
+    db.commit()
+    db.refresh(project)
+    new_value = f"favorite:{project.is_favorite},flagged:{bool((project.floor_plan_data or {}).get('admin_flagged'))}"
+    log_admin_action(
+        admin.id,
+        "MODERATE_PROJECT",
+        f"project:{project_id}",
+        previous,
+        new_value,
+        req.reason,
+        db,
+        request_id=f"aud_project_{req.reference_id}",
+    )
+    return {
+        "success": True,
+        "project_id": project_id,
+        "is_favorite": project.is_favorite,
+        "flagged": bool(data.get("admin_flagged")),
+    }
+
+
 @router.get("/users/{user_id}/credits")
 def admin_user_credits_history(user_id: int, admin: User = Depends(get_current_admin_user), db: Session = Depends(get_db)):
     user = db.query(User).filter_by(id=user_id).first()
@@ -182,6 +310,9 @@ def admin_user_credits_history(user_id: int, admin: User = Depends(get_current_a
             "operation_type": u.operation_type,
             "credit_cost": u.credit_cost,
             "status": u.status,
+            "idempotency_key": u.idempotency_key,
+            "project_id": u.project_id,
+            "failure_reason": u.failure_reason,
             "created_at": u.created_at
         } for u in usages]
     }

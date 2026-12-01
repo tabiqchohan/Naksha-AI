@@ -1,0 +1,72 @@
+[
+  {
+    "policy_area": "Closed testing / subscriptions",
+    "verified": "SUBSCRIPTIONS_ENABLED default false; purchase/checkout endpoints return 403 when disabled; pricing exposes closed_testing block",
+    "evidence": "backend/app/config.py, backend/app/routers/payments.py, frontend BuyCreditsModal checks subscriptions_enabled",
+    "status": "Verified",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "Credits allocation/deduction/refund",
+    "verified": "24-credit one-time closed-testing allocation marker; OPERATION_COSTS plan_generation/variants 8; reserve_credits deducts atomically, commit on success, release_reservation refunds on failure; idempotency keys used",
+    "evidence": "backend/app/services/credit_service.py, backend/app/routers/plans.py",
+    "status": "Verified",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "Free plan entitlement",
+    "verified": "Plan catalog Free credits 10 in pricing; closed-testing allocation distinct from Free entitlement per pricing note",
+    "evidence": "backend/app/routers/payments.py pricing, credit_service marker behavior",
+    "status": "Verified",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "Pricing currency",
+    "verified": "PKR/USD catalog values exposed in /payments/pricing; transaction stores amount_pkr/usd",
+    "evidence": "backend/app/routers/payments.py, backend/app/models/user_models.py",
+    "status": "Verified",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "Payment providers",
+    "verified": "Stripe/JazzCash/Easypaisa/dev code paths exist; checkout gated by SUBSCRIPTIONS_ENABLED; manual verify gated; webhooks require secrets/signatures",
+    "evidence": "backend/app/routers/payments.py",
+    "status": "Partially verified - live provider enablement NOT VERIFIED",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "Refund/chargeback/reconciliation",
+    "verified": "Credit release/refund on failed generation exists; webhook/payment failure marks tx failed; no chargeback automation observed; admin audit/payment/invoice/ledger endpoints exist",
+    "evidence": "backend/app/services/credit_service.py, backend/app/routers/payments.py, backend/app/routers/admin.py",
+    "status": "Partial - chargeback handling process NOT VERIFIED",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "Data collection/storage",
+    "verified": "Accounts store email/username/full_name/hashed_password/verification/reset tokens; projects store prompts/floor plan data/thumbnail; transactions/ledger/invoices stored; SMTP optional",
+    "evidence": "backend/app/models/user_models.py, project_models.py, monetization_models.py, auth.py, email_service.py",
+    "status": "Verified from code; production data flows NOT VERIFIED",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "Account/project deletion",
+    "verified": "Project DELETE endpoint exists for owner; no account deletion/self-service data deletion endpoint found",
+    "evidence": "backend/app/routers/projects.py, auth.py search",
+    "status": "Partial - account deletion NOT IMPLEMENTED",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "AI providers/third-party",
+    "verified": "Config supports GEMINI_API_KEY/GROQ_API_KEY and model env vars; AI orchestration exists; actual provider data sharing/retention requires provider terms",
+    "evidence": "backend/app/config.py, backend/app/services/ai_orchestration.py",
+    "status": "Partial - provider ToS/data handling NOT VERIFIED",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  },
+  {
+    "policy_area": "Support channels",
+    "verified": "PrivacyPolicyModal had support@nakshai.com; SMTP sender defaults no-reply@nakshai.app; no verified ticketing/helpdesk integration found",
+    "evidence": "frontend/src/components/PrivacyPolicyModal.jsx, backend/app/services/email_service.py",
+    "status": "NOT VERIFIED - no owner-confirmed operational support channel evidenced",
+    "implementation": "Published in web PolicyCenterModal and Flutter LegalSupportScreen (draft; legal review pending; support channel NOT VERIFIED where applicable)"
+  }
+]

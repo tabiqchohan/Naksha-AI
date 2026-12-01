@@ -1,0 +1,10 @@
+2240d20688c93b7d0c1143f9e091e6c0aeb0320e
+NAKSHA_AI_FINAL_COMMIT_APPROVAL_REPORT.md
+NAKSHA_AI_FINAL_GIT_DEPLOYMENT_PREFLIGHT_REPORT.md
+NAKSHA_AI_FINAL_PRE_RELEASE_QUALITY_REPORT.md
+NAKSHA_AI_PREMIUM_WEBSITE_TRANSFORMATION_REPORT.md
+NAKSHA_AI_PRE_COMMIT_SAFETY_REPORT.md
+backend/app/auth/dependencies.py
+backend/tests/test_plans.py
+frontend/src/components/LandingPage.jsx
+mobile/android/app/build.gradle.kts

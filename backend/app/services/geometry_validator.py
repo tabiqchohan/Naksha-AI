@@ -55,9 +55,15 @@ class GeometryValidator:
             if not getattr(r, "furniture", None) or len(r.furniture) == 0:
                 r.furniture = []
                 r_type = (r.type or "").lower()
+                room_key = getattr(r, "id", None) or getattr(r, "name", "room")
+                def _fid(kind: str) -> str:
+                    # Deterministic ID for reproducible geometry/benchmark artifacts.
+                    import hashlib
+                    digest = hashlib.sha1(f"{room_key}:{kind}".encode("utf-8")).hexdigest()[:6]
+                    return f"furn_{digest}"
                 if "bed" in r_type or "master" in r_type:
                     r.furniture.append(FurnitureItem(
-                        id=f"furn_{uuid.uuid4().hex[:6]}",
+                        id=_fid("bed"),
                         name="Bed",
                         type="bed",
                         x=max(0.5, r.width / 2 - 2.5),
@@ -67,7 +73,7 @@ class GeometryValidator:
                     ))
                 elif "living" in r_type or "lounge" in r_type or "drawing" in r_type:
                     r.furniture.append(FurnitureItem(
-                        id=f"furn_{uuid.uuid4().hex[:6]}",
+                        id=_fid("sofa"),
                         name="Sofa Set",
                         type="sofa",
                         x=max(0.5, r.width / 2 - 3.0),
@@ -77,7 +83,7 @@ class GeometryValidator:
                     ))
                 elif "kitchen" in r_type:
                     r.furniture.append(FurnitureItem(
-                        id=f"furn_{uuid.uuid4().hex[:6]}",
+                        id=_fid("kitchen_counter"),
                         name="Counter",
                         type="kitchen_counter",
                         x=0.5,
@@ -156,13 +162,13 @@ class CBMGeometryValidator:
     @staticmethod
     def deduplicate_walls(walls: List[WallSegment]) -> List[WallSegment]:
         """Deduplicates overlapping or redundant wall segments, merging collinear shared walls."""
-        wall_map: Dict[Tuple[float, float, float, float], WallSegment] = {}
+        wall_map: Dict[Tuple[Any, float, float, float, float], WallSegment] = {}
 
         for w in walls:
             p1, p2 = w.start, w.end
             if p1 > p2:
                 p1, p2 = p2, p1
-            key = (round(p1[0], 2), round(p1[1], 2), round(p2[0], 2), round(p2[1], 2))
+            key = (w.level_id, round(p1[0], 2), round(p1[1], 2), round(p2[0], 2), round(p2[1], 2))
 
             if key in wall_map:
                 existing = wall_map[key]
@@ -200,6 +206,12 @@ class CBMGeometryValidator:
                 dy = wall.end[1] - wall.start[1]
                 wall_length = math.hypot(dx, dy)
 
+                if wall.level_id != op.level_id:
+                    errors.append(
+                        f"Opening '{op.id}' level '{op.level_id}' does not match host wall level '{wall.level_id}'."
+                    )
+                if op.width <= 0:
+                    errors.append(f"Opening '{op.id}' width ({op.width}) must be positive.")
                 if op.offset_from_start < 0:
                     errors.append(f"Opening '{op.id}' offset ({op.offset_from_start}) cannot be negative.")
                 if op.offset_from_start + op.width > wall_length + CBMGeometryValidator.TOLERANCE:
@@ -227,20 +239,22 @@ class CBMGeometryValidator:
     def validate_room_constraints(room_polygons: List[RoomPolygon]) -> List[str]:
         """Validates room dimensions against architectural constraints (min width/length/area)."""
         errors = []
-        MIN_AREA = 30.0  # sqft
-        MIN_DIMENSION = 5.0  # feet
-
         for rp in room_polygons:
-            if rp.area_sqft < MIN_AREA:
-                errors.append(f"Room '{rp.name}' (ID: {rp.id}) area ({rp.area_sqft} sqft) is below minimum limit ({MIN_AREA} sqft).")
+            is_corridor = rp.room_type == "corridor"
+            is_bath = rp.room_type in ("attached_bath", "powder_room")
+            min_area = 18.0 if is_corridor else 24.0 if is_bath else 30.0
+            min_dimension = 3.0 if is_corridor else 4.0 if is_bath else 5.0
+
+            if rp.area_sqft < min_area:
+                errors.append(f"Room '{rp.name}' (ID: {rp.id}) area ({rp.area_sqft} sqft) is below minimum limit ({min_area} sqft).")
 
             xs = [pt[0] for pt in rp.polygon]
             ys = [pt[1] for pt in rp.polygon]
             w = max(xs) - min(xs)
             l = max(ys) - min(ys)
 
-            if w < MIN_DIMENSION or l < MIN_DIMENSION:
-                errors.append(f"Room '{rp.name}' (ID: {rp.id}) dimensions ({round(w, 1)}x{round(l, 1)} ft) violate minimum dimension constraint ({MIN_DIMENSION} ft).")
+            if w < min_dimension or l < min_dimension:
+                errors.append(f"Room '{rp.name}' (ID: {rp.id}) dimensions ({round(w, 1)}x{round(l, 1)} ft) violate minimum dimension constraint ({min_dimension} ft).")
 
         return errors
 

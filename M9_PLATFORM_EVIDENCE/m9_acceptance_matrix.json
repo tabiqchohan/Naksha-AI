@@ -1,0 +1,173 @@
+[
+  {
+    "criterion": 1,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_authentication_and_profile_security"
+    ],
+    "implementation": [
+      "backend/app/routers/auth.py::update_me",
+      "backend/app/auth/dependencies.py::get_current_active_user"
+    ],
+    "requirement": "Protected account and profile operations enforce authentication.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 2,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_project_ownership_and_idor_protection"
+    ],
+    "implementation": [
+      "backend/app/routers/projects.py::_owned_project",
+      "backend/app/routers/plans.py::_authorize_project_reference"
+    ],
+    "requirement": "All project operations enforce ownership/authorization.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 3,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_project_ownership_and_idor_protection"
+    ],
+    "implementation": [
+      "backend/app/routers/projects.py::_owned_project",
+      "backend/app/routers/plans.py::_project_metadata_for_export"
+    ],
+    "requirement": "Cross-user project access is denied.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 4,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_websocket_authentication_and_cross_user_rejection"
+    ],
+    "implementation": [
+      "backend/app/routers/collaboration.py::project_websocket_endpoint"
+    ],
+    "requirement": "Unauthenticated WebSocket connections are rejected.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 5,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_websocket_authentication_and_cross_user_rejection"
+    ],
+    "implementation": [
+      "backend/app/routers/collaboration.py::project_websocket_endpoint"
+    ],
+    "requirement": "Cross-user WebSocket project access is rejected.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 6,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_websocket_revision_aware_updates_and_cleanup"
+    ],
+    "implementation": [
+      "backend/app/routers/collaboration.py::_handle_cbm_update",
+      "backend/app/routers/collaboration.py::_parse_message"
+    ],
+    "requirement": "Unauthorized collaboration messages cannot modify or expose project state.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 7,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_revision_conflict_history_restore_and_duplicate"
+    ],
+    "implementation": [
+      "backend/app/services/project_revision_service.py::prepare_saved_payload",
+      "backend/app/routers/projects.py::save_project",
+      "backend/app/routers/projects.py::update_project"
+    ],
+    "requirement": "Every successful project save increments its revision.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 8,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_revision_conflict_history_restore_and_duplicate"
+    ],
+    "implementation": [
+      "backend/app/services/project_revision_service.py::revision_snapshot",
+      "backend/app/routers/projects.py::get_project_revision"
+    ],
+    "requirement": "Reloading a saved revision restores identical canonical CBM data.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 9,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_revision_conflict_history_restore_and_duplicate",
+      "frontend/src/lib/m9Platform.test.js"
+    ],
+    "implementation": [
+      "backend/app/services/project_revision_service.py::assert_expected_revision",
+      "frontend/src/App.jsx::handleSaveProject"
+    ],
+    "requirement": "Stale concurrent updates are rejected or handled through explicit conflict resolution.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 10,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_websocket_revision_aware_updates_and_cleanup"
+    ],
+    "implementation": [
+      "backend/app/routers/collaboration.py::_handle_cbm_update"
+    ],
+    "requirement": "Reconnection cannot silently overwrite newer revisions.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 11,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_admin_audit_and_credit_adjustment"
+    ],
+    "implementation": [
+      "backend/app/routers/admin.py::log_admin_action",
+      "backend/app/routers/admin.py::get_current_admin_user"
+    ],
+    "requirement": "Administrative audit records are protected and attributable.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 12,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_authentication_and_profile_security",
+      "backend/tests/test_m9_platform.py::test_m9_admin_audit_and_credit_adjustment"
+    ],
+    "implementation": [
+      "backend/app/routers/auth.py::get_my_credit_history",
+      "backend/app/services/credit_service.py"
+    ],
+    "requirement": "Credit usage history is consistent with the existing ledger.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 13,
+    "evidence": [
+      "backend/tests/test_m9_platform.py::test_m9_admin_audit_and_credit_adjustment"
+    ],
+    "implementation": [
+      "backend/app/routers/admin.py::admin_adjust_user_credits",
+      "backend/app/services/credit_service.py::admin_adjustment"
+    ],
+    "requirement": "Administrative credit adjustments require authorization and produce audit records.",
+    "status": "PASS"
+  },
+  {
+    "criterion": 14,
+    "evidence": [
+      "python -m pytest -q",
+      "npm test",
+      "flutter test"
+    ],
+    "implementation": [
+      "backend/tests/",
+      "frontend/src/lib/*.test.js",
+      "mobile/test/"
+    ],
+    "requirement": "Existing M1\u2013M8 functionality remains regression-tested.",
+    "status": "PASS"
+  }
+]

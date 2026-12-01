@@ -106,21 +106,27 @@ class FloorPlan(BaseModel):
     impact_summary: Optional[Dict[str, Any]] = None
     version: Optional[int] = 1
     disclaimer: Optional[str] = None
+    request_id: Optional[str] = None
+    orchestration: Optional[Dict[str, Any]] = None
+    cbm: Optional[Dict[str, Any]] = None
+
 
 class GeneratePlanRequest(BaseModel):
-    prompt: Optional[str] = "Modern 3 Bed, 2 Bath open layout for 50x40 plot"
-    plot_width: Optional[float] = 50.0
-    plot_length: Optional[float] = 60.0
-    plot_preset: Optional[str] = "custom"
+    prompt: Optional[str] = Field("Modern 3 Bed, 2 Bath open layout for 50x40 plot", max_length=2000)
+    plot_width: Optional[float] = Field(50.0, gt=0, le=500)
+    plot_length: Optional[float] = Field(60.0, gt=0, le=500)
+    plot_preset: Optional[str] = Field("custom", max_length=50)
     building_type: Optional[Literal["house", "plaza", "shop", "warehouse", "duplex"]] = "house"
-    bedrooms: Optional[int] = 3
-    bathrooms: Optional[int] = 2
-    kitchen_type: Optional[str] = "open"
-    floors: Optional[int] = 1
-    style: Optional[str] = "modern"
+    bedrooms: Optional[int] = Field(3, ge=0, le=20)
+    bathrooms: Optional[int] = Field(2, ge=0, le=20)
+    kitchen_type: Optional[str] = Field("open", max_length=32)
+    floors: Optional[int] = Field(1, ge=1, le=6)
+    style: Optional[str] = Field("modern", max_length=50)
     road_facing: Optional[Literal["north", "south", "east", "west"]] = "east"
-    llm_provider: Optional[str] = "auto"
-    bylaws_pack: Optional[str] = "pakistan_generic"
+    llm_provider: Optional[str] = Field("auto", max_length=32)
+    bylaws_pack: Optional[str] = Field("pakistan_generic", max_length=64)
+    idempotency_key: Optional[str] = Field(None, max_length=128)
+
 
 class CostCalculationRequest(BaseModel):
     rooms: List[Room]

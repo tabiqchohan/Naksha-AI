@@ -1,0 +1,6 @@
+backend/.env	True
+backend/.env.production	False
+backend/.env.local	False
+frontend/.env	False
+frontend/.env.production	False
+frontend/.env.local	False

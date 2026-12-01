@@ -1,0 +1,23 @@
+{
+  "authoritative_source": "backend/app/bylaws_config.py::DEFAULT_SETBACKS",
+  "consumers": [
+    "backend/app/models/cbm_schemas.py::SiteGeometry.setbacks",
+    "backend/app/services/constraint_engine.py::SETBACKS",
+    "backend/app/services/constraint_engine.py::build_site_constraints",
+    "backend/app/services/geometry_validation.py::ArchitecturalGeometryValidator.buildable_bounds",
+    "backend/app/bylaws_config.py::JURISDICTIONS"
+  ],
+  "runtime_constraint_engine_values": {
+    "front": 5.0,
+    "left": 2.5,
+    "rear": 5.0,
+    "right": 2.5
+  },
+  "single_source_values_match": true,
+  "values": {
+    "front": 5.0,
+    "left": 2.5,
+    "rear": 5.0,
+    "right": 2.5
+  }
+}

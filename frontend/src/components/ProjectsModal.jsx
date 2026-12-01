@@ -18,16 +18,21 @@ export default function ProjectsModal({ isOpen, onClose, onLoadProject, user, li
     const timer = setTimeout(fetchProjects, 0);
     return () => clearTimeout(timer);
   }, [isOpen, user, fetchProjects]);
+  const [error, setError] = useState('');
+  const [pendingDelete, setPendingDelete] = useState(null);
   const deleteProject = async (projectId) => {
-    if (!confirm('Delete this project?')) return;
-    try { await (apiDeleteProject)(projectId); fetchProjects(); } catch (e) { alert(e.message); }
+    setPendingDelete(projectId);
+  };
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    try { await (apiDeleteProject)(pendingDelete); setPendingDelete(null); fetchProjects(); } catch (e) { setError(e.message || 'Delete failed'); }
   };
   const loadProject = async (project) => {
     try {
       const data = await (getProject || apiGetProject)(project.project_id);
       onLoadProject(data);
       onClose();
-    } catch (e) { alert(e.message); }
+    } catch (e) { setError(e.message || 'Load failed'); }
   };
 
   if (!isOpen) return null;
@@ -41,7 +46,11 @@ export default function ProjectsModal({ isOpen, onClose, onLoadProject, user, li
           <button onClick={onClose} className="absolute top-4 right-4 p-1 hover:bg-white/20 rounded-lg"><X className="w-5 h-5" /></button>
           <div className="flex items-center gap-3"><div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center"><FolderOpen className="w-6 h-6" /></div><div><h2 className="text-xl font-bold">{t('My Projects','میرے منصوبے')}</h2><p className="text-blue-100 text-sm">{projects.length} {t('saved','محفوظ')}</p></div></div>
         </div>
-        <div className="p-4 border-b border-slate-200"><div className="relative"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" /><input type="text" placeholder={t('Search projects...','منصوبے تلاش کریں...')} value={search} onChange={(e) => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg" /></div></div>
+        <div className="p-4 border-b border-slate-200">
+          <div className="relative"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" /><input type="text" placeholder={t('Search projects...','پروجیکٹس تلاش کریں...')} value={search} onChange={(e) => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-3 min-h-[44px] border border-slate-200 rounded-lg" /></div>
+          {error ? <div className="mt-2 text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-2">{error}</div> : null}
+          {pendingDelete ? <div className="mt-2 flex items-center gap-2 text-xs bg-amber-50 border border-amber-200 rounded-lg p-2"><span className="flex-1">{t('Delete this project?','اس پروجیکٹ کو حذف کریں؟')}</span><button onClick={confirmDelete} className="px-3 py-2 min-h-[44px] bg-red-600 text-white rounded-lg">{t('Delete','حذف')}</button><button onClick={() => setPendingDelete(null)} className="px-3 py-2 min-h-[44px] bg-white border border-slate-200 rounded-lg">{t('Cancel','منسوخ')}</button></div> : null}
+        </div>
         <div className="flex-1 overflow-y-auto p-4">
           {!user ? <div className="text-center py-12 text-slate-600">{t('Sign in to view your projects','اپنے منصوبے دیکھنے کے لیے سائن ان کریں')}</div> : loading ? <div className="text-center py-12 text-slate-600">{t('Loading...','لوڈ ہو رہا ہے...')}</div> : filtered.length === 0 ? <div className="text-center py-12 text-slate-600">{t('No projects yet','ابھی کوئی منصوبہ نہیں')}</div> : (
             <div className="space-y-2">{filtered.map((project) => (
